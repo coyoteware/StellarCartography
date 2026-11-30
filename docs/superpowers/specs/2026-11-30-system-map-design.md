@@ -24,6 +24,8 @@ system's main star.
 - Every station placed with the body it orbits or stands on.
 - Pick an anchor (the main star until you pick); hovering anything else shows
   a line to it and the distance.
+- A list of every body and station in the pane, with each one's distance
+  from the anchor, working hand in hand with the map.
 - Light on the GPU: the app runs next to the game.
 
 ## Non-goals
@@ -34,7 +36,7 @@ system's main star.
   body and distances to it are the body's (see Stations).
 - No commander position in the system (the journal's drop-out, docking and
   approach events). Possible later; not now.
-- No body or station list in the pane, no route or travel-time estimates.
+- No route or travel-time estimates.
 - No journal Scan events as a data source. With online lookups switched off
   the system map has nothing to draw, and says so.
 - Body details beyond what the hover label needs (materials, signals,
@@ -238,11 +240,54 @@ from the cache, then `view.wake()`).
 - **Picking**: CPU projection as `renderer/pick.ts` does, over bodies and
   visible stations.
 
+### Body and station list
+
+The pane's **Bodies** tab, while the system map is shown:
+
+```
+ SOL                          [Galaxy map] ↻ ×
+ Bodies | Details          Orbit | Distance
+ ─────────────────────────────────────────────
+ ◎ Sol            G star            anchor
+   ○ Mercury      Metal-rich      193.4 ls
+       ▣ Walz Depot   outpost  M    193.4 ls
+       Settlements (6)  ▸
+   ○ Earth        Earth-like      499.1 ls
+       ▣ Abraham Lincoln  Orbis L  ≈ 499.1 ls
+     ○ Moon       Rocky           500.2 ls
+ ...
+```
+
+- **Orbit** order (default): a tree in the order the bodies orbit (by
+  `bodyId`), stars at the top level, moons under their planet, stations
+  under the body they belong to. Barycentres get no row; their members sit
+  at the barycentre's level. Settlements are folded into "Settlements (n)"
+  under their body, opened with a click. Fleet carriers appear only with
+  the Fleet carriers checkbox on, under their body like other stations.
+- **Distance** order: one flat list, nearest to the anchor first; each row
+  then says what it orbits ("Earth · Moon") instead of being indented.
+- Each row: a glyph matching the map's marker, the name shortened the way
+  the game does ("Sol A 1 a" in system "Sol" shows as "A 1 a"; full name on
+  hover), the subtype or station type, the largest pad for stations, and
+  the distance from the anchor in the units the map uses, with "≈" for
+  stations. Bodies without an orbit and inferred stations carry the same
+  marks as on the map.
+- The anchor's row is highlighted and reads "anchor".
+- **Click** a row: it becomes the anchor. **Double-click**: the camera flies
+  to it. **Hover** a row: the object is highlighted on the map and the
+  anchor line drawn to it, as hovering the map does.
+- Clicking or hovering on the map highlights its row and scrolls it into
+  view.
+- Distances update with the 60-second position update and whenever the
+  anchor changes; the order chosen stays for the session.
+- While the bodies load or fail, the tab shows the same message as the map.
+
 ### Interaction
 
 - The details pane's header gets a **System map** button beside ↻ and ×
   while the galaxy is shown; it reads **Galaxy map** while the system map is
-  shown. The pane keeps showing the system's details either way.
+  shown. While the system map is shown, the pane has two tabs under its
+  header: **Bodies** (shown on entry) and **Details** (the details as now).
 - Entering: the camera frames the whole system from above at an angle;
   while the bodies load, the map shows the main star's name and "Loading
   bodies…"; on failure, the error and "Try again", as details do.
@@ -291,5 +336,5 @@ from the cache, then `view.wake()`).
 - Fixture systems beyond Sol and HIP 49987, trimmed from live answers as the
   existing tests do.
 - Exact marker sizes, label spacing, fade thresholds and the framing on
-  entry.
+  entry; the list's spacing and glyphs within the design system.
 - How the 60-second update avoids rebuilding geometry that hasn't changed.
