@@ -1,0 +1,295 @@
+# System map: design
+
+Date: 2026-11-30. Status: draft for approval.
+
+## Intent
+
+The app has a galaxy map. Elite: Dangerous gives the player a galaxy map and a
+system map; this adds the second. A **System map** button in the selected
+system's details switches the main view to an orrery of that system: every
+star, planet, moon and station, at true distances, where they are now.
+
+The point is manoeuvring: seeing where bodies and stations are relative to
+one another and how far apart, so a trip between them can be pictured before
+flying it. Distances are measured from whatever you pick, starting with the
+system's main star.
+
+## Goals
+
+- One click from a system's details to its system map, and one back to the
+  galaxy exactly where you left it.
+- True distances, in light-seconds, in 3D: orbit inclinations kept, since a
+  moon well above the plane is a different trip from one in it.
+- Bodies placed where they are now, computed from their orbits.
+- Every station placed with the body it orbits or stands on.
+- Pick an anchor (the main star until you pick); hovering anything else shows
+  a line to it and the distance.
+- Light on the GPU: the app runs next to the game.
+
+## Non-goals
+
+- No time controls (scrubbing or speeding up orbits). Orbits take days; the
+  picture barely moves in a session.
+- No true station orbits. No source gives them; a station is drawn with its
+  body and distances to it are the body's (see Stations).
+- No commander position in the system (the journal's drop-out, docking and
+  approach events). Possible later; not now.
+- No body or station list in the pane, no route or travel-time estimates.
+- No journal Scan events as a data source. With online lookups switched off
+  the system map has nothing to draw, and says so.
+- Body details beyond what the hover label needs (materials, signals,
+  atmospheres) stay out.
+
+## Anti-goals
+
+- Scaling distances (log or schematic) to make things fit. If the distances
+  aren't true, the feature has failed whatever it looks like.
+- Presenting a guess as data. Inferred station placement and approximate
+  positions are marked as such.
+- Slowing the galaxy map, or holding the GPU at full rate while nothing moves.
+
+## What was checked
+
+Spansh (`/api/system/{id64}`, used for details today) lists bodies without
+orbits. The data is elsewhere:
+
+- **Spansh dump**, `https://spansh.co.uk/api/dump/{id64}`, camelCase, wrapped
+  in `{"system": {...}}`. Every body has `bodyId`, `parents`
+  (`[{"Planet": 3}, {"Star": 0}]`, nearest first; `"Null"` is a barycentre),
+  `semiMajorAxis` (AU), `orbitalEccentricity`, `orbitalInclination`,
+  `argOfPeriapsis`, `ascendingNode`, `meanAnomaly` (degrees),
+  `orbitalPeriod` (days, negative for retrograde, e.g. Triton), and
+  `timestamps.meanAnomaly`: the time the mean anomaly is for. Barycentres are
+  listed as bodies of type `Barycentre` with their own orbits. Stars have
+  `solarRadius` and `belts`; planets `radius` (km) and `rings`; ring and
+  belt radii are in metres. `mainStar: true` marks the main star.
+  `distanceToArrival` (ls) comes with `timestamps.distanceToArrival`.
+  Surface ports and settlements are listed under their body with latitude
+  and longitude. Orbital stations, megaships and fleet carriers are listed at
+  system level with only `distanceToArrival` and `updateTime`: **the dump
+  doesn't say which body they orbit.**
+- Sizes: Sol 1.9 MB as JSON (288 KB gzipped on the wire), Colonia 2.6 MB,
+  HIP 49987 2.9 MB, an unvisited single-star system under 1 KB. Nearly all
+  of it is market, outfitting and shipyard listings; without them the
+  largest seen was 198 KB (Colonia, 171 fleet carriers).
+- **EDSM**, `api-system-v1/bodies`: the same orbital elements except
+  `meanAnomaly` and `ascendingNode`, and no barycentre entries (parents still
+  name them). Radii in km, ring radii in km, `updateTime` as
+  `2026-11-28 10:52:12`. `api-system-v1/stations` gives each station's
+  `body` (`{"id", "name"}`) when EDSM knows it: Daedalus → Earth, Burnell
+  Station → Ariel; megaships have none.
+
+## Approaches considered
+
+Data had one sensible route: fetch per system on demand, as details do. The
+whole-galaxy Spansh dump is 125 GB compressed.
+
+For drawing, two were real:
+
+- **A. A second mode of the existing 3D view** (chosen). One canvas and one
+  WebGL context switch between the galaxy and the system map. Reuses the
+  render loop with its idle rate, keyboard flight, CPU picking
+  (`renderer/pick.ts`) and the DOM label layer. The galaxy camera is parked
+  and restored exactly. Cost: `renderer/view.ts` gains a mode, and depth must
+  cover about 1 to 1,000,000 ls.
+- **B. A separate canvas for the system map.** Leaves the galaxy view
+  untouched, but a second WebGL context costs GPU memory beside the game,
+  keyboard and pointer handling has to be duplicated or shared, and WebView2
+  is more prone to losing one of two contexts.
+
+Dropped: a flat top-down 2D map (loses inclination, which manoeuvring needs);
+drawing the system inside the galaxy scene at its coordinates (light-years
+and light-seconds differ by about 3 × 10⁷, past float precision).
+
+The user chose A.
+
+## Design
+
+### Data: backend
+
+A new command, `system_map(id64, name, refresh)`, separate from
+`system_details` so opening a system's details doesn't download its bodies.
+It's called when the System map button is pressed, by the pane's ↻ while
+the system map is shown (with `refresh`, alongside the details), and by the
+periodic position update (below, served from the cache).
+
+Lookup follows Settings → System details → source:
+
+- **Spansh first** (the default): the Spansh dump for bodies and stations,
+  plus EDSM's station list for which body each station orbits. If the dump
+  fails or has no record, fall back to EDSM bodies and stations.
+- **EDSM first**: EDSM bodies and stations; Spansh's dump if EDSM fails or
+  has no record.
+- **Off**: no requests; the map says lookups are off and points to Settings.
+
+Caching reuses the details cache (`details-cache.sqlite`, table `remote`)
+with its own keys so entries don't collide with the details answers (for
+example key `bodies:{id64}` under source `spansh`, and EDSM's bodies and
+stations stored together as one JSON object, as `EdsmBody` does for
+details). The Spansh dump is stripped before it's stored: drop `market`,
+`outfitting` and `shipyard` from every station, and body fields the map
+doesn't use (`materials`, `signals`, compositions). Same freshness (an
+hour), the same stale-copy fallback and the same `RemoteStatus` reporting
+as details. Shared HTTP client and throttle (`Online::get`).
+
+Parsing and maths live in `galaxy-core` (a new module, e.g.
+`galaxy_core::orrery`), so they're unit-tested in Rust. The TypeScript side
+only draws. The model, in light-seconds and seconds throughout:
+
+- **Body**: `bodyId`, name, kind (star, planet, barycentre), subtype,
+  `mainStar`, parent chain, radius (ls), rings/belts (inner and outer radius
+  in ls, name, type), landable, `distanceToArrival`.
+- **Orbit** (when known): semi-major axis, eccentricity, inclination,
+  argument of periapsis, ascending node, mean anomaly and its epoch, period.
+- **Station**: name, kind (readable, via `details::station_kind`), largest
+  pad, MarketID, `distanceToArrival`, the body it belongs to, how that was
+  found (`surface`, `edsm`, `inferred`, or none), and whether it's a fleet
+  carrier.
+
+The command returns, for a given time (now):
+
+- each body's **position** in the system frame;
+- each orbit as a drawable **ellipse**: centre, and the two semi-axis vectors
+  `u`, `v`, so a point on it is `centre + u·cos θ + v·sin θ`. The centre
+  moves with the parent's current position;
+- each station's position (its body's), and the flags above;
+- whether the positions are **approximate** (see EDSM below), and the
+  remote statuses.
+
+**Frame.** The system barycentre (or the main star in a single-star system)
+is the origin; the orbital reference plane is the map's horizontal plane.
+Positions are composed down the parent chain: a body's position is its
+parent's (body or barycentre) plus its Keplerian offset.
+
+**Kepler.** Mean anomaly at time t is `M0 + 360° · (t − epoch) / period`;
+a negative period runs the orbit backwards. Solve Kepler's equation for the
+eccentric anomaly, then rotate by argument of periapsis, inclination and
+ascending node. 1 AU = 499.004784 ls.
+
+**Verification, required.** The sources date each body's
+`distanceToArrival`. For every body in the test fixtures (Sol; HIP 49987 for
+barycentres and binaries; a system with moons of moons), the computed
+distance from the main star at that timestamp must match
+`distanceToArrival` within 0.1%, and the test reports the worst error. At
+least one fixture must have a moon far enough from its planet (tens of ls)
+that a wrong moon orbit would break that tolerance. This test pins down the conventions (which
+plane inclination is measured from, the direction of the node, units),
+since no published spec covers them. If it fails, the conventions are wrong
+and must be fixed before anything is drawn.
+
+**EDSM fallback.** EDSM has no mean anomaly, ascending node or barycentre
+entries. Bodies are placed at periapsis with the node at 0°, and a
+barycentre it names but doesn't list sits at its parent's position. The
+answer is flagged approximate and the map says so ("Positions approximate:
+EDSM has no orbital positions").
+
+**Bodies without orbits** (a body only partly scanned): placed on the plane
+at their `distanceToArrival` from the main star, at a fixed angle, and
+flagged; drawn hollow, with "position unknown" in their hover label. A
+system with only its main star shows that star and "No other bodies
+recorded".
+
+### Stations
+
+- **Surface ports and settlements**: on their body (from the Spansh dump's
+  nesting, or EDSM's `body`).
+- **Orbital stations and megaships**: on the body EDSM names when it has the
+  station. Otherwise **inferred**: the body whose distance from the main
+  star, computed at the station's `updateTime`, is closest to the station's
+  `distanceToArrival`. A station is drawn with its body. No source gives
+  station orbits, so it's placed at its body and offset a few pixels on
+  screen to keep it clickable. Distances to and from it are its body's and
+  are shown with "≈" and "at <body>".
+- Inferred placements say so in the hover label ("near Earth, inferred from
+  distance").
+- **Fleet carriers**: placed the same way; hidden by default (a toggle, see
+  UI).
+
+### Drawing: frontend
+
+`View` gets a mode: galaxy or system. In system mode it renders the system
+scene straight to the canvas: no tone mapping, glow or star targets, so it's
+cheaper than the galaxy. The galaxy camera position, target, near and far
+are saved on entry and restored on exit. The idle frame rate rules are
+unchanged; positions update every 60 seconds (one `system_map` call served
+from the cache, then `view.wake()`).
+
+- **Units and depth**: world units are light-seconds. Don't turn on
+  `logarithmicDepthBuffer` for the shared renderer (the galaxy's shaders
+  don't support it); set near and far from the camera distance each frame.
+  Keep the scene centred on the orbit target (shift positions by it), so
+  float precision holds close to bodies hundreds of thousands of ls out.
+- **Markers**: fixed size on screen, so everything stays visible at true
+  distances. Stars coloured by class, with the star-class layer's colours and
+  classing (`overlays.ts`: `starClass`, `STAR_SEQUENCE`); planets and moons one muted colour,
+  slightly smaller for moons; stations as small squares (the pad-letter
+  colours aren't needed). Once a body's true radius is bigger on screen than
+  its marker, draw it at true size.
+- **Orbits**: hairline ellipses from the backend's `centre/u/v`, in the line
+  colour of the design system; an orbit fades out when it's only a few
+  pixels across, so a planet's moons don't smear at system scale.
+- **Rings and belts**: translucent bands in the orbit plane of the body they
+  belong to, or the reference plane for a body without an orbit (their true
+  tilt isn't in the data).
+- **Labels**: names as DOM labels in the existing label layer, like the
+  galaxy's region and marker labels. They never overlap: stars first, then
+  planets, then moons, then stations; ones that lose are hidden until zooming
+  makes room.
+- **Picking**: CPU projection as `renderer/pick.ts` does, over bodies and
+  visible stations.
+
+### Interaction
+
+- The details pane's header gets a **System map** button beside ↻ and ×
+  while the galaxy is shown; it reads **Galaxy map** while the system map is
+  shown. The pane keeps showing the system's details either way.
+- Entering: the camera frames the whole system from above at an angle;
+  while the bodies load, the map shows the main star's name and "Loading
+  bodies…"; on failure, the error and "Try again", as details do.
+- **Anchor**: the main star to start with, marked with a ring. Click a body
+  or station to make it the anchor. Hovering anything else draws a line from
+  the anchor to it with the distance at its middle, and the hover label
+  gives the name, type and distance ("Abraham Lincoln · Orbis starport ·
+  ≈ 507 ls from Sol · at Earth"). Distances ≥ 1 ls in ls (two decimals
+  under 10), under 1 ls in km.
+- **Double-click** flies the camera to the object, as the galaxy does with a
+  selection.
+- The bottom-left readout shows the anchor, the range in ls, and
+  "positions as of <time>".
+- **Leaving**: the Galaxy map button, Esc (Esc leaves the system map first;
+  a second Esc closes the details as now), or a new key, **M** by default,
+  that toggles the map for the selected system (added to `keys.ts`, group
+  "Panels", changeable like the rest).
+- Choosing another system (search, places, jump buttons 1 to 5) leaves the
+  system map and goes to the galaxy as now. Opening that system's map is
+  one more click.
+- Keyboard flight works the same in the system map, along the system's
+  orbital plane.
+- The Layers panel, while the system map is shown, hides the galaxy layers
+  and shows one checkbox, **Fleet carriers** (off by default, saved in view
+  settings). Shift+1 to Shift+7 still switch the galaxy layers, unseen until
+  you go back.
+
+## Constraints
+
+- Tauri 2, three.js 0.186, TypeScript; Rust workspace with `galaxy-core`,
+  `ingest`, the Tauri backend. No TypeScript test runner: logic worth
+  testing goes in Rust.
+- CI (Windows): frozen-lockfile install, typecheck and build, clippy with
+  `-D warnings`, Rust tests.
+- Requests follow the existing etiquette: the shared user agent, 250 ms gap
+  per site, one-hour cache.
+- The design system in `style.css` (LCARS frame, Elite hairlines) governs the
+  button and readouts; colour is never the only cue for a category (shape
+  and label carry it too), as in the rest of the map.
+- README (a "System map" section after "System details", the new key in the
+  keyboard table) and CHANGELOG (an "Unreleased" entry) are updated.
+
+## Left to the builder
+
+- Module and type names; where the mode switch sits inside `View`.
+- Fixture systems beyond Sol and HIP 49987, trimmed from live answers as the
+  existing tests do.
+- Exact marker sizes, label spacing, fade thresholds and the framing on
+  entry.
+- How the 60-second update avoids rebuilding geometry that hasn't changed.
