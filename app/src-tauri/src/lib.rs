@@ -614,6 +614,35 @@ async fn system_details(
     Ok(galaxy_core::details::merge(galaxy_core::details::combine(journal, online), base))
 }
 
+/// A system's bodies and stations, positioned for now, for the system map.
+/// `refresh` skips the hour-long online cache.
+#[tauri::command]
+async fn system_map(
+    state: State<'_, AppState>,
+    id64: Option<String>,
+    name: String,
+    refresh: bool,
+) -> CmdResult<galaxy_core::orrery::SystemMap> {
+    let id64: Option<u64> = id64.and_then(|s| s.parse().ok());
+    let first = state.settings.lock().map_err(err)?.details_source;
+    let found = state.online.system_map(first, id64, &name, refresh).await;
+    let now = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0.0, |d| d.as_secs_f64());
+    let mut map = match &found.bodies {
+        Some(bodies) => galaxy_core::orrery::build(bodies, now),
+        None => galaxy_core::orrery::SystemMap {
+            source: None,
+            as_of: None,
+            at: galaxy_core::details::iso_from_unix(now as i64),
+            approximate: false,
+            bodies: vec![],
+            stations: vec![],
+            remote: vec![],
+        },
+    };
+    map.remote = found.remote;
+    Ok(map)
+}
+
 // --- Friends -------------------------------------------------------------------
 
 #[derive(Serialize)]
@@ -1131,6 +1160,7 @@ pub fn run() {
             set_update_reminders,
             disk_space,
             system_details,
+            system_map,
             open_external,
             start_populated_update,
             cancel_populated_update,
