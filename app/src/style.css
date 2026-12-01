@@ -1854,8 +1854,15 @@ body.system-mode #poi-labels > :not(.system-label) {
 }
 
 .srow:hover,
-.srow.hl {
+.srow.hl,
+.srow:focus-visible {
   background: var(--accent-wash);
+}
+
+.system-list .map-source {
+  margin-top: var(--space-3);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--line);
 }
 
 .srow.anchor .name,

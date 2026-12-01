@@ -952,6 +952,7 @@ canvas.addEventListener("pointermove", (e) => {
 canvas.addEventListener("pointerleave", () => {
   hoverAt = null;
   hideHover();
+  if (systemMapUi.active) systemMapUi.clearHover();
 });
 canvas.addEventListener("pointerdown", (e) => {
   hideHover();

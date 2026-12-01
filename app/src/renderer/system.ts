@@ -213,7 +213,7 @@ export class SystemLayer {
   set(map: SystemMap, showCarriers: boolean): void {
     const items: Item[] = [];
     for (const b of map.bodies) {
-      const moon = b.depth >= 2 && b.kind !== "star";
+      const moon = b.moon;
       items.push({
         key: `b${b.bodyId}`,
         pos: b.position,
@@ -597,10 +597,17 @@ export class SystemLayer {
     for (const c of candidates) {
       if (used >= MAX_LABELS) break;
       const x0 = c.sx + c.it.size / 2 + 3;
-      const y0 = c.sy - LABEL_FONT_PX * 0.75;
-      const box: [number, number, number, number] = [x0, y0, x0 + c.it.label.length * LABEL_FONT_PX * 0.56 + 8, y0 + LABEL_FONT_PX * 1.5];
-      const clash = placed.some((b) => box[0] < b[2] && b[0] < box[2] && box[1] < b[3] && b[1] < box[3]);
-      if (clash && c.rank >= 0) continue;
+      let y0 = c.sy - LABEL_FONT_PX * 0.75;
+      const width = c.it.label.length * LABEL_FONT_PX * 0.56 + 8;
+      let box: [number, number, number, number] = [x0, y0, x0 + width, y0 + LABEL_FONT_PX * 1.5];
+      const clashes = () => placed.some((b) => box[0] < b[2] && b[0] < box[2] && box[1] < b[3] && b[1] < box[3]);
+      // The anchor's and the hovered marker's names always show: one that
+      // would cover another steps down a line instead.
+      for (let tries = 0; c.rank < 0 && tries < 4 && clashes(); tries++) {
+        y0 += LABEL_FONT_PX * 1.5;
+        box = [x0, y0, x0 + width, y0 + LABEL_FONT_PX * 1.5];
+      }
+      if (c.rank >= 0 && clashes()) continue;
       placed.push(box);
       const el = this.label(used++);
       if (el.textContent !== c.it.label) el.textContent = c.it.label;

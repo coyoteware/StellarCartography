@@ -456,6 +456,8 @@ export interface MapBody {
   positionKnown: boolean;
   /** Where along its orbit it is isn't known: drawn at periapsis. */
   approximate: boolean;
+  /** It orbits a planet. */
+  moon: boolean;
 }
 
 export interface MapStation {

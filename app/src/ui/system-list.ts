@@ -4,6 +4,7 @@
 
 import type { MapBody, MapStation, SystemMap } from "../api";
 import { STATION_COLOUR, bodyColour, stationKey, type MapKey } from "../renderer/system";
+import { SOURCE_NAMES, ago } from "./details";
 import { h } from "./dom";
 import { distance, formatDistance, isApprox, kindLabel, positionOf, stationPlace } from "./system-format";
 
@@ -80,8 +81,25 @@ export class SystemList {
     const list = h("ul", "system-rows");
     for (const row of this.order === "orbit" ? this.orbitRows(map) : this.distanceRows(map)) list.append(this.rowElement(row));
     const parts: HTMLElement[] = note ? [h("p", "map-note small", note)] : [];
-    this.root.replaceChildren(...parts, tools, list);
+    // Keep keyboard focus on the same row across the re-render.
+    const active = document.activeElement;
+    const focused = active instanceof HTMLElement && this.root.contains(active) ? active.dataset.key : undefined;
+    this.root.replaceChildren(...parts, tools, list, this.source(map));
     if (this.highlighted) this.highlight(this.highlighted, false);
+    if (focused) this.root.querySelector<HTMLElement>(`.srow[data-key="${focused}"]`)?.focus();
+  }
+
+  /** Where the bodies came from and how old they are, and what went wrong on the way. */
+  private source(map: SystemMap): HTMLElement {
+    const lines: HTMLElement[] = [];
+    if (map.source) {
+      lines.push(h("div", undefined, `Bodies from ${SOURCE_NAMES[map.source]}${map.asOf ? `, data from ${ago(map.asOf)}` : ""}`));
+    }
+    for (const r of map.remote) {
+      if (r.missing) lines.push(h("div", undefined, `${SOURCE_NAMES[r.source]} has no record of this system.`));
+      else if (!r.ok) lines.push(h("div", "problem", `${SOURCE_NAMES[r.source]} unavailable: ${r.error ?? "unknown error"}`));
+    }
+    return h("footer", "map-source muted small", ...lines);
   }
 
   /** Marks a row (from the map's hover) and, when asked, scrolls it into view. */
@@ -219,6 +237,16 @@ export class SystemList {
     el.dataset.key = row.key;
     el.title = row.title;
     el.style.setProperty("--depth", String(row.depth));
+    // From the keyboard: focus shows the line, Enter measures from it, Shift+Enter flies there.
+    el.tabIndex = 0;
+    el.addEventListener("focus", () => this.deps.onHover(row.target));
+    el.addEventListener("blur", () => this.deps.onHover(null));
+    el.addEventListener("keydown", (e) => {
+      if (e.key !== "Enter") return;
+      e.preventDefault();
+      if (e.shiftKey) this.deps.onFly(row.target);
+      else this.deps.onAnchor(row.target);
+    });
     el.addEventListener("click", () => this.deps.onAnchor(row.target));
     el.addEventListener("dblclick", () => this.deps.onFly(row.target));
     el.addEventListener("mouseenter", () => this.deps.onHover(row.target));

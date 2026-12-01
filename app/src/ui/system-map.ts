@@ -90,7 +90,8 @@ export class SystemMapUi {
   /** Map hover at (x, y), CSS pixels from the canvas's top left. */
   hover(x: number, y: number): void {
     const key = this.pick(x, y, 5);
-    this.setHover(key);
+    // Only a change of marker redraws and moves the list; the label just follows.
+    if (key !== this.hovered) this.setHover(key);
     const label = this.deps.hoverLabel;
     if (key && this.map) {
       label.textContent = hoverText(this.map, key, this.deps.layer.anchorKey);
@@ -99,6 +100,11 @@ export class SystemMapUi {
       label.hidden = false;
     }
     this.deps.view.renderer.domElement.style.cursor = key ? "pointer" : "";
+  }
+
+  /** The pointer left the map. */
+  clearHover(): void {
+    if (this.hovered) this.setHover(null);
   }
 
   /** The list's hover: the line and highlight, no label (the row has the distance). */

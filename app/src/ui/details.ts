@@ -24,7 +24,7 @@ import { SOL, distance } from "../renderer/coords";
 import { h, type Child } from "./dom";
 import { errorText } from "./toast";
 
-const SOURCE_NAMES: Record<DetailsSource, string> = { journal: "your journal", edsm: "EDSM", spansh: "Spansh" };
+export const SOURCE_NAMES: Record<DetailsSource, string> = { journal: "your journal", edsm: "EDSM", spansh: "Spansh" };
 
 /** Days between 1601-01-01 (VisitedStarsCache dates) and 1970-01-01. */
 const DAYS_1601_TO_1970 = 134_774;
@@ -44,7 +44,7 @@ function daysAgo(days: number): string {
 }
 
 /** "3 days ago", "last month"... for an ISO timestamp. */
-function ago(iso: string | null): string {
+export function ago(iso: string | null): string {
   if (!iso) return "date unknown";
   const t = Date.parse(iso);
   if (Number.isNaN(t)) return "date unknown";

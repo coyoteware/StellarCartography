@@ -235,7 +235,9 @@ it instead; double-click to fly there. The details pane gets two tabs:
 **Bodies** lists every body and station with its distance from the anchor,
 either as the system's tree (**Orbit**, stations under their body,
 settlements folded) or nearest first (**Distance**), and works the same way
-as the map (hover, click, double-click); **Details** is the usual panel.
+as the map (hover, click, double-click; or Tab to a row, where Enter
+measures from it and Shift+Enter flies there), and says at the bottom where
+the bodies came from and how old they are; **Details** is the usual panel.
 Layers → **Fleet carriers** shows them on the map and in the list (off to
 start with: busy systems have hundreds). Positions are brought up to date
 every minute.
