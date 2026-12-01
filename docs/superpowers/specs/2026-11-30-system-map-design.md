@@ -1,6 +1,6 @@
 # System map: design
 
-Date: 2026-11-30. Status: draft for approval.
+Date: 2026-11-30. Status: approved 2026-11-30; orbit conventions verified 2026-12-01.
 
 ## Intent
 
@@ -79,7 +79,10 @@ orbits. The data is elsewhere:
   name them). Radii in km, ring radii in km, `updateTime` as
   `2026-11-28 10:52:12`. `api-system-v1/stations` gives each station's
   `body` (`{"id", "name"}`) when EDSM knows it: Daedalus → Earth, Burnell
-  Station → Ariel; megaships have none.
+  Station → Ariel; megaships have none. The `id` is EDSM's own record id, not
+  the game's `bodyId`, so stations are matched to bodies by name.
+- EDSM bodies also carry `axialTilt`; without `meanAnomaly` and
+  `ascendingNode` its positions can only be approximate.
 
 ## Approaches considered
 
@@ -158,26 +161,48 @@ The command returns, for a given time (now):
 - whether the positions are **approximate** (see EDSM below), and the
   remote statuses.
 
-**Frame.** The system barycentre (or the main star in a single-star system)
-is the origin; the orbital reference plane is the map's horizontal plane.
-Positions are composed down the parent chain: a body's position is its
-parent's (body or barycentre) plus its Keplerian offset.
+**Orbit conventions (verified).** The game doesn't publish them. The rules
+below come from the research in [sdangit/orrery](https://github.com/sdangit/orrery)
+(MIT; `docs/research/galactic-frame-followup.md`), re-derived here, not
+copied, and checked against Spansh's dated `distanceToArrival` on 11 systems
+(Sol, HIP 49987, Shinrarta Dezhra, Colonia, LHS 3558, Deciat, Achenar, Alpha
+Centauri, Maia, Sagittarius A*, Merope): 261 bodies, worst error 0.028 ls
+(Proxima Centauri), most under 0.002 ls. The plain textbook formula, by
+contrast, is off by up to 3% on moons and 20% in binary systems.
 
-**Kepler.** Mean anomaly at time t is `M0 + 360° · (t − epoch) / period`;
-a negative period runs the orbit backwards. Solve Kepler's equation for the
-eccentric anomaly, then rotate by argument of periapsis, inclination and
-ascending node. 1 AU = 499.004784 ls.
+- **Tree.** Each body's parent is the first entry of its `parents`. Spansh
+  lists barycentres with empty `parents`; a barycentre's parent is the entry
+  after it in any child's `parents`. The root (usually barycentre 0, often
+  not listed; or a lone main star) has no orbit and sits at the origin.
+- **Orbital basis** of a body, from its raw angles in degrees, all negated:
+  `B = Rz(−Ω) · Rx(−i) · Rz(−ω)`, Ω the ascending node, i the inclination,
+  ω the argument of periapsis.
+- **Offset from the parent**: `F · B · [a(cos E − e), a·√(1−e²)·sin E, 0]`,
+  where E solves Kepler's equation for `M = M0 + 360° · (t − epoch) / P`
+  (P signed: negative runs backwards; epoch `timestamps.meanAnomaly`), and F
+  is the frame inherited from the parent (below). 1 AU = 499.004784 ls.
+- **Inherited frame**: a child of body n gets
+  `F_child = F_n · B_n · Rx(−axialTilt_n)` (axial tilt in radians as given;
+  0 for barycentres). The orbit-less root passes on the identity, whatever
+  its tilt.
+- **Binary rule**: when a body's parent is a barycentre, look among that
+  barycentre's children that are stars or barycentres for pairs (at least
+  one a star) with the same period (within 1e-6 relative), eccentricity
+  (within 1e-5), inclination and node (within 0.001°), and periapses 180°
+  apart (within 0.001°). If there is exactly one such pair and the body
+  isn't in it, multiply its frame by the basis B of the pair's lower-`bodyId`
+  member before applying its offset (and before passing the frame on).
+- Both the inherited frame and the binary rule are needed: without the
+  rule, HIP 49987 and Shinrarta Dezhra are off by hundreds of ls; without
+  the axial tilt, moons are off by up to 18 ls.
+- Distances can't fix a global rotation or mirror image, so the map's "up"
+  is the root's frame; that's enough for relative positions.
 
-**Verification, required.** The sources date each body's
-`distanceToArrival`. For every body in the test fixtures (Sol; HIP 49987 for
-barycentres and binaries; a system with moons of moons), the computed
-distance from the main star at that timestamp must match
-`distanceToArrival` within 0.1%, and the test reports the worst error. At
-least one fixture must have a moon far enough from its planet (tens of ls)
-that a wrong moon orbit would break that tolerance. This test pins down the conventions (which
-plane inclination is measured from, the direction of the node, units),
-since no published spec covers them. If it fails, the conventions are wrong
-and must be fixed before anything is drawn.
+**Verification, required.** A Rust test runs the same comparison on
+fixtures trimmed from Spansh dumps (at least Sol, HIP 49987, Shinrarta
+Dezhra, Colonia and Maia): every body's computed distance from the main
+star at its `timestamps.distanceToArrival` must be within 0.05 ls of
+`distanceToArrival`, and the test reports the worst.
 
 **EDSM fallback.** EDSM has no mean anomaly, ascending node or barycentre
 entries. Bodies are placed at periapsis with the node at 0°, and a
@@ -195,10 +220,14 @@ recorded".
 
 - **Surface ports and settlements**: on their body (from the Spansh dump's
   nesting, or EDSM's `body`).
-- **Orbital stations and megaships**: on the body EDSM names when it has the
-  station. Otherwise **inferred**: the body whose distance from the main
-  star, computed at the station's `updateTime`, is closest to the station's
-  `distanceToArrival`. A station is drawn with its body. No source gives
+- **Orbital stations and megaships**: compute every body's distance from
+  the main star at the station's `updateTime`; the candidates are the bodies
+  within 5 ls of the station's `distanceToArrival`. If EDSM names a body for
+  the station and it is a candidate, use it (`edsm`); otherwise the nearest
+  match (`inferred`). EDSM's link alone is not trusted: in Sol it puts
+  Daedalus at Earth while Spansh's fresh distance (171.9 ls) puts it at
+  Mercury. A station with no distance uses EDSM's body if there is one, and
+  is otherwise drawn at the main star, marked "position unknown". A station is drawn with its body. No source gives
   station orbits, so it's placed at its body and offset a few pixels on
   screen to keep it clickable. Distances to and from it are its body's and
   are shown with "≈" and "at <body>".
@@ -230,9 +259,9 @@ from the cache, then `view.wake()`).
 - **Orbits**: hairline ellipses from the backend's `centre/u/v`, in the line
   colour of the design system; an orbit fades out when it's only a few
   pixels across, so a planet's moons don't smear at system scale.
-- **Rings and belts**: translucent bands in the orbit plane of the body they
-  belong to, or the reference plane for a body without an orbit (their true
-  tilt isn't in the data).
+- **Rings and belts**: translucent bands in the equatorial plane of the body
+  they belong to: the frame its children inherit (see Orbit conventions),
+  which includes its axial tilt.
 - **Labels**: names as DOM labels in the existing label layer, like the
   galaxy's region and marker labels. They never overlap: stars first, then
   planets, then moons, then stations; ones that lose are hidden until zooming
@@ -322,6 +351,8 @@ The pane's **Bodies** tab, while the system map is shown:
   testing goes in Rust.
 - CI (Windows): frozen-lockfile install, typecheck and build, clippy with
   `-D warnings`, Rust tests.
+- README credits sdangit/orrery's research for the orbit conventions, in
+  "Data and credits".
 - Requests follow the existing etiquette: the shared user agent, 250 ms gap
   per site, one-hour cache.
 - The design system in `style.css` (LCARS frame, Elite hairlines) governs the
