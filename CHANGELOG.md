@@ -14,6 +14,10 @@
   word, and marked "≈". Bodies come from Spansh's per-system dump (EDSM as
   the fallback), cached for an hour. Layers → Fleet carriers shows them
   (off at first). "Galaxy map", M or Esc goes back.
+- **System map sky.** The Milky Way behind the orrery, as seen from the
+  system's part of the galaxy: one sky per band of distance from the core
+  and of the core's height in the sky, with the core in its real direction.
+  Opening the map keeps the galaxy map's heading.
 
 ## 0.3.0 (2026-11-15)
 

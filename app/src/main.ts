@@ -163,6 +163,7 @@ const systemList = new SystemList(document.createElement("div"), {
 const systemMapUi = new SystemMapUi({
   view,
   layer: systemLayer,
+  sky: systemSky,
   list: systemList,
   panel: systemPanel,
   hoverLabel: $("hover-label"),
@@ -1002,7 +1003,6 @@ canvas.addEventListener("webglcontextlost", (e) => {
 
 view.onFrame((now, dt) => {
   if (view.mode === "system") {
-    if (systemSky.step()) view.wake();
     systemMapUi.frame();
     hud.updateLines(now, dt, view.idle, systemMapUi.hudLines());
     return;

@@ -229,6 +229,18 @@ screen, and a body is drawn at its true size once it's that close. Orbits, rings
 own planes, tilts included. **Galaxy map**, M or Esc goes back to the galaxy
 exactly where you left it; choosing another system does too.
 
+Behind the orrery is the Milky Way as it would look from that part of the
+galaxy. Skies come in bands, not one per system: five by distance from the
+core (0–5, 5–15, 15–25, 25–35 and 35+ kly), and by how far the core sits
+above or below the plane in the sky, in 5° steps up to 30°. The core is in
+its real direction. The game doesn't say how a system is turned relative to
+the galaxy, so the system map takes the galaxy map's axes, with the galactic
+plane along the orrery's. The sky is a generic model galaxy (disc, spiral
+arms, bulge, dust lane, stars), drawn by the app the first time a band is
+needed, not Elite's own galaxy shape. Opening the map keeps the galaxy map's
+heading and a low angle, so the band of the Milky Way is in view; the
+readout shows the distance to the core and the band.
+
 Distances are measured from an anchor, the main star to start with. Hover
 anything for a line to it and the distance; click something to measure from
 it instead; double-click to fly there. The details pane gets two tabs:

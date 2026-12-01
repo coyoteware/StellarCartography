@@ -5,6 +5,8 @@
 import * as THREE from "three";
 import { systemMap, type SystemInfo, type SystemMap } from "../api";
 import type { SystemLayer, MapKey } from "../renderer/system";
+import type { SystemSky } from "../renderer/system-sky";
+import { BAND_NAMES, coreDirection, coreDistanceLy, skyBand, type SkyBand } from "../sky-bands";
 import type { View } from "../renderer/view";
 import type { SystemPanel } from "./details";
 import type { SystemList } from "./system-list";
@@ -13,12 +15,27 @@ import { errorText } from "./toast";
 
 /** How often positions are brought up to date (moons move noticeably in minutes). */
 const UPDATE_MS = 60_000;
-/** The camera looks down at the system from this far above the plane. */
-const ELEVATION = THREE.MathUtils.degToRad(55);
+/**
+ * On the way in the camera keeps the galaxy map's heading; its pitch is held
+ * to this range so the Milky Way band (on the plane) stays in view: with a
+ * 55° field, the horizon leaves the top of the screen above about 27°.
+ */
+const ENTRY_PITCH = [THREE.MathUtils.degToRad(15), THREE.MathUtils.degToRad(22)] as const;
+
+/** The direction to put the camera on entry, from the galaxy camera's. */
+function entryDirection(from: THREE.Vector3 | null): THREE.Vector3 {
+  const flat = from ? Math.hypot(from.x, from.z) : 0;
+  // Looking straight down there's no heading to keep: face the default way.
+  const az = from && flat > 1e-9 ? Math.atan2(from.x, from.z) : 0;
+  const pitch = THREE.MathUtils.clamp(from && flat > 1e-9 ? Math.atan2(from.y, flat) : ENTRY_PITCH[1], ...ENTRY_PITCH);
+  return new THREE.Vector3(Math.sin(az) * Math.cos(pitch), Math.sin(pitch), Math.cos(az) * Math.cos(pitch));
+}
 
 export interface SystemMapDeps {
   view: View;
   layer: SystemLayer;
+  /** The banded Milky Way behind the orrery. */
+  sky: SystemSky;
   list: SystemList;
   panel: SystemPanel;
   hoverLabel: HTMLElement;
@@ -35,6 +52,9 @@ export class SystemMapUi {
   private seq = 0;
   private timer = 0;
   private hovered: MapKey | null = null;
+  /** The galaxy camera's view direction when the map opened. */
+  private heading: THREE.Vector3 | null = null;
+  private band: SkyBand | null = null;
 
   constructor(private readonly deps: SystemMapDeps) {}
 
@@ -48,6 +68,9 @@ export class SystemMapUi {
     if (this.active) this.leave();
     this.system = system;
     this.map = null;
+    this.heading = view.camera.position.clone().sub(view.controls.target).normalize();
+    this.band = skyBand(system.pos);
+    this.deps.sky.set(this.band, coreDirection(system.pos));
     view.enterSystem();
     layer.clear();
     this.deps.onModeChange(true);
@@ -69,6 +92,8 @@ export class SystemMapUi {
     this.map = null;
     this.setHover(null);
     layer.clear();
+    this.deps.sky.clear();
+    this.band = null;
     view.leaveSystem();
     panel.setMapMode(false, null);
     this.say(null);
@@ -154,6 +179,7 @@ export class SystemMapUi {
   /** Per frame, from the view's loop. */
   frame(): void {
     const { view, layer } = this.deps;
+    if (this.deps.sky.step()) view.wake();
     // Far from the scene's origin, float precision on the GPU runs out:
     // re-centre on what the camera is looking at, moving the camera with it.
     const target = view.controls.target;
@@ -177,6 +203,8 @@ export class SystemMapUi {
     ];
     if (this.map && anchor) lines.push(`anchor  ${nameOf(this.map, anchor)}`);
     if (this.map) lines.push(`as of   ${new Date(this.map.at).toLocaleTimeString()}${this.map.approximate ? " (approximate)" : ""}`);
+    if (this.system) lines.push(`core    ${(coreDistanceLy(this.system.pos) / 1000).toFixed(1)} kly`);
+    if (this.band) lines.push(`sky     ${BAND_NAMES[this.band.distance]}`);
     return lines;
   }
 
@@ -255,7 +283,7 @@ export class SystemMapUi {
       const main = map.bodies.find((b) => b.mainStar) ?? map.bodies[0];
       layer.setOrigin(main.position);
       const range = Math.max(layer.extent * 2.2, 10);
-      view.lookAt(new THREE.Vector3(), range, new THREE.Vector3(0, Math.sin(ELEVATION), Math.cos(ELEVATION)));
+      view.lookAt(new THREE.Vector3(), range, entryDirection(this.heading));
     }
     this.say(map.bodies.length === 1 ? "No other bodies recorded." : null);
     this.renderList();
