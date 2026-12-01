@@ -43,6 +43,8 @@ pub struct Online {
     /// Friend positions by lowercased commander name (in memory only:
     /// they're stale the moment the friend jumps).
     friends: Mutex<HashMap<String, (Instant, FriendPosition)>>,
+    /// Tests only: send every request to this base (scheme and host) instead.
+    base: Option<String>,
 }
 
 fn now() -> i64 {
@@ -58,7 +60,14 @@ impl Online {
             .build()
             .expect("HTTP client");
         let cache = open_cache(cache_path).map_err(|e| eprintln!("details cache unavailable: {e:#}")).ok().map(Mutex::new);
-        Self { client, cache, last_request: Mutex::new(HashMap::new()), friends: Mutex::new(HashMap::new()) }
+        Self { client, cache, last_request: Mutex::new(HashMap::new()), friends: Mutex::new(HashMap::new()), base: None }
+    }
+
+    /// Tests only: requests go to `base` (a local stand-in for the sites).
+    #[cfg(test)]
+    fn with_base(cache_path: &Path, base: &str) -> Self {
+        let client = reqwest::Client::builder().no_proxy().timeout(Duration::from_secs(5)).build().expect("HTTP client");
+        Self { client, base: Some(base.to_string()), ..Self::new(cache_path) }
     }
 
     /// A commander's last known position from EDSM. `refresh` skips the
@@ -184,6 +193,15 @@ impl Online {
 
     async fn get(&self, site: &'static str, url: &str) -> Result<String> {
         self.throttle(site).await;
+        let rebased;
+        let url = match &self.base {
+            Some(base) => {
+                let path = url.split_once("://").and_then(|(_, rest)| rest.find('/').map(|i| &rest[i..])).unwrap_or("/");
+                rebased = format!("{base}{path}");
+                rebased.as_str()
+            }
+            None => url,
+        };
         let resp = self.client.get(url).send().await.map_err(|e| {
             if e.is_timeout() {
                 anyhow!("{site} didn't answer in time")
@@ -306,7 +324,12 @@ impl Online {
                 }),
             }
         }
-        let mut bodies = found.or(stale);
+        // Orbits don't go stale, so an old exact copy beats a fresh
+        // approximate answer (EDSM's); the statuses say it's a copy.
+        let mut bodies = match (found, stale) {
+            (Some(fresh), Some(old)) if fresh.approximate && !old.approximate => Some(old),
+            (fresh, old) => fresh.or(old),
+        };
         if let Some(b) = bodies.as_mut().filter(|b| b.source == Source::Spansh) {
             self.link_stations(b, id64, name, refresh).await;
         }
@@ -591,6 +614,83 @@ mod tests {
         assert_eq!(m.bodies.unwrap().bodies.len(), 1, "orbits don't go stale");
         let none = tauri::async_runtime::block_on(online.system_map(OnlineSource::Spansh, Some(1), "y", false, true));
         assert!(none.bodies.is_none());
+    }
+
+    /// A stand-in for the sites on localhost: each request is answered by
+    /// the first route whose prefix matches its path (404 otherwise).
+    fn serve(routes: Vec<(&'static str, u16, String)>) -> String {
+        use std::io::{Read, Write};
+        let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+        let addr = listener.local_addr().unwrap();
+        std::thread::spawn(move || {
+            for stream in listener.incoming() {
+                let Ok(mut s) = stream else { continue };
+                let mut buf = [0u8; 8192];
+                let n = s.read(&mut buf).unwrap_or(0);
+                let request = String::from_utf8_lossy(&buf[..n]).to_string();
+                let path = request.split_whitespace().nth(1).unwrap_or("").to_string();
+                let (status, body) = routes
+                    .iter()
+                    .find(|(prefix, ..)| path.starts_with(prefix))
+                    .map(|(_, status, body)| (*status, body.clone()))
+                    .unwrap_or((404, String::new()));
+                let reply = format!(
+                    "HTTP/1.1 {status} X\r\nContent-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{body}",
+                    body.len()
+                );
+                let _ = s.write_all(reply.as_bytes());
+            }
+        });
+        format!("http://{addr}")
+    }
+
+    const SOL: &str = include_str!("../../../crates/galaxy-core/src/orrery/fixtures/sol.json");
+    const EDSM_BODIES: &str = r#"{"id":1,"id64":634010113794,"name":"Pyramio XY-A c2","bodies":[{"bodyId":0,"name":"Pyramio XY-A c2","type":"Star","subType":"M (Red dwarf) Star","isMainStar":true,"distanceToArrival":0,"updateTime":"2026-11-28 10:52:12"},{"bodyId":1,"name":"Pyramio XY-A c2 1","type":"Planet","subType":"Icy body","parents":[{"Star":0}],"distanceToArrival":120,"semiMajorAxis":0.24,"orbitalPeriod":40.0,"orbitalEccentricity":0.01,"updateTime":"2026-11-28 10:52:12"}]}"#;
+
+    #[test]
+    fn map_falls_back_to_edsm_when_spansh_has_no_record() {
+        let base = serve(vec![
+            ("/api/dump/", 404, r#"{"error":"Could not find record"}"#.into()),
+            ("/api-system-v1/bodies", 200, EDSM_BODIES.into()),
+            ("/api-system-v1/stations", 200, "{}".into()),
+        ]);
+        let dir = tempfile::tempdir().unwrap();
+        let online = Online::with_base(&dir.path().join("c.sqlite"), &base);
+        let m = tauri::async_runtime::block_on(online.system_map(OnlineSource::Spansh, Some(634010113794), "Pyramio XY-A c2", false, false));
+        let b = m.bodies.unwrap();
+        assert_eq!((b.source, b.approximate, b.bodies.len()), (Source::Edsm, true, 2));
+        assert!(m.remote[0].source == Source::Spansh && m.remote[0].ok && m.remote[0].missing);
+        assert!(m.remote[1].source == Source::Edsm && m.remote[1].ok && !m.remote[1].missing);
+    }
+
+    #[test]
+    fn map_prefers_a_stale_exact_copy_to_a_fresh_approximate_answer() {
+        let base = serve(vec![
+            ("/api/dump/", 503, "<html>down</html>".into()),
+            ("/api-system-v1/bodies", 200, EDSM_BODIES.into()),
+            ("/api-system-v1/stations", 200, "{}".into()),
+        ]);
+        let dir = tempfile::tempdir().unwrap();
+        let online = Online::with_base(&dir.path().join("c.sqlite"), &base);
+        online.store(Source::Spansh, "bodies:634010113794", &galaxy_core::orrery::spansh::slim(SINGLE).unwrap());
+        online.cache.as_ref().unwrap().lock().unwrap().execute("UPDATE remote SET fetched_at = 1", []).unwrap();
+        let m = tauri::async_runtime::block_on(online.system_map(OnlineSource::Spansh, Some(634010113794), "Pyramio XY-A c2", false, false));
+        let b = m.bodies.unwrap();
+        assert_eq!((b.source, b.approximate), (Source::Spansh, false), "orbits don't go stale; EDSM's are approximate");
+        assert!(!m.remote[0].ok && m.remote[0].error.as_deref().unwrap_or("").contains("showing the copy"));
+    }
+
+    #[test]
+    fn map_links_spansh_stations_with_edsm() {
+        let stations = r#"{"name":"Sol","stations":[{"name":"Daedalus","type":"Orbis Starport","marketId":128016384,"body":{"id":7497,"name":"Earth"},"distanceToArrival":507}]}"#;
+        let base = serve(vec![("/api/dump/", 200, SOL.into()), ("/api-system-v1/stations", 200, stations.into())]);
+        let dir = tempfile::tempdir().unwrap();
+        let online = Online::with_base(&dir.path().join("c.sqlite"), &base);
+        let m = tauri::async_runtime::block_on(online.system_map(OnlineSource::Spansh, Some(10477373803), "Sol", false, false));
+        let b = m.bodies.unwrap();
+        let daedalus = b.stations.iter().find(|s| s.name == "Daedalus").unwrap();
+        assert_eq!(daedalus.edsm_body.as_deref(), Some("Earth"));
+        assert!(online.cached(Source::Edsm, "map-stations:10477373803").is_some(), "kept for the offline updates");
     }
 
     #[test]
