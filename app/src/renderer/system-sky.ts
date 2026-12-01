@@ -196,6 +196,8 @@ export class SystemSky {
       entry = {
         target: new THREE.WebGLCubeRenderTarget(FACE_SIZE, {
           type: this.hdr ? THREE.HalfFloatType : THREE.UnsignedByteType,
+          // The glow pass doesn't depth test: no need for six depth buffers.
+          depthBuffer: false,
           generateMipmaps: false,
           minFilter: THREE.LinearFilter,
           magFilter: THREE.LinearFilter,

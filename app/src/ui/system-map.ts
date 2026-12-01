@@ -22,11 +22,17 @@ const UPDATE_MS = 60_000;
  */
 const ENTRY_PITCH = [THREE.MathUtils.degToRad(15), THREE.MathUtils.degToRad(22)] as const;
 
-/** The direction to put the camera on entry, from the galaxy camera's. */
-function entryDirection(from: THREE.Vector3 | null): THREE.Vector3 {
+/**
+ * The direction to put the camera on entry, from the galaxy camera's view
+ * direction and its screen's up.
+ */
+function entryDirection(from: THREE.Vector3 | null, up: THREE.Vector3 | null): THREE.Vector3 {
   const flat = from ? Math.hypot(from.x, from.z) : 0;
-  // Looking straight down there's no heading to keep: face the default way.
-  const az = from && flat > 1e-9 ? Math.atan2(from.x, from.z) : 0;
+  // Looking straight down, the heading is which way is up on screen: the
+  // camera sits on the far side of that.
+  const upFlat = up ? Math.hypot(up.x, up.z) : 0;
+  const az =
+    from && flat > 1e-9 ? Math.atan2(from.x, from.z) : up && upFlat > 1e-9 ? Math.atan2(-up.x, -up.z) : 0;
   const pitch = THREE.MathUtils.clamp(from && flat > 1e-9 ? Math.atan2(from.y, flat) : ENTRY_PITCH[1], ...ENTRY_PITCH);
   return new THREE.Vector3(Math.sin(az) * Math.cos(pitch), Math.sin(pitch), Math.cos(az) * Math.cos(pitch));
 }
@@ -52,8 +58,9 @@ export class SystemMapUi {
   private seq = 0;
   private timer = 0;
   private hovered: MapKey | null = null;
-  /** The galaxy camera's view direction when the map opened. */
+  /** The galaxy camera's view direction, and its screen's up, when the map opened. */
   private heading: THREE.Vector3 | null = null;
+  private screenUp: THREE.Vector3 | null = null;
   private band: SkyBand | null = null;
 
   constructor(private readonly deps: SystemMapDeps) {}
@@ -69,6 +76,7 @@ export class SystemMapUi {
     this.system = system;
     this.map = null;
     this.heading = view.camera.position.clone().sub(view.controls.target).normalize();
+    this.screenUp = new THREE.Vector3(0, 1, 0).applyQuaternion(view.camera.quaternion);
     this.band = skyBand(system.pos);
     this.deps.sky.set(this.band, coreDirection(system.pos));
     view.enterSystem();
@@ -204,7 +212,10 @@ export class SystemMapUi {
     ];
     if (this.map && anchor) lines.push(`anchor  ${nameOf(this.map, anchor)}`);
     if (this.map) lines.push(`as of   ${new Date(this.map.at).toLocaleTimeString()}${this.map.approximate ? " (approximate)" : ""}`);
-    if (this.system) lines.push(`core    ${(coreDistanceLy(this.system.pos) / 1000).toFixed(1)} kly`);
+    if (this.system) {
+      const ly = coreDistanceLy(this.system.pos);
+      lines.push(`core    ${ly < 1000 ? `${Math.round(ly).toLocaleString()} ly` : `${(ly / 1000).toFixed(1)} kly`}`);
+    }
     if (this.band) lines.push(`sky     ${BAND_NAMES[this.band.distance]}`);
     return lines;
   }
@@ -284,7 +295,7 @@ export class SystemMapUi {
       const main = map.bodies.find((b) => b.mainStar) ?? map.bodies[0];
       layer.setOrigin(main.position);
       const range = Math.max(layer.extent * 2.2, 10);
-      view.lookAt(new THREE.Vector3(), range, entryDirection(this.heading));
+      view.lookAt(new THREE.Vector3(), range, entryDirection(this.heading, this.screenUp));
     }
     this.say(map.bodies.length === 1 ? "No other bodies recorded." : null);
     this.renderList();
