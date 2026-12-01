@@ -44,7 +44,7 @@ struct SystemResponse {
 }
 
 /// EDSM sends `[]` where an object is empty; read anything but an object as absent.
-fn lenient<'de, D: serde::Deserializer<'de>, T: serde::de::DeserializeOwned>(d: D) -> Result<Option<T>, D::Error> {
+pub(crate) fn lenient<'de, D: serde::Deserializer<'de>, T: serde::de::DeserializeOwned>(d: D) -> Result<Option<T>, D::Error> {
     let value = serde_json::Value::deserialize(d)?;
     if value.is_object() {
         serde_json::from_value(value).map(Some).map_err(serde::de::Error::custom)
@@ -144,7 +144,7 @@ struct UpdateTime {
 
 /// An object, or the type's default when EDSM answered with something else
 /// (`[]` for an unknown system). Malformed JSON is still an error.
-fn object<T: for<'de> Deserialize<'de> + Default>(json: &str, what: &str) -> Result<T> {
+pub(crate) fn object<T: for<'de> Deserialize<'de> + Default>(json: &str, what: &str) -> Result<T> {
     let value: serde_json::Value = serde_json::from_str(json).with_context(|| format!("EDSM {what}: not JSON"))?;
     if value.is_object() {
         serde_json::from_value(value).with_context(|| format!("unexpected EDSM {what} response"))

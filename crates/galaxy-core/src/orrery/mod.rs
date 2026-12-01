@@ -8,6 +8,7 @@
 //!
 //! Distances are light-seconds and times Unix seconds throughout.
 
+pub mod edsm;
 pub mod kepler;
 pub mod spansh;
 
