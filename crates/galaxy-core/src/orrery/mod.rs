@@ -153,6 +153,8 @@ pub struct MapBody {
     pub position_known: bool,
     /// Where along its orbit it is isn't known: it's drawn at periapsis.
     pub approximate: bool,
+    /// It orbits a planet.
+    pub moon: bool,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize)]
@@ -219,7 +221,11 @@ pub fn build(input: &SystemBodies, at: f64) -> SystemMap {
     let listed: HashMap<u32, &Body> =
         input.bodies.iter().filter(|b| b.kind != BodyKind::Barycentre).map(|b| (b.body_id, b)).collect();
     let main_pos = |t: f64| tree.main_star().map_or([0.0; 3], |m| tree.position(m, t));
-    let known = |b: &Body| b.orbit.is_some() || tree.parent(b.body_id).is_none();
+    // Only the main star sits at the root with no orbit: any other body
+    // without parents or an orbit (old EDSM records) is placed by distance.
+    let known = |b: &Body| {
+        b.orbit.is_some() || (tree.parent(b.body_id).is_none() && tree.main_star().is_none_or(|m| m == b.body_id))
+    };
     let phase_known = |b: &Body| b.orbit.as_ref().is_none_or(|o| o.phase_known);
     // A body without an orbit is drawn by its arrival distance; whatever
     // orbits it (its moons) moves with it, by this much.
@@ -293,6 +299,7 @@ pub fn build(input: &SystemBodies, at: f64) -> SystemMap {
                 landable: b.landable,
                 position_known: known(b),
                 approximate: input.approximate || !phase_known(b),
+                moon: list_parent.and_then(|p| listed.get(&p)).is_some_and(|p| p.kind == BodyKind::Planet),
             }
         })
         .collect();
@@ -452,6 +459,31 @@ mod tests {
         assert_eq!((lincoln.body, lincoln.link), (Some(named(&m, "Earth").body_id), StationLink::Edsm));
         let mars_high = station("Mars High");
         assert_eq!((mars_high.body, mars_high.link), (Some(named(&m, "Mars").body_id), StationLink::Inferred));
+    }
+
+    #[test]
+    fn parentless_bodies_are_placed_by_distance() {
+        let mut s = sol();
+        let mercury = s.bodies.iter_mut().find(|b| b.name == "Mercury").unwrap();
+        let recorded = mercury.distance_ls.unwrap();
+        mercury.parents.clear();
+        mercury.orbit = None;
+        let m = build(&s, 1_796_000_000.0);
+        let mercury = named(&m, "Mercury");
+        assert!(!mercury.position_known, "not drawn at the star as if known");
+        assert!((dist(mercury.position, named(&m, "Sol").position) - recorded).abs() < 1e-6);
+        assert!(named(&m, "Sol").position_known);
+    }
+
+    #[test]
+    fn moons_are_bodies_orbiting_planets() {
+        let m = build(&spansh::parse(include_str!("fixtures/shinrarta.json")).unwrap(), 1_796_000_000.0);
+        let c = named(&m, "Shinrarta Dezhra AB 1 c");
+        assert!(c.moon, "a moon of a circumbinary planet");
+        assert_eq!(c.depth, 1);
+        assert!(!named(&m, "Shinrarta Dezhra AB 1").moon);
+        let m = build(&sol(), 1_796_000_000.0);
+        assert!(named(&m, "Moon").moon && !named(&m, "Earth").moon && !named(&m, "Sol").moon);
     }
 
     #[test]

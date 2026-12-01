@@ -9,7 +9,8 @@
 use std::collections::BTreeMap;
 
 use anyhow::{Context, Result};
-use serde::{Deserialize, Serialize};
+use serde::de::DeserializeOwned;
+use serde::{Deserialize, Deserializer, Serialize};
 
 use super::{Body, BodyKind, Orbit, Ring, StationRec, SystemBodies, KM_PER_LS, KM_PER_SOLAR_RADIUS, LS_PER_AU};
 use crate::details::{clean, max_pad, normalize_time, pad_for_kind, station_kind, unix_from_iso, Source};
@@ -32,10 +33,17 @@ struct System {
     name: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     date: Option<String>,
-    #[serde(default)]
+    #[serde(default, deserialize_with = "lenient_vec")]
     bodies: Vec<RawBody>,
-    #[serde(default)]
+    #[serde(default, deserialize_with = "lenient_vec")]
     stations: Vec<RawStation>,
+}
+
+/// A list whose records that don't parse are left out: one odd record
+/// shouldn't cost the whole system (a missing list, or `null`, is empty).
+fn lenient_vec<'de, D: Deserializer<'de>, T: DeserializeOwned>(d: D) -> Result<Vec<T>, D::Error> {
+    let items = Option::<Vec<serde_json::Value>>::deserialize(d)?.unwrap_or_default();
+    Ok(items.into_iter().filter_map(|v| serde_json::from_value(v).ok()).collect())
 }
 
 #[derive(Deserialize, Serialize)]
@@ -74,15 +82,15 @@ struct RawBody {
     solar_radius: Option<f64>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     is_landable: Option<bool>,
-    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    #[serde(default, deserialize_with = "lenient_vec", skip_serializing_if = "Vec::is_empty")]
     rings: Vec<RawRing>,
-    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    #[serde(default, deserialize_with = "lenient_vec", skip_serializing_if = "Vec::is_empty")]
     belts: Vec<RawRing>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     distance_to_arrival: Option<f64>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     timestamps: Option<Timestamps>,
-    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    #[serde(default, deserialize_with = "lenient_vec", skip_serializing_if = "Vec::is_empty")]
     stations: Vec<RawStation>,
 }
 
@@ -291,6 +299,23 @@ mod tests {
         assert!(!o.phase_known);
         let earth = s.bodies.iter().find(|b| b.name == "Earth").unwrap();
         assert!(earth.orbit.as_ref().unwrap().phase_known);
+    }
+
+    #[test]
+    fn skips_malformed_records() {
+        let clean = parse(include_str!("fixtures/sol.json")).unwrap();
+        let mut v: serde_json::Value = serde_json::from_str(include_str!("fixtures/sol.json")).unwrap();
+        let bodies = v["system"]["bodies"].as_array_mut().unwrap();
+        bodies.push(serde_json::json!({ "name": "No id" }));
+        bodies.push(serde_json::json!({ "bodyId": 99, "name": null }));
+        let mercury = bodies.iter_mut().find(|b| b["name"] == "Mercury").unwrap();
+        mercury["rings"] = serde_json::json!([{ "name": "Bad", "innerRadius": "wide" }]);
+        mercury["stations"].as_array_mut().unwrap().push(serde_json::json!({ "name": 5 }));
+        v["system"]["stations"].as_array_mut().unwrap().push(serde_json::json!({ "name": ["x"] }));
+        let s = parse(&v.to_string()).expect("one bad record doesn't sink the system");
+        assert_eq!(s.bodies.len(), clean.bodies.len());
+        assert_eq!(s.stations.len(), clean.stations.len());
+        assert!(s.bodies.iter().all(|b| b.body_id != 99));
     }
 
     #[test]

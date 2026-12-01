@@ -114,9 +114,12 @@ fn unix(s: Option<&str>) -> Option<f64> {
     s.and_then(unix_from_iso).map(|t| t as f64)
 }
 
-/// Station kinds that stand on a body rather than orbit it.
-fn on_surface(kind: Option<&str>) -> bool {
-    matches!(kind, Some("Planetary port" | "Planetary outpost" | "Settlement"))
+/// Whether a station stands on a body rather than orbits it, from EDSM's
+/// type ("Planetary Construction Depot" and "Space Construction Depot" both
+/// read "Construction site") and the readable kind.
+fn on_surface(raw: Option<&str>, kind: Option<&str>) -> bool {
+    raw.is_some_and(|r| r.to_ascii_lowercase().contains("planetary"))
+        || matches!(kind, Some("Planetary port" | "Planetary outpost" | "Settlement"))
 }
 
 fn body(b: EdsmBody) -> Option<Body> {
@@ -179,7 +182,11 @@ pub fn parse(bodies: &str, stations: &str) -> Result<SystemBodies> {
                 name: clean(s.name.as_deref())?,
                 max_pad: pad_for_kind(kind.as_deref()),
                 carrier: kind.as_deref() == Some("Fleet carrier"),
-                surface_body: if on_surface(kind.as_deref()) { edsm_body.as_deref().and_then(by_name) } else { None },
+                surface_body: if on_surface(s.kind.as_deref(), kind.as_deref()) {
+                    edsm_body.as_deref().and_then(by_name)
+                } else {
+                    None
+                },
                 kind,
                 market_id: s.market_id,
                 distance_ls: s.distance_to_arrival,
@@ -238,6 +245,16 @@ mod tests {
         let links = station_bodies(STATIONS).unwrap();
         assert!(links.contains(&("Daedalus".into(), "Earth".into())));
         assert!(!links.iter().any(|(s, _)| s.starts_with("Rescue Ship")));
+    }
+
+    #[test]
+    fn construction_sites_on_a_body_are_surface_stations() {
+        let stations = r#"{"name":"HIP 49987","stations":[
+            {"name":"Planetary Construction Site: X","type":"Planetary Construction Depot","marketId":1,"body":{"id":137755,"name":"HIP 49987 AB 1 a"},"distanceToArrival":2519},
+            {"name":"Orbital Construction Site: Y","type":"Space Construction Depot","marketId":2,"body":{"id":137681,"name":"HIP 49987 AB 1"},"distanceToArrival":2524}]}"#;
+        let s = parse(BODIES, stations).unwrap();
+        assert_eq!(s.stations[0].surface_body, Some(30));
+        assert_eq!(s.stations[1].surface_body, None);
     }
 
     #[test]
