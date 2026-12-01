@@ -109,6 +109,7 @@ let viewSettings: ViewSettings = {
   sky: true,
   regions: false,
   mappedRegions: true,
+  carriers: false,
 };
 /** Built the first time it's shown (see `showRegions`). */
 let regions: RegionLayer | null = null;

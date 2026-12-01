@@ -34,6 +34,9 @@ import { FullScreenQuad } from "three/addons/postprocessing/Pass.js";
 
 type FrameCallback = (time: number, dt: number) => void;
 
+/** The galaxy, or one system's map (renderer/system.ts) in the same canvas. */
+export type ViewMode = "galaxy" | "system";
+
 /**
  * Keyboard flight for one frame. Each axis is -1, 0 or 1: moves are along the
  * galactic plane relative to where the camera faces (up is galactic north),
@@ -55,6 +58,8 @@ const ZOOM_SPEED = 1.6;
 const WORLD_UP = new THREE.Vector3(0, 1, 0);
 
 const BACKGROUND = new THREE.Vector3(3, 4, 10).divideScalar(255);
+/** The same background (bg-void) for the system map, which skips tone mapping. */
+const SYSTEM_BACKGROUND = new THREE.Color().setRGB(3 / 255, 4 / 255, 10 / 255, THREE.SRGBColorSpace);
 /** Frame rate while nothing moves (the location marker still pulses). */
 const IDLE_FPS = 12;
 /** Seconds of full-rate rendering after the last change. */
@@ -193,6 +198,10 @@ export class View {
   readonly sky = new THREE.Scene();
   /** Drawn after tone mapping, straight onto the canvas. */
   readonly overlay = new THREE.Scene();
+  /** The system map: drawn alone, straight onto the canvas, in system mode. */
+  readonly system = new THREE.Scene();
+  /** How far (light-seconds) the system map reaches, for the far clipping plane. */
+  systemExtent = 1;
   readonly camera: THREE.PerspectiveCamera;
   readonly controls: OrbitControls;
   /** False when the GPU can't render to half-float targets; brightness then clips at 1. */
@@ -210,6 +219,16 @@ export class View {
   private lastFrame = 0;
   private flight: { from: THREE.Vector3; to: THREE.Vector3; fromDist: number; toDist: number; start: number; duration: number } | null = null;
   private driver: (() => Drive) | null = null;
+  private currentMode: ViewMode = "galaxy";
+  /** The galaxy camera while the system map is shown. */
+  private parked: {
+    position: THREE.Vector3;
+    target: THREE.Vector3;
+    near: number;
+    far: number;
+    minDistance: number;
+    maxDistance: number;
+  } | null = null;
 
   constructor(readonly container: HTMLElement) {
     this.renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: "high-performance" });
@@ -271,6 +290,48 @@ export class View {
     this.controls.addEventListener("change", () => this.wake());
     new ResizeObserver(() => this.resize()).observe(container);
     this.resize();
+  }
+
+  get mode(): ViewMode {
+    return this.currentMode;
+  }
+
+  /** Switches to the system map, keeping the galaxy camera to go back to. */
+  enterSystem(): void {
+    if (this.currentMode === "system") return;
+    this.flight = null;
+    this.parked = {
+      position: this.camera.position.clone(),
+      target: this.controls.target.clone(),
+      near: this.camera.near,
+      far: this.camera.far,
+      minDistance: this.controls.minDistance,
+      maxDistance: this.controls.maxDistance,
+    };
+    // Light-seconds: from close round a moon to a whole system's outer reaches.
+    this.controls.minDistance = 1e-4;
+    this.controls.maxDistance = 5e6;
+    this.currentMode = "system";
+    this.wake();
+  }
+
+  /** Back to the galaxy, exactly where it was left. */
+  leaveSystem(): void {
+    if (this.currentMode === "galaxy") return;
+    this.flight = null;
+    const p = this.parked;
+    if (p) {
+      this.camera.position.copy(p.position);
+      this.controls.target.copy(p.target);
+      this.camera.near = p.near;
+      this.camera.far = p.far;
+      this.controls.minDistance = p.minDistance;
+      this.controls.maxDistance = p.maxDistance;
+      this.camera.updateProjectionMatrix();
+    }
+    this.parked = null;
+    this.currentMode = "galaxy";
+    this.wake();
   }
 
   /** Renders at full rate for a moment: call when anything visible changes. */
@@ -367,6 +428,20 @@ export class View {
 
   private render(): void {
     const r = this.renderer;
+    if (this.currentMode === "system") {
+      // The system scene doesn't depth test (system.ts), so the clipping
+      // planes only need to take in everything, from beside a moon to the
+      // far side of the system.
+      const dist = this.camera.position.distanceTo(this.controls.target);
+      this.camera.near = Math.max(dist * 1e-4, 1e-9);
+      this.camera.far = dist * 1e4 + 2 * this.systemExtent;
+      this.camera.updateProjectionMatrix();
+      r.setRenderTarget(null);
+      r.setClearColor(SYSTEM_BACKGROUND, 1);
+      r.clear();
+      r.render(this.system, this.camera);
+      return;
+    }
     r.setClearColor(0x000000, 1);
     r.setRenderTarget(this.glowTarget);
     r.clear();
