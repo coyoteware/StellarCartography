@@ -1,5 +1,20 @@
 # Changelog
 
+## Unreleased
+
+### New
+- **System map.** "System map" in a system's details (or M) swaps the galaxy
+  for an orrery of that system: stars, planets, moons and stations in 3D at
+  their true distances, where they are now, orbits, rings and tilts
+  included. Distances are measured from an anchor (the main star, or
+  whatever you click); hover anything for a line and the distance,
+  double-click to fly there. The details pane's new Bodies tab lists every
+  body and station with its distance, as the system's tree or nearest
+  first. Stations are drawn with their body, chosen by distance and EDSM's
+  word, and marked "≈". Bodies come from Spansh's per-system dump (EDSM as
+  the fallback), cached for an hour. Layers → Fleet carriers shows them
+  (off at first). "Galaxy map", M or Esc goes back.
+
 ## 0.3.0 (2026-11-15)
 
 ### New
