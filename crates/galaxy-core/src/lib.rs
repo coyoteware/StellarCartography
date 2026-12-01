@@ -9,12 +9,14 @@
 //!   the fuel model Spansh's route plotters ask for.
 //! * [`visited`]: reading the game's `VisitedStarsCache.dat`.
 //! * [`friends`]: other commanders' last known positions from EDSM.
+//! * [`orrery`]: a system's bodies and stations, positioned for the system map.
 
 pub mod details;
 pub mod friends;
 pub mod id64;
 pub mod journal;
 pub mod octree;
+pub mod orrery;
 pub mod ship;
 pub mod visited;
 

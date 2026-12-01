@@ -53,6 +53,10 @@ import { OverlayUi } from "./ui/overlay";
 import { PlacesUi, describePoi } from "./ui/places";
 import { Reminders } from "./ui/reminders";
 import { RouteUi } from "./ui/route";
+import { SystemLayer } from "./renderer/system";
+import { SystemSky } from "./renderer/system-sky";
+import { SystemList } from "./ui/system-list";
+import { SystemMapUi } from "./ui/system-map";
 import { setupSearch } from "./ui/search";
 import { SettingsPanel } from "./ui/settings";
 import { Splash } from "./ui/splash";
@@ -109,6 +113,7 @@ let viewSettings: ViewSettings = {
   sky: true,
   regions: false,
   mappedRegions: true,
+  carriers: false,
 };
 /** Built the first time it's shown (see `showRegions`). */
 let regions: RegionLayer | null = null;
@@ -132,13 +137,62 @@ const systemPanel = new SystemPanel($("info-panel"), {
   visited: (id64) => visitedById.get(id64),
   places: (id64, name) => places.inSystem(id64, name),
   onClose: () => {
+    systemMapUi.leave();
     selectionSeq++;
     selection.set(null);
     places.highlight(null);
     view.wake();
   },
   onError: (message) => toasts.error(message, { timeout: 8 }),
+  onMapToggle: () => toggleSystemMap(),
+  mapShown: () => systemMapUi.active,
+  onRefresh: () => systemMapUi.refresh(),
 });
+
+// --- System map --------------------------------------------------------------
+
+const systemLayer = new SystemLayer($("poi-labels"));
+view.system.add(systemLayer.object);
+const systemSky = new SystemSky(view.renderer, view.hdr);
+view.system.add(systemSky.object);
+// Off the critical path: the first system map shouldn't wait on these.
+void systemSky.warmUp(view.camera).catch((e) => console.warn("sky shaders:", e));
+const systemList = new SystemList(document.createElement("div"), {
+  onAnchor: (key) => systemMapUi.setAnchor(key),
+  onFly: (key) => systemMapUi.flyTo(key),
+  onHover: (key) => systemMapUi.listHover(key),
+});
+const systemMapUi = new SystemMapUi({
+  view,
+  layer: systemLayer,
+  sky: systemSky,
+  list: systemList,
+  panel: systemPanel,
+  hoverLabel: $("hover-label"),
+  message: $("map-message"),
+  carriers: () => viewSettings.carriers,
+  onModeChange: (on) => {
+    document.body.classList.toggle("system-mode", on);
+    $("layers-galaxy").hidden = on;
+    $("layers-system").hidden = !on;
+    hideHover();
+    updateHelp();
+  },
+});
+
+/** Opens the selected system's map, or goes back to the galaxy. */
+function toggleSystemMap(): void {
+  if (systemMapUi.active) systemMapUi.leave();
+  else if (systemPanel.shown) systemMapUi.enter(systemPanel.shown);
+}
+
+/** Runs a galaxy-map action, leaving the system map first. */
+const inGalaxy =
+  <A extends unknown[]>(action: (...args: A) => void) =>
+  (...args: A) => {
+    systemMapUi.leave();
+    action(...args);
+  };
 
 const overlay = new OverlayUi({
   toasts,
@@ -238,7 +292,7 @@ const reminders = new Reminders({
 const openSettings = { label: "Settings", run: () => void settingsPanel.open() };
 
 const showGalaxy = () => view.lookAt(edToWorld(SGR_A), 95_000, new THREE.Vector3(0, 0.8, 0.6));
-const showSol = () => view.flyTo(edToWorld(SOL), 120);
+const showSol = inGalaxy(() => view.flyTo(edToWorld(SOL), 120));
 
 // --- View settings -----------------------------------------------------------
 
@@ -277,6 +331,7 @@ function applyView(next: ViewSettings, persist = true): void {
   $<HTMLInputElement>("layer-regions").checked = next.regions;
   $<HTMLInputElement>("layer-mappedRegions").checked = next.mappedRegions;
   $("layer-mappedRegions").parentElement!.hidden = !next.regions;
+  $<HTMLInputElement>("layer-carriers").checked = next.carriers;
   overlay.sync();
   places.sync();
   applyDimming();
@@ -317,6 +372,7 @@ function showRegions(on: boolean): void {
 // --- Galaxy ------------------------------------------------------------------
 
 function select(system: SystemInfo, fly: boolean): void {
+  systemMapUi.leave();
   selectionSeq++;
   const pos = edToWorld(system.pos);
   selection.set(pos);
@@ -328,6 +384,7 @@ function select(system: SystemInfo, fly: boolean): void {
 
 /** Selects a point of interest's system (or, for one outside any system, just the spot). */
 async function selectPoi(poi: Poi, fly: boolean): Promise<void> {
+  systemMapUi.leave();
   const mine = ++selectionSeq;
   if (!poi.system) {
     const pos = edToWorld(poi.pos);
@@ -603,13 +660,13 @@ setupSearch($("search"), $("search-results"), {
   places: (query, limit) => places.search(query, limit),
   onError: (e) => toasts.error(`Search failed: ${errorText(e)}`, { timeout: 8 }),
 });
-const goGalaxy = () => view.flyTo(edToWorld(SGR_A), 95_000, 2);
-const goCommander = () => {
+const goGalaxy = inGalaxy(() => view.flyTo(edToWorld(SGR_A), 95_000, 2));
+const goCommander = inGalaxy(() => {
   const cur = commander.current();
   if (cur) view.flyTo(edToWorld(cur.pos), 80);
   // The button only shows once there is one; the key is always there.
   else toasts.show("There's no commander location yet.", "info", { timeout: 4 });
-};
+});
 // These sit among thousands of neighbours, so they're selected (marker and
 // details) as well as flown to.
 const goBookmark = (slot: Bookmark) => {
@@ -640,6 +697,11 @@ $("go-cmdr").addEventListener("click", goCommander);
 $("go-home").addEventListener("click", goHome);
 $("go-squadron").addEventListener("click", goSquadron);
 $("open-settings").addEventListener("click", () => void settingsPanel.open());
+$<HTMLInputElement>("layer-carriers").addEventListener("change", (e) => {
+  const carriers = (e.target as HTMLInputElement).checked;
+  applyView({ ...viewSettings, carriers });
+  systemMapUi.setCarriers(carriers);
+});
 for (const layer of ["glow", "stars", "route", "plot", "poi", "friends", "sky", "regions", "mappedRegions"] as const) {
   $<HTMLInputElement>(`layer-${layer}`).addEventListener("change", (e) =>
     applyView({ ...viewSettings, [layer]: (e.target as HTMLInputElement).checked }),
@@ -649,11 +711,13 @@ for (const layer of ["glow", "stars", "route", "plot", "poi", "friends", "sky", 
 // --- Keyboard ----------------------------------------------------------------
 
 const HELP = "Drag to rotate · right-drag to pan · scroll to zoom · click a star or marker for details";
+const MAP_HELP = "Drag to rotate · right-drag to pan · scroll to zoom · click to measure from · double-click to fly to";
 
 /** The hint in the corner names the key for the key list, whatever it is now. */
 function updateHelp(): void {
+  const help = systemMapUi.active ? MAP_HELP : HELP;
   const key = keyboard.bindings.get("keys").find(Boolean);
-  $("help").textContent = key ? `${HELP} · ${chordLabel(key)} for keys` : HELP;
+  $("help").textContent = key ? `${help} · ${chordLabel(key)} for keys` : help;
 }
 
 keyboard.on("goSol", showSol);
@@ -678,6 +742,21 @@ keyboard.on("search", () => {
   search.select();
 });
 keyboard.on("places", () => places.toggleOpen());
+keyboard.on("systemMap", toggleSystemMap);
+// Esc leaves the system map before it closes the details (whose own Escape
+// handler skips events already handled), unless a card is open or the key is
+// for a text box.
+window.addEventListener(
+  "keydown",
+  (e) => {
+    if (e.key !== "Escape" || !systemMapUi.active || e.defaultPrevented) return;
+    if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
+    if (document.querySelector("#settings:not([hidden]), #keys:not([hidden])")) return;
+    e.preventDefault();
+    systemMapUi.leave();
+  },
+  { capture: true },
+);
 keyboard.on("route", () => routeUi.toggleOpen());
 // One card at a time: each of these closes the other.
 keyboard.on("settings", () => {
@@ -872,12 +951,14 @@ view.controls.addEventListener("change", () => {
 canvas.addEventListener("pointermove", (e) => {
   if (e.buttons !== 0) return hideHover();
   hoverAt = canvasPoint(e);
+  if (systemMapUi.active) return systemMapUi.hover(hoverAt.x, hoverAt.y);
   // Each pick renders the visible points once, so don't do it every event.
   if (!hoverTimer) hoverTimer = window.setTimeout(hover, 80);
 });
 canvas.addEventListener("pointerleave", () => {
   hoverAt = null;
   hideHover();
+  if (systemMapUi.active) systemMapUi.clearHover();
 });
 canvas.addEventListener("pointerdown", (e) => {
   hideHover();
@@ -888,6 +969,7 @@ canvas.addEventListener("pointerdown", (e) => {
 canvas.addEventListener("pointerup", async (e) => {
   if (!down || Math.hypot(e.clientX - down.x, e.clientY - down.y) > 4) return;
   const { x, y } = canvasPoint(e);
+  if (systemMapUi.active) return systemMapUi.click(x, y);
   const pin = pickPin(x, y, 6);
   if (pin !== null) return selectPin(pin);
   const poi = pickPoi(x, y, 6);
@@ -908,6 +990,12 @@ canvas.addEventListener("pointerup", async (e) => {
   if (system && mine === selectionSeq) select(system, false);
 });
 
+canvas.addEventListener("dblclick", (e) => {
+  if (!systemMapUi.active) return;
+  const rect = canvas.getBoundingClientRect();
+  systemMapUi.dblclick(e.clientX - rect.left, e.clientY - rect.top);
+});
+
 canvas.addEventListener("webglcontextlost", (e) => {
   e.preventDefault();
   toasts.error("The graphics driver reset and the map stopped drawing.", {
@@ -916,6 +1004,11 @@ canvas.addEventListener("webglcontextlost", (e) => {
 });
 
 view.onFrame((now, dt) => {
+  if (view.mode === "system") {
+    systemMapUi.frame();
+    hud.updateLines(now, dt, view.idle, systemMapUi.hudLines());
+    return;
+  }
   if (cloud && cloud.object.visible) {
     cloud.update(view.camera, view.height, view.pixelRatio);
     if (cloud.busy) view.wake();
@@ -971,6 +1064,9 @@ if (import.meta.env.DEV) {
       reminders,
       settingsPanel,
       systemPanel,
+      systemMapUi,
+      systemLayer,
+      systemSky,
       keyboard,
       keysCard,
       get cloud() {

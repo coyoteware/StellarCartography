@@ -87,6 +87,7 @@ every row.
 | Galaxy glow, known systems, travel history, points of interest, plotted route, distant galaxies, galactic regions on/off | Shift+1 to Shift+7 |
 | Search | / or Ctrl+F |
 | Places open/closed | P |
+| System map / galaxy map | M |
 | Settings | Ctrl+, |
 | The list of keys | F1 or Shift+/ |
 
@@ -217,6 +218,64 @@ in `%LOCALAPPDATA%\io.github.stellarcartography.viewer\details-cache.sqlite`.
 Settings → System details switches the online source, or turns lookups off
 (journal only).
 
+## System map
+
+**System map** in a system's details (or M) swaps the galaxy for an orrery
+of that system: every star, planet and moon, and the stations, in 3D at
+their true distances in light-seconds, where they are now. Moons sit at
+their real distance from their planet, so zoom in to tell them apart
+(stations are drawn at their body, see below); markers keep their size on
+screen, and a body is drawn at its true size once it's that close. Orbits, rings and belts are drawn in their
+own planes, tilts included. **Galaxy map**, M or Esc goes back to the galaxy
+exactly where you left it; choosing another system does too.
+
+Behind the orrery is the Milky Way as it would look from that part of the
+galaxy. Skies come in bands, not one per system: five by distance from the
+core (0–5, 5–15, 15–25, 25–35 and 35+ kly), and by how far the core sits
+above or below the plane in the sky, in 5° steps up to 30°. The core is in
+its real direction. The game doesn't say how a system is turned relative to
+the galaxy, so the system map takes the galaxy map's axes, with the galactic
+plane along the orrery's. The sky is a generic model galaxy (disc, spiral
+arms, bulge, dust lane, stars), drawn by the app the first time a band is
+needed, not Elite's own galaxy shape. Opening the map keeps the galaxy map's
+heading and a low angle, so the band of the Milky Way is in view; the
+readout shows the distance to the core and the band.
+
+Distances are measured from an anchor, the main star to start with. Hover
+anything for a line to it and the distance; click something to measure from
+it instead; double-click to fly there. The details pane gets two tabs:
+**Bodies** lists every body and station with its distance from the anchor,
+either as the system's tree (**Orbit**, stations under their body,
+settlements folded) or nearest first (**Distance**), and works the same way
+as the map (hover, click, double-click; or Tab to a row, where Enter
+measures from it and Shift+Enter flies there), and says at the bottom where
+the bodies came from and how old they are; **Details** is the usual panel.
+Layers → **Fleet carriers** shows them on the map and in the list (off to
+start with: busy systems have hundreds). Positions are brought up to date
+every minute.
+
+No source gives station orbits, so a station is drawn with its body and its
+distances are the body's, marked "≈". Surface ports and settlements are on
+their body. For orbital stations the map takes the body whose distance from
+the arrival star matches the station's, using EDSM's word on which body it
+orbits to settle close calls (a planet or one of its moons); the hover label
+says when the body was inferred.
+
+The bodies come from [Spansh](https://spansh.co.uk)'s per-system dump, with
+EDSM's bodies list as the fallback, following Settings → System details (and
+nothing when online lookups are off). EDSM doesn't say where along its orbit
+each body is, so a map from EDSM alone is marked approximate; so are bodies
+Spansh only has from scans older than the game's reporting of it, drawn at
+the closest point of their orbit and marked "≈". Answers are
+cached for an hour with the system details, without the dump's market
+listings. The game doesn't publish how its orbital elements combine; the
+conventions here (all angles negated, each body's moons in its own tilted
+frame, circumbinary orbits in the binary's plane) follow
+[sdangit/orrery](https://github.com/sdangit/orrery)'s research. Checked
+against Spansh's recorded arrival distances across 11 systems and 261
+bodies, the worst was 0.028 ls out; the tests hold five of those systems to
+within 0.05 ls.
+
 ## Jump buttons
 
 Home and Squadron, under the search box (keys 4 and 5), fly to systems you
@@ -317,6 +376,7 @@ Actions tab with "release" set to the tag.
 
 - System catalogue: [EDSM](https://www.edsm.net) nightly dump `systemsWithCoordinates.json.gz`.
 - System details: [Spansh](https://spansh.co.uk) and [EDSM](https://www.edsm.net) APIs, looked up per system on demand.
+- System map: Spansh's per-system dump and EDSM's bodies and stations APIs, looked up per system on demand. The orbit conventions follow the research in [sdangit/orrery](https://github.com/sdangit/orrery) (MIT).
 - Map layers: [Spansh](https://spansh.co.uk) dump `galaxy_populated.json.gz`.
 - Points of interest: [EDAstro](https://edastro.com)'s Galactic Exploration
   Catalog, its copy of EDSM's Galactic Mapping Project, its fleet carrier list

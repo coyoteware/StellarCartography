@@ -47,6 +47,8 @@ export interface ViewSettings {
   regions: boolean;
   /** With the regions, the Galactic Mapping Project's names for parts of the galaxy. */
   mappedRegions: boolean;
+  /** Show fleet carriers on the system map and in its list. */
+  carriers: boolean;
 }
 
 /** Where the details panel looks systems up online; the other site is the fallback. */
@@ -411,6 +413,77 @@ export interface PlottedRoute {
   plottedAt: number;
 }
 
+/** Light-seconds in the system map's frame (the orbital plane is x–y, z its normal). */
+export type V3 = [number, number, number];
+export type BodyKind = "star" | "planet" | "barycentre";
+/** How a station was tied to its body (crates/galaxy-core/src/orrery/mod.rs). */
+export type StationLink = "surface" | "edsm" | "inferred" | "unknown";
+
+/** An orbit: the point at θ is centre + u·cos θ + v·sin θ. */
+export interface Ellipse {
+  centre: V3;
+  u: V3;
+  v: V3;
+}
+
+export interface MapRing {
+  name: string;
+  kind: string | null;
+  innerLs: number;
+  outerLs: number;
+}
+
+/** A star, planet or moon on the system map, in list order. */
+export interface MapBody {
+  bodyId: number;
+  name: string;
+  /** Without the system's name: "A 1 a". */
+  shortName: string;
+  kind: BodyKind;
+  subtype: string | null;
+  mainStar: boolean;
+  /** The nearest listed body it orbits (barycentres aren't listed). */
+  listParent: number | null;
+  depth: number;
+  position: V3;
+  orbit: Ellipse | null;
+  radiusLs: number | null;
+  rings: MapRing[];
+  /** The plane its rings lie in. */
+  ringAxes: [V3, V3];
+  landable: boolean;
+  /** False when the source gave no orbit: placed by its arrival distance. */
+  positionKnown: boolean;
+  /** Where along its orbit it is isn't known: drawn at periapsis. */
+  approximate: boolean;
+  /** It orbits a planet. */
+  moon: boolean;
+}
+
+export interface MapStation {
+  name: string;
+  kind: string | null;
+  maxPad: string | null;
+  marketId: number | null;
+  body: number | null;
+  link: StationLink;
+  carrier: boolean;
+  /** Its body's position: no source gives station orbits. */
+  position: V3;
+}
+
+/** Everything the system map draws, positioned for `at`. */
+export interface SystemMap {
+  source: DetailsSource | null;
+  asOf: string | null;
+  at: string;
+  /** EDSM only: where along their orbits the bodies are isn't known. */
+  approximate: boolean;
+  bodies: MapBody[];
+  stations: MapStation[];
+  remote: RemoteStatus[];
+}
+
 /** The active route as kept across restarts. */
 export interface SavedRoute {
   route: PlottedRoute;
@@ -433,6 +506,12 @@ export const datasetInfo = () => invoke<DataStatus>("dataset_info");
 /** Everything known about a system, from the journals and online sources. `refresh` skips the cache. */
 export const systemDetails = (id64: string | null, name: string, refresh = false) =>
   invoke<SystemDetails>("system_details", { id64, name, refresh });
+/**
+ * A system's bodies and stations for the system map, positioned for now.
+ * `refresh` skips the cache; `offline` only reads it (the periodic update).
+ */
+export const systemMap = (id64: string | null, name: string, refresh = false, offline = false) =>
+  invoke<SystemMap>("system_map", { id64, name, refresh, offline });
 /** Opens an EDSM, Inara or Spansh page in the default browser. */
 export const openExternal = (url: string) => invoke<void>("open_external", { url });
 export const visitedSystems = () => invoke<VisitedSystem[]>("visited_systems");

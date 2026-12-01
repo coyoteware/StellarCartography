@@ -111,6 +111,8 @@ pub struct ViewSettings {
     pub regions: bool,
     /// With the regions, the Galactic Mapping Project's names for parts of the galaxy.
     pub mapped_regions: bool,
+    /// Show fleet carriers on the system map and in its list.
+    pub carriers: bool,
 }
 
 impl Default for ViewSettings {
@@ -131,6 +133,8 @@ impl Default for ViewSettings {
             sky: true,
             regions: false,
             mapped_regions: true,
+            // Busy systems have dozens to hundreds of them.
+            carriers: false,
         }
     }
 }
@@ -170,6 +174,13 @@ impl Settings {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn fleet_carriers_start_hidden_and_old_files_still_load() {
+        assert!(!ViewSettings::default().carriers);
+        let old: ViewSettings = serde_json::from_str(r#"{"pointBudget":1000,"glow":false}"#).unwrap();
+        assert!(!old.carriers && !old.glow);
+    }
 
     #[test]
     fn round_trips_and_tolerates_missing_or_partial_files() {

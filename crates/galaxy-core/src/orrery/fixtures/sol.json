@@ -1,0 +1,1969 @@
+{
+  "system": {
+    "bodies": [
+      {
+        "axialTilt": -0.219615,
+        "belts": [
+          {
+            "innerRadius": 308170000000.0,
+            "name": "Asteroid Belt",
+            "outerRadius": 489190000000.0,
+            "type": "Rocky"
+          }
+        ],
+        "bodyId": 0,
+        "distanceToArrival": 0.0,
+        "mainStar": true,
+        "name": "Sol",
+        "solarRadius": 0.999999953989935,
+        "subType": "G (White-Yellow) Star",
+        "timestamps": {
+          "distanceToArrival": "2026-11-30T16:54:16Z"
+        },
+        "type": "Star"
+      },
+      {
+        "argOfPeriapsis": 29.124,
+        "ascendingNode": 48.331001,
+        "axialTilt": 0.036826,
+        "bodyId": 1,
+        "distanceToArrival": 171.341072,
+        "isLandable": true,
+        "meanAnomaly": 46.825548,
+        "name": "Mercury",
+        "orbitalEccentricity": 0.2056,
+        "orbitalInclination": 7.0,
+        "orbitalPeriod": 87.9691003097454,
+        "parents": [
+          {
+            "Star": 0
+          }
+        ],
+        "radius": 2439.7,
+        "semiMajorAxis": 0.387098364729585,
+        "stations": [
+          {
+            "distanceToArrival": 159.739478,
+            "id": 3534389760,
+            "landingPads": {
+              "large": 2,
+              "medium": 2,
+              "small": 4
+            },
+            "name": "Walz Depot",
+            "type": "Planetary Outpost",
+            "updateTime": "2026-11-25T16:41:09Z"
+          },
+          {
+            "distanceToArrival": 163.192661,
+            "id": 3534390016,
+            "landingPads": {
+              "large": 8,
+              "medium": 8,
+              "small": 8
+            },
+            "name": "Ehrlich City",
+            "type": "Planetary Port",
+            "updateTime": "2026-11-27T09:26:10Z"
+          },
+          {
+            "distanceToArrival": 167.038263,
+            "id": 3534391808,
+            "landingPads": {
+              "large": 2,
+              "medium": 2,
+              "small": 4
+            },
+            "name": "Furukawa Enterprise",
+            "type": "Planetary Outpost",
+            "updateTime": "2026-11-29T00:50:02Z"
+          }
+        ],
+        "subType": "Metal-rich body",
+        "timestamps": {
+          "distanceToArrival": "2026-11-30T16:54:16Z",
+          "meanAnomaly": "2026-11-30T16:54:16Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 55.186001,
+        "ascendingNode": 76.677999,
+        "axialTilt": 3.094469,
+        "bodyId": 2,
+        "distanceToArrival": 362.432989,
+        "isLandable": false,
+        "meanAnomaly": 232.267917,
+        "name": "Venus",
+        "orbitalEccentricity": 0.0067,
+        "orbitalInclination": 3.395,
+        "orbitalPeriod": 224.700997825023,
+        "parents": [
+          {
+            "Star": 0
+          }
+        ],
+        "radius": 6051.8,
+        "semiMajorAxis": 0.723325688208136,
+        "subType": "High metal content world",
+        "timestamps": {
+          "distanceToArrival": "2026-11-30T16:54:16Z",
+          "meanAnomaly": "2026-11-30T16:54:16Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 114.207832,
+        "ascendingNode": -11.260999,
+        "axialTilt": 0.401426,
+        "bodyId": 3,
+        "distanceToArrival": 507.337157,
+        "isLandable": false,
+        "meanAnomaly": 178.94274,
+        "name": "Earth",
+        "orbitalEccentricity": 0.0167,
+        "orbitalInclination": 0.0,
+        "orbitalPeriod": 365.256373253137,
+        "parents": [
+          {
+            "Star": 0
+          }
+        ],
+        "radius": 6378.1,
+        "semiMajorAxis": 1.00000072121293,
+        "subType": "Earth-like world",
+        "timestamps": {
+          "distanceToArrival": "2026-11-30T16:54:16Z",
+          "meanAnomaly": "2026-11-30T16:54:16Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 0.0,
+        "ascendingNode": 5.145,
+        "axialTilt": 0.11671,
+        "bodyId": 4,
+        "distanceToArrival": 508.288404,
+        "isLandable": false,
+        "meanAnomaly": 232.72851,
+        "name": "Moon",
+        "orbitalEccentricity": 0.0549,
+        "orbitalInclination": -23.434999,
+        "orbitalPeriod": 27.321582591088,
+        "parents": [
+          {
+            "Planet": 3
+          },
+          {
+            "Star": 0
+          }
+        ],
+        "radius": 1738.14,
+        "semiMajorAxis": 0.0025695481855902,
+        "subType": "Rocky body",
+        "timestamps": {
+          "distanceToArrival": "2026-11-30T16:54:16Z",
+          "meanAnomaly": "2026-11-30T16:54:16Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 286.536985,
+        "ascendingNode": 49.562,
+        "axialTilt": 0.439648,
+        "bodyId": 5,
+        "distanceToArrival": 829.967674,
+        "isLandable": false,
+        "meanAnomaly": 167.684059,
+        "name": "Mars",
+        "orbitalEccentricity": 0.0934,
+        "orbitalInclination": 1.85,
+        "orbitalPeriod": 686.971001602986,
+        "parents": [
+          {
+            "Star": 0
+          }
+        ],
+        "radius": 3396.2,
+        "semiMajorAxis": 1.52367856711137,
+        "subType": "Earth-like world",
+        "timestamps": {
+          "distanceToArrival": "2026-11-30T16:54:16Z",
+          "meanAnomaly": "2026-11-30T16:54:16Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 275.066007,
+        "ascendingNode": 100.491996,
+        "axialTilt": 0.054629,
+        "bodyId": 7,
+        "distanceToArrival": 2605.754148,
+        "isLandable": false,
+        "meanAnomaly": 268.803805,
+        "name": "Jupiter",
+        "orbitalEccentricity": 0.048775,
+        "orbitalInclination": 1.305,
+        "orbitalPeriod": 4332.58981340462,
+        "parents": [
+          {
+            "Star": 0
+          }
+        ],
+        "radius": 71492.0,
+        "rings": [
+          {
+            "innerRadius": 92000000.0,
+            "name": "Jupiter Halo Ring",
+            "outerRadius": 182000000.0,
+            "type": "Rocky"
+          }
+        ],
+        "semiMajorAxis": 5.20426581400207,
+        "subType": "Class I gas giant",
+        "timestamps": {
+          "distanceToArrival": "2026-11-30T16:54:16Z",
+          "meanAnomaly": "2026-11-30T16:54:16Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 0.0,
+        "ascendingNode": 0.0,
+        "axialTilt": 0.0,
+        "bodyId": 9,
+        "distanceToArrival": 2604.45745,
+        "isLandable": false,
+        "meanAnomaly": 60.500673,
+        "name": "Io",
+        "orbitalEccentricity": 0.0041,
+        "orbitalInclination": 0.05,
+        "orbitalPeriod": 1.76913767225694,
+        "parents": [
+          {
+            "Planet": 7
+          },
+          {
+            "Star": 0
+          }
+        ],
+        "radius": 1821.3,
+        "semiMajorAxis": 0.00281888995628485,
+        "subType": "Rocky body",
+        "timestamps": {
+          "distanceToArrival": "2026-11-30T16:54:16Z",
+          "meanAnomaly": "2026-11-30T16:54:16Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 0.0,
+        "ascendingNode": 0.0,
+        "axialTilt": 0.0,
+        "bodyId": 10,
+        "distanceToArrival": 2603.918685,
+        "isLandable": true,
+        "meanAnomaly": 48.218555,
+        "name": "Europa",
+        "orbitalEccentricity": 0.009,
+        "orbitalInclination": 0.47,
+        "orbitalPeriod": 3.55118106084491,
+        "parents": [
+          {
+            "Planet": 7
+          },
+          {
+            "Star": 0
+          }
+        ],
+        "radius": 1560.8,
+        "semiMajorAxis": 0.00448468881725732,
+        "stations": [
+          {
+            "distanceToArrival": 2607.994519,
+            "id": 3534390272,
+            "landingPads": {
+              "large": 4,
+              "medium": 4,
+              "small": 4
+            },
+            "name": "Haberlandt Survey",
+            "type": "Planetary Outpost",
+            "updateTime": "2026-11-28T23:23:22Z"
+          },
+          {
+            "id": 3534390528,
+            "name": "Illy Enterprise",
+            "updateTime": "2026-11-21T17:33:48Z"
+          },
+          {
+            "id": 3534392064,
+            "name": "Fung's Claim",
+            "updateTime": "2026-10-17T07:29:32Z"
+          },
+          {
+            "id": 3534392832,
+            "name": "Chargaff Reach",
+            "updateTime": "2026-10-17T07:22:18Z"
+          },
+          {
+            "distanceToArrival": 2607.829386,
+            "id": 3802402816,
+            "landingPads": {
+              "large": 2,
+              "medium": 0,
+              "small": 2
+            },
+            "name": "Majoro Entertainment Complex",
+            "type": "Settlement",
+            "updateTime": "2026-11-29T14:29:44Z"
+          }
+        ],
+        "subType": "Icy body",
+        "timestamps": {
+          "distanceToArrival": "2026-11-30T16:54:16Z",
+          "meanAnomaly": "2026-11-30T16:54:16Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 0.0,
+        "ascendingNode": 0.0,
+        "axialTilt": 0.00576,
+        "bodyId": 11,
+        "distanceToArrival": 2609.206985,
+        "isLandable": true,
+        "meanAnomaly": 277.720272,
+        "name": "Ganymede",
+        "orbitalEccentricity": 0.0013,
+        "orbitalInclination": 0.2,
+        "orbitalPeriod": 7.15455288688657,
+        "parents": [
+          {
+            "Planet": 7
+          },
+          {
+            "Star": 0
+          }
+        ],
+        "radius": 2634.1,
+        "semiMajorAxis": 0.00715518085782885,
+        "stations": [
+          {
+            "distanceToArrival": 2607.083765,
+            "id": 3534390784,
+            "landingPads": {
+              "large": 4,
+              "medium": 4,
+              "small": 4
+            },
+            "name": "Durrance Camp",
+            "type": "Planetary Outpost",
+            "updateTime": "2026-11-28T22:49:26Z"
+          },
+          {
+            "distanceToArrival": 2609.441809,
+            "id": 3802408704,
+            "landingPads": {
+              "large": 0,
+              "medium": 1,
+              "small": 0
+            },
+            "name": "Kvitka Dredging Enterprise",
+            "type": "Settlement",
+            "updateTime": "2026-11-14T12:40:58Z"
+          },
+          {
+            "distanceToArrival": 2606.742199,
+            "id": 3802408960,
+            "landingPads": {
+              "large": 1,
+              "medium": 0,
+              "small": 1
+            },
+            "name": "Grebby Prospecting",
+            "type": "Settlement",
+            "updateTime": "2026-11-25T01:20:36Z"
+          },
+          {
+            "distanceToArrival": 2606.754031,
+            "id": 3802409216,
+            "landingPads": {
+              "large": 0,
+              "medium": 1,
+              "small": 0
+            },
+            "name": "Bruno's Encampment",
+            "type": "Settlement",
+            "updateTime": "2026-11-28T20:03:28Z"
+          },
+          {
+            "distanceToArrival": 2606.155203,
+            "id": 3802409472,
+            "landingPads": {
+              "large": 0,
+              "medium": 1,
+              "small": 0
+            },
+            "name": "Malins's Camp",
+            "type": "Settlement",
+            "updateTime": "2026-11-25T06:08:52Z"
+          }
+        ],
+        "subType": "Rocky body",
+        "timestamps": {
+          "distanceToArrival": "2026-11-30T16:54:16Z",
+          "meanAnomaly": "2026-11-30T16:54:16Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 0.0,
+        "ascendingNode": 0.0,
+        "axialTilt": 0.0,
+        "bodyId": 12,
+        "distanceToArrival": 2605.88811,
+        "isLandable": true,
+        "meanAnomaly": 352.172254,
+        "name": "Callisto",
+        "orbitalEccentricity": 0.0074,
+        "orbitalInclination": 0.192,
+        "orbitalPeriod": 16.6890176909954,
+        "parents": [
+          {
+            "Planet": 7
+          },
+          {
+            "Star": 0
+          }
+        ],
+        "radius": 2410.0,
+        "semiMajorAxis": 0.0125850699585354,
+        "stations": [
+          {
+            "distanceToArrival": 2609.285427,
+            "id": 3534391296,
+            "landingPads": {
+              "large": 2,
+              "medium": 2,
+              "small": 4
+            },
+            "name": "Schottky Reformatory",
+            "type": "Planetary Outpost",
+            "updateTime": "2026-11-29T07:19:21Z"
+          },
+          {
+            "id": 3534391552,
+            "name": "Daimler Camp",
+            "updateTime": "2026-09-29T04:26:53Z"
+          },
+          {
+            "distanceToArrival": 2601.769637,
+            "id": 3802403072,
+            "landingPads": {
+              "large": 2,
+              "medium": 0,
+              "small": 2
+            },
+            "name": "Hidalgo's Slumber",
+            "type": "Settlement",
+            "updateTime": "2026-11-18T12:43:20Z"
+          },
+          {
+            "distanceToArrival": 2612.045077,
+            "id": 3802403328,
+            "landingPads": {
+              "large": 1,
+              "medium": 0,
+              "small": 0
+            },
+            "name": "Alasa Industries",
+            "type": "Settlement",
+            "updateTime": "2026-11-27T16:38:30Z"
+          },
+          {
+            "distanceToArrival": 2611.993145,
+            "id": 3802403584,
+            "landingPads": {
+              "large": 1,
+              "medium": 0,
+              "small": 0
+            },
+            "name": "Fraser Industrial Moulding",
+            "type": "Settlement",
+            "updateTime": "2026-11-24T23:45:15Z"
+          },
+          {
+            "distanceToArrival": 2601.796685,
+            "id": 3802403840,
+            "landingPads": {
+              "large": 0,
+              "medium": 1,
+              "small": 0
+            },
+            "name": "Bourne Mining Installation",
+            "type": "Settlement",
+            "updateTime": "2026-11-18T01:59:34Z"
+          },
+          {
+            "distanceToArrival": 2608.322643,
+            "id": 3802404096,
+            "landingPads": {
+              "large": 1,
+              "medium": 0,
+              "small": 0
+            },
+            "name": "Vadamootoo Mining Base",
+            "type": "Settlement",
+            "updateTime": "2026-11-29T17:24:43Z"
+          },
+          {
+            "distanceToArrival": 2608.305509,
+            "id": 3802404352,
+            "landingPads": {
+              "large": 1,
+              "medium": 0,
+              "small": 0
+            },
+            "name": "Dewsnap Prospecting Station",
+            "type": "Settlement",
+            "updateTime": "2026-11-29T17:35:07Z"
+          }
+        ],
+        "subType": "Rocky body",
+        "timestamps": {
+          "distanceToArrival": "2026-11-30T16:54:16Z",
+          "meanAnomaly": "2026-11-30T16:54:16Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 336.013854,
+        "ascendingNode": 113.642812,
+        "axialTilt": 0.466526,
+        "bodyId": 13,
+        "distanceToArrival": 4710.993038,
+        "isLandable": false,
+        "meanAnomaly": 288.417416,
+        "name": "Saturn",
+        "orbitalEccentricity": 0.055723,
+        "orbitalInclination": 2.48524,
+        "orbitalPeriod": 10759.2196652183,
+        "parents": [
+          {
+            "Star": 0
+          }
+        ],
+        "radius": 59000.0,
+        "rings": [
+          {
+            "innerRadius": 74500000.0,
+            "name": "D Ring",
+            "outerRadius": 140180000.0,
+            "type": "Icy"
+          }
+        ],
+        "semiMajorAxis": 9.58201532428048,
+        "subType": "Class I gas giant",
+        "timestamps": {
+          "distanceToArrival": "2026-11-30T16:54:16Z",
+          "meanAnomaly": "2026-11-30T16:54:16Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 0.0,
+        "ascendingNode": 0.0,
+        "axialTilt": 0.0,
+        "bodyId": 15,
+        "distanceToArrival": 4711.459375,
+        "isLandable": true,
+        "meanAnomaly": 234.809753,
+        "name": "Enceladus",
+        "orbitalEccentricity": 0.0047,
+        "orbitalInclination": 0.019,
+        "orbitalPeriod": 1.37021799606481,
+        "parents": [
+          {
+            "Planet": 13
+          },
+          {
+            "Star": 0
+          }
+        ],
+        "radius": 252.1,
+        "semiMajorAxis": 0.00159058386054828,
+        "stations": [
+          {
+            "distanceToArrival": 4711.783611,
+            "id": 3908612352,
+            "landingPads": {
+              "large": 2,
+              "medium": 0,
+              "small": 2
+            },
+            "name": "Ikeda Tourist Zone",
+            "type": "Settlement",
+            "updateTime": "2026-11-29T09:24:05Z"
+          }
+        ],
+        "subType": "Icy body",
+        "timestamps": {
+          "distanceToArrival": "2026-11-30T16:54:16Z",
+          "meanAnomaly": "2026-11-30T16:54:16Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 0.0,
+        "ascendingNode": 0.0,
+        "axialTilt": 0.0,
+        "bodyId": 16,
+        "distanceToArrival": 4710.1222,
+        "isLandable": true,
+        "meanAnomaly": 98.641857,
+        "name": "Tethys",
+        "orbitalEccentricity": 0.0001,
+        "orbitalInclination": 1.12,
+        "orbitalPeriod": 1.887801965625,
+        "parents": [
+          {
+            "Planet": 13
+          },
+          {
+            "Star": 0
+          }
+        ],
+        "radius": 531.1,
+        "semiMajorAxis": 0.00196940605434916,
+        "stations": [
+          {
+            "distanceToArrival": 4711.477054,
+            "id": 3802405120,
+            "landingPads": {
+              "large": 2,
+              "medium": 0,
+              "small": 2
+            },
+            "name": "Kvitka's Origin",
+            "type": "Settlement",
+            "updateTime": "2026-11-22T23:35:20Z"
+          }
+        ],
+        "subType": "Icy body",
+        "timestamps": {
+          "distanceToArrival": "2026-11-30T16:54:16Z",
+          "meanAnomaly": "2026-11-30T16:54:16Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 0.0,
+        "ascendingNode": 0.0,
+        "axialTilt": 0.0,
+        "bodyId": 17,
+        "distanceToArrival": 4712.10616,
+        "isLandable": true,
+        "meanAnomaly": 273.866495,
+        "name": "Dione",
+        "orbitalEccentricity": 0.0022,
+        "orbitalInclination": 0.019,
+        "orbitalPeriod": 2.73691510988426,
+        "parents": [
+          {
+            "Planet": 13
+          },
+          {
+            "Star": 0
+          }
+        ],
+        "radius": 561.4,
+        "semiMajorAxis": 0.00252273603936373,
+        "stations": [
+          {
+            "distanceToArrival": 4712.111998,
+            "id": 3802402560,
+            "landingPads": {
+              "large": 0,
+              "medium": 1,
+              "small": 0
+            },
+            "name": "Ndiaye Hospitality Complex",
+            "type": "Settlement",
+            "updateTime": "2026-11-30T18:38:19Z"
+          }
+        ],
+        "subType": "Icy body",
+        "timestamps": {
+          "distanceToArrival": "2026-11-30T16:54:16Z",
+          "meanAnomaly": "2026-11-30T16:54:16Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 0.0,
+        "ascendingNode": 0.0,
+        "axialTilt": 0.0,
+        "bodyId": 18,
+        "distanceToArrival": 4710.191684,
+        "isLandable": true,
+        "meanAnomaly": 44.217652,
+        "name": "Rhea",
+        "orbitalEccentricity": 0.001258,
+        "orbitalInclination": 0.345,
+        "orbitalPeriod": 4.5182117847338,
+        "parents": [
+          {
+            "Planet": 13
+          },
+          {
+            "Star": 0
+          }
+        ],
+        "radius": 763.8,
+        "semiMajorAxis": 0.00352349880246312,
+        "stations": [
+          {
+            "distanceToArrival": 4710.202373,
+            "id": 3802404608,
+            "landingPads": {
+              "large": 2,
+              "medium": 0,
+              "small": 2
+            },
+            "name": "Bibeau's Wandering",
+            "type": "Settlement",
+            "updateTime": "2026-11-26T14:28:50Z"
+          }
+        ],
+        "subType": "Icy body",
+        "timestamps": {
+          "distanceToArrival": "2026-11-30T16:54:16Z",
+          "meanAnomaly": "2026-11-30T16:54:16Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 0.0,
+        "ascendingNode": 0.0,
+        "axialTilt": 0.0,
+        "bodyId": 19,
+        "distanceToArrival": 4714.494091,
+        "isLandable": false,
+        "meanAnomaly": 270.405374,
+        "name": "Titan",
+        "orbitalEccentricity": 0.0288,
+        "orbitalInclination": 0.34854,
+        "orbitalPeriod": 15.9449992632407,
+        "parents": [
+          {
+            "Planet": 13
+          },
+          {
+            "Star": 0
+          }
+        ],
+        "radius": 2576.0,
+        "semiMajorAxis": 0.00816769490765345,
+        "subType": "Rocky Ice world",
+        "timestamps": {
+          "distanceToArrival": "2026-11-30T16:54:16Z",
+          "meanAnomaly": "2026-11-30T16:54:16Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 0.0,
+        "ascendingNode": 0.0,
+        "axialTilt": 0.0,
+        "bodyId": 20,
+        "distanceToArrival": 4714.827635,
+        "isLandable": true,
+        "meanAnomaly": 350.820544,
+        "name": "Iapetus",
+        "orbitalEccentricity": 0.028612,
+        "orbitalInclination": 15.47,
+        "orbitalPeriod": 79.3215025354282,
+        "parents": [
+          {
+            "Planet": 13
+          },
+          {
+            "Star": 0
+          }
+        ],
+        "radius": 734.5,
+        "semiMajorAxis": 0.0238026074219779,
+        "stations": [
+          {
+            "distanceToArrival": 4714.65216,
+            "id": 128677511,
+            "landingPads": {
+              "large": 3,
+              "medium": 3,
+              "small": 2
+            },
+            "name": "Dekker's Yard",
+            "type": "Planetary Outpost",
+            "updateTime": "2026-11-30T22:08:05Z"
+          },
+          {
+            "distanceToArrival": 4715.587603,
+            "id": 3802407168,
+            "landingPads": {
+              "large": 0,
+              "medium": 1,
+              "small": 0
+            },
+            "name": "Mendy Excavation Site",
+            "type": "Settlement",
+            "updateTime": "2026-11-29T17:56:46Z"
+          },
+          {
+            "distanceToArrival": 4716.460195,
+            "id": 3802407424,
+            "landingPads": {
+              "large": 1,
+              "medium": 0,
+              "small": 0
+            },
+            "name": "Mathibeli Excavation Station",
+            "type": "Settlement",
+            "updateTime": "2026-11-28T14:10:32Z"
+          },
+          {
+            "distanceToArrival": 4718.831118,
+            "id": 3802407680,
+            "landingPads": {
+              "large": 1,
+              "medium": 0,
+              "small": 2
+            },
+            "name": "Aithal Garrison",
+            "type": "Settlement",
+            "updateTime": "2026-11-25T01:19:11Z"
+          },
+          {
+            "distanceToArrival": 4718.039204,
+            "id": 3802407936,
+            "landingPads": {
+              "large": 1,
+              "medium": 0,
+              "small": 2
+            },
+            "name": "Banyard Command Outpost",
+            "type": "Settlement",
+            "updateTime": "2026-10-30T23:49:55Z"
+          }
+        ],
+        "subType": "Rocky body",
+        "timestamps": {
+          "distanceToArrival": "2026-11-30T16:54:16Z",
+          "meanAnomaly": "2026-11-30T16:54:16Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 96.998853,
+        "ascendingNode": 73.999342,
+        "axialTilt": 1.706408,
+        "bodyId": 22,
+        "distanceToArrival": 9143.544985,
+        "isLandable": false,
+        "meanAnomaly": 3.772516,
+        "name": "Uranus",
+        "orbitalEccentricity": 0.04722,
+        "orbitalInclination": 0.772556,
+        "orbitalPeriod": 30687.1498900431,
+        "parents": [
+          {
+            "Star": 0
+          }
+        ],
+        "radius": 25559.0,
+        "rings": [
+          {
+            "innerRadius": 30890000.0,
+            "name": "ZetaCC Ring",
+            "outerRadius": 103000000.0,
+            "type": "Icy"
+          }
+        ],
+        "semiMajorAxis": 19.2294090293547,
+        "subType": "Class I gas giant",
+        "timestamps": {
+          "distanceToArrival": "2026-11-30T16:54:16Z",
+          "meanAnomaly": "2026-11-30T16:54:16Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 0.0,
+        "ascendingNode": 0.0,
+        "axialTilt": 0.0,
+        "bodyId": 24,
+        "distanceToArrival": 9143.858171,
+        "isLandable": true,
+        "meanAnomaly": 59.75831,
+        "name": "Ariel",
+        "orbitalEccentricity": 0.0012,
+        "orbitalInclination": 0.26,
+        "orbitalPeriod": 2.51999994119213,
+        "parents": [
+          {
+            "Planet": 22
+          },
+          {
+            "Star": 0
+          }
+        ],
+        "radius": 578.9,
+        "semiMajorAxis": 0.001276889632752,
+        "stations": [
+          {
+            "distanceToArrival": 9143.704648,
+            "id": 3802401024,
+            "landingPads": {
+              "large": 0,
+              "medium": 0,
+              "small": 1
+            },
+            "name": "Lamar's Prospect",
+            "type": "Settlement",
+            "updateTime": "2026-11-29T18:12:52Z"
+          },
+          {
+            "distanceToArrival": 9142.905632,
+            "id": 3802401280,
+            "landingPads": {
+              "large": 0,
+              "medium": 0,
+              "small": 1
+            },
+            "name": "Deshpande Mining Exchange",
+            "type": "Settlement",
+            "updateTime": "2026-11-26T14:43:22Z"
+          },
+          {
+            "distanceToArrival": 9143.036521,
+            "id": 3802401536,
+            "landingPads": {
+              "large": 1,
+              "medium": 0,
+              "small": 0
+            },
+            "name": "Abimbola Metallurgic Reserve",
+            "type": "Settlement",
+            "updateTime": "2026-11-18T14:35:50Z"
+          },
+          {
+            "distanceToArrival": 9143.92648,
+            "id": 3802401792,
+            "landingPads": {
+              "large": 0,
+              "medium": 1,
+              "small": 0
+            },
+            "name": "Hirano Mineralogic Territory",
+            "type": "Settlement",
+            "updateTime": "2026-11-27T15:35:56Z"
+          },
+          {
+            "distanceToArrival": 9144.142382,
+            "id": 3802402048,
+            "landingPads": {
+              "large": 1,
+              "medium": 0,
+              "small": 2
+            },
+            "name": "Pavlenko's Reception",
+            "type": "Settlement",
+            "updateTime": "2026-11-27T20:36:29Z"
+          },
+          {
+            "distanceToArrival": 9144.1565,
+            "id": 3802402304,
+            "landingPads": {
+              "large": 1,
+              "medium": 0,
+              "small": 0
+            },
+            "name": "Avery Manufacturing Hub",
+            "type": "Settlement",
+            "updateTime": "2026-11-27T17:18:16Z"
+          }
+        ],
+        "subType": "Rocky body",
+        "timestamps": {
+          "distanceToArrival": "2026-11-30T16:54:16Z",
+          "meanAnomaly": "2026-11-30T16:54:16Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 0.0,
+        "ascendingNode": 0.0,
+        "axialTilt": 0.0,
+        "bodyId": 25,
+        "distanceToArrival": 9144.34837,
+        "isLandable": true,
+        "meanAnomaly": 23.601135,
+        "name": "Umbriel",
+        "orbitalEccentricity": 0.0039,
+        "orbitalInclination": 0.128,
+        "orbitalPeriod": 4.14400002746528,
+        "parents": [
+          {
+            "Planet": 22
+          },
+          {
+            "Star": 0
+          }
+        ],
+        "radius": 584.7,
+        "semiMajorAxis": 0.00177809983346524,
+        "stations": [
+          {
+            "distanceToArrival": 9144.308839,
+            "id": 3802404864,
+            "landingPads": {
+              "large": 1,
+              "medium": 0,
+              "small": 2
+            },
+            "name": "Correa Entertainment Complex",
+            "type": "Settlement",
+            "updateTime": "2026-11-30T18:28:45Z"
+          }
+        ],
+        "subType": "Icy body",
+        "timestamps": {
+          "distanceToArrival": "2026-11-30T16:54:16Z",
+          "meanAnomaly": "2026-11-30T16:54:16Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 0.0,
+        "ascendingNode": 0.0,
+        "axialTilt": 0.0,
+        "bodyId": 26,
+        "distanceToArrival": 9144.193032,
+        "isLandable": true,
+        "meanAnomaly": 62.750098,
+        "name": "Titania",
+        "orbitalEccentricity": 0.0011,
+        "orbitalInclination": 0.34,
+        "orbitalPeriod": 8.70623391259259,
+        "parents": [
+          {
+            "Planet": 22
+          },
+          {
+            "Star": 0
+          }
+        ],
+        "radius": 788.4,
+        "semiMajorAxis": 0.00291387788376674,
+        "stations": [
+          {
+            "distanceToArrival": 9144.190808,
+            "id": 3802408448,
+            "landingPads": {
+              "large": 0,
+              "medium": 1,
+              "small": 0
+            },
+            "name": "Oshpak's House",
+            "type": "Settlement",
+            "updateTime": "2026-11-24T20:34:41Z"
+          }
+        ],
+        "subType": "Icy body",
+        "timestamps": {
+          "distanceToArrival": "2026-11-30T16:54:16Z",
+          "meanAnomaly": "2026-11-30T16:54:16Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 0.0,
+        "ascendingNode": 0.0,
+        "axialTilt": 0.0,
+        "bodyId": 27,
+        "distanceToArrival": 9142.572747,
+        "isLandable": true,
+        "meanAnomaly": 239.537727,
+        "name": "Oberon",
+        "orbitalEccentricity": 0.0014,
+        "orbitalInclination": 0.058,
+        "orbitalPeriod": 13.4632336320718,
+        "parents": [
+          {
+            "Planet": 22
+          },
+          {
+            "Star": 0
+          }
+        ],
+        "radius": 761.4,
+        "semiMajorAxis": 0.00390058968777857,
+        "stations": [
+          {
+            "distanceToArrival": 9143.664998,
+            "id": 3802400000,
+            "landingPads": {
+              "large": 1,
+              "medium": 0,
+              "small": 1
+            },
+            "name": "Navarrete's Prospect",
+            "type": "Settlement",
+            "updateTime": "2026-11-24T21:50:37Z"
+          },
+          {
+            "distanceToArrival": 9145.338464,
+            "id": 3802400256,
+            "landingPads": {
+              "large": 1,
+              "medium": 0,
+              "small": 0
+            },
+            "name": "Amos Mining Hub",
+            "type": "Settlement",
+            "updateTime": "2026-11-08T05:44:16Z"
+          },
+          {
+            "distanceToArrival": 9141.695198,
+            "id": 3802400512,
+            "landingPads": {
+              "large": 1,
+              "medium": 0,
+              "small": 1
+            },
+            "name": "Shen Extraction Rigs",
+            "type": "Settlement",
+            "updateTime": "2026-11-27T17:11:48Z"
+          },
+          {
+            "distanceToArrival": 9145.147066,
+            "id": 3802400768,
+            "landingPads": {
+              "large": 1,
+              "medium": 0,
+              "small": 2
+            },
+            "name": "Indongo Bay",
+            "type": "Settlement",
+            "updateTime": "2026-10-26T12:54:53Z"
+          }
+        ],
+        "subType": "Rocky body",
+        "timestamps": {
+          "distanceToArrival": "2026-11-30T16:54:16Z",
+          "meanAnomaly": "2026-11-30T16:54:16Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 273.219421,
+        "ascendingNode": 131.782971,
+        "axialTilt": 0.494277,
+        "bodyId": 28,
+        "distanceToArrival": 14921.264423,
+        "isLandable": false,
+        "meanAnomaly": 110.392633,
+        "name": "Neptune",
+        "orbitalEccentricity": 0.008678,
+        "orbitalInclination": 1.767975,
+        "orbitalPeriod": 60190.0306840738,
+        "parents": [
+          {
+            "Star": 0
+          }
+        ],
+        "radius": 24764.0,
+        "rings": [
+          {
+            "innerRadius": 40900000.0,
+            "name": "Galle Ring",
+            "outerRadius": 57200000.0,
+            "type": "Icy"
+          }
+        ],
+        "semiMajorAxis": 29.8099426671085,
+        "subType": "Class I gas giant",
+        "timestamps": {
+          "distanceToArrival": "2026-11-30T16:54:16Z",
+          "meanAnomaly": "2026-11-30T16:54:16Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 0.0,
+        "ascendingNode": 0.0,
+        "axialTilt": 0.0,
+        "bodyId": 30,
+        "distanceToArrival": 14922.413499,
+        "isLandable": true,
+        "meanAnomaly": 124.363611,
+        "name": "Triton",
+        "orbitalEccentricity": 0.000016,
+        "orbitalInclination": -23.115,
+        "orbitalPeriod": -5.8768539241088,
+        "parents": [
+          {
+            "Planet": 28
+          },
+          {
+            "Star": 0
+          }
+        ],
+        "radius": 1353.4,
+        "semiMajorAxis": 0.00237141705605325,
+        "subType": "Icy body",
+        "timestamps": {
+          "distanceToArrival": "2026-11-30T16:54:16Z",
+          "meanAnomaly": "2026-11-30T16:54:16Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 113.762999,
+        "ascendingNode": 110.286825,
+        "bodyId": 31,
+        "meanAnomaly": 273.964169,
+        "name": "Sol barycentre 31",
+        "orbitalEccentricity": 0.248,
+        "orbitalInclination": 17.150999,
+        "orbitalPeriod": 90464.999968255,
+        "semiMajorAxis": 39.2652576704823,
+        "timestamps": {
+          "meanAnomaly": "2026-11-30T16:54:16Z"
+        },
+        "type": "Barycentre"
+      },
+      {
+        "argOfPeriapsis": 0.0,
+        "ascendingNode": -136.953995,
+        "axialTilt": 2.086209,
+        "bodyId": 32,
+        "distanceToArrival": 20439.69435,
+        "isLandable": false,
+        "meanAnomaly": 63.5582,
+        "name": "Pluto",
+        "orbitalEccentricity": 0.0,
+        "orbitalInclination": 0.001,
+        "orbitalPeriod": 6.39394353385417,
+        "parents": [
+          {
+            "Null": 31
+          },
+          {
+            "Star": 0
+          }
+        ],
+        "radius": 1153.0,
+        "semiMajorAxis": 0.0000135965887241201,
+        "subType": "Rocky body",
+        "timestamps": {
+          "distanceToArrival": "2026-11-30T16:54:16Z",
+          "meanAnomaly": "2026-11-30T16:54:16Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 179.999995,
+        "ascendingNode": -136.953995,
+        "axialTilt": 0.0,
+        "bodyId": 33,
+        "distanceToArrival": 20439.648689,
+        "isLandable": true,
+        "meanAnomaly": 63.5582,
+        "name": "Charon",
+        "orbitalEccentricity": 0.0,
+        "orbitalInclination": 0.001,
+        "orbitalPeriod": 6.39394353385417,
+        "parents": [
+          {
+            "Null": 31
+          },
+          {
+            "Star": 0
+          }
+        ],
+        "radius": 603.5,
+        "semiMajorAxis": 0.000117227450173053,
+        "subType": "Rocky body",
+        "timestamps": {
+          "distanceToArrival": "2026-11-30T16:54:16Z",
+          "meanAnomaly": "2026-11-30T16:54:16Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 305.572497,
+        "ascendingNode": 49.184131,
+        "axialTilt": 0.513248,
+        "bodyId": 34,
+        "distanceToArrival": 16048.223023,
+        "isLandable": true,
+        "meanAnomaly": 25.257286,
+        "name": "90482 Orcus",
+        "orbitalEccentricity": 0.21799,
+        "orbitalInclination": 44.044498,
+        "orbitalPeriod": 90509.0501462972,
+        "parents": [
+          {
+            "Star": 0
+          }
+        ],
+        "radius": 917.0,
+        "semiMajorAxis": 39.469029567458,
+        "stations": [
+          {
+            "distanceToArrival": 16035.088282,
+            "id": 3802406144,
+            "landingPads": {
+              "large": 1,
+              "medium": 0,
+              "small": 2
+            },
+            "name": "Sakurai Tourism Complex",
+            "type": "Settlement",
+            "updateTime": "2026-09-23T08:36:54Z"
+          },
+          {
+            "distanceToArrival": 16042.852785,
+            "id": 3802406400,
+            "landingPads": {
+              "large": 0,
+              "medium": 1,
+              "small": 0
+            },
+            "name": "Tsarenko Prospecting Exchange",
+            "type": "Settlement",
+            "updateTime": "2026-11-27T01:17:49Z"
+          }
+        ],
+        "subType": "Rocky Ice world",
+        "timestamps": {
+          "distanceToArrival": "2026-11-30T16:54:16Z",
+          "meanAnomaly": "2026-11-30T16:54:16Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 327.889095,
+        "ascendingNode": -74.539429,
+        "axialTilt": 0.26523,
+        "bodyId": 35,
+        "distanceToArrival": 16048.233546,
+        "isLandable": true,
+        "meanAnomaly": 216.421208,
+        "name": "Vanth",
+        "orbitalEccentricity": 0.007,
+        "orbitalInclination": 21.0,
+        "orbitalPeriod": 9.539999895625,
+        "parents": [
+          {
+            "Planet": 34
+          },
+          {
+            "Star": 0
+          }
+        ],
+        "radius": 276.0,
+        "semiMajorAxis": 0.0000603618123588907,
+        "stations": [
+          {
+            "distanceToArrival": 16047.620032,
+            "id": 3807124992,
+            "landingPads": {
+              "large": 1,
+              "medium": 0,
+              "small": 2
+            },
+            "name": "Walachnia's Gate",
+            "type": "Settlement",
+            "updateTime": "2026-11-27T17:39:11Z"
+          },
+          {
+            "distanceToArrival": 16042.483006,
+            "id": 3807125248,
+            "landingPads": {
+              "large": 0,
+              "medium": 0,
+              "small": 1
+            },
+            "name": "Uutoni Extraction Platform",
+            "type": "Settlement",
+            "updateTime": "2026-11-30T20:15:24Z"
+          }
+        ],
+        "subType": "Rocky Ice world",
+        "timestamps": {
+          "distanceToArrival": "2026-11-30T16:54:16Z",
+          "meanAnomaly": "2026-11-30T16:54:16Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 164.461499,
+        "ascendingNode": 47.519177,
+        "axialTilt": -0.507365,
+        "bodyId": 36,
+        "distanceToArrival": 18838.314804,
+        "isLandable": true,
+        "meanAnomaly": 317.503666,
+        "name": "(307261) 2002 MS4",
+        "orbitalEccentricity": 0.144,
+        "orbitalInclination": 17.677,
+        "orbitalPeriod": 98349.2540264571,
+        "parents": [
+          {
+            "Star": 0
+          }
+        ],
+        "radius": 934.0,
+        "semiMajorAxis": 41.7170288281121,
+        "stations": [
+          {
+            "distanceToArrival": 18838.571886,
+            "id": 3802405376,
+            "landingPads": {
+              "large": 1,
+              "medium": 0,
+              "small": 2
+            },
+            "name": "Beauchene's Horizon",
+            "type": "Settlement",
+            "updateTime": "2026-11-29T02:05:39Z"
+          }
+        ],
+        "subType": "Icy body",
+        "timestamps": {
+          "distanceToArrival": "2026-11-30T16:54:16Z",
+          "meanAnomaly": "2026-11-30T16:54:16Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 35.987054,
+        "ascendingNode": 17.356556,
+        "axialTilt": -0.437534,
+        "bodyId": 37,
+        "distanceToArrival": 18614.230555,
+        "isLandable": true,
+        "meanAnomaly": 357.510823,
+        "name": "Salacia",
+        "orbitalEccentricity": 0.109,
+        "orbitalInclination": 23.936001,
+        "orbitalPeriod": 98856.5985527303,
+        "parents": [
+          {
+            "Star": 0
+          }
+        ],
+        "radius": 854.0,
+        "semiMajorAxis": 41.8600306139055,
+        "stations": [
+          {
+            "distanceToArrival": 18615.183713,
+            "id": 3802406656,
+            "landingPads": {
+              "large": 1,
+              "medium": 0,
+              "small": 2
+            },
+            "name": "Ji's Slumber",
+            "type": "Settlement",
+            "updateTime": "2026-08-11T08:00:44Z"
+          },
+          {
+            "distanceToArrival": 18614.346017,
+            "id": 3802406912,
+            "landingPads": {
+              "large": 0,
+              "medium": 1,
+              "small": 0
+            },
+            "name": "Avery Excavation Hub",
+            "type": "Settlement",
+            "updateTime": "2026-11-16T06:25:57Z"
+          }
+        ],
+        "subType": "Rocky Ice world",
+        "timestamps": {
+          "distanceToArrival": "2026-11-30T16:54:16Z",
+          "meanAnomaly": "2026-11-30T16:54:16Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 96.9482,
+        "ascendingNode": -161.800153,
+        "axialTilt": -0.520236,
+        "bodyId": 38,
+        "distanceToArrival": 18614.229507,
+        "isLandable": true,
+        "meanAnomaly": 199.409094,
+        "name": "Actaea",
+        "orbitalEccentricity": 0.0084,
+        "orbitalInclination": 11.821146,
+        "orbitalPeriod": 5.48999970434028,
+        "parents": [
+          {
+            "Planet": 37
+          },
+          {
+            "Star": 0
+          }
+        ],
+        "radius": 303.0,
+        "semiMajorAxis": 0.0000375606887830456,
+        "stations": [
+          {
+            "distanceToArrival": 18614.312152,
+            "id": 3807123712,
+            "landingPads": {
+              "large": 2,
+              "medium": 0,
+              "small": 2
+            },
+            "name": "Seidel's Globe",
+            "type": "Settlement",
+            "updateTime": "2026-11-26T14:20:58Z"
+          },
+          {
+            "distanceToArrival": 18614.257034,
+            "id": 3807123968,
+            "landingPads": {
+              "large": 0,
+              "medium": 1,
+              "small": 0
+            },
+            "name": "Fincham Drilling Hub",
+            "type": "Settlement",
+            "updateTime": "2026-11-27T19:50:51Z"
+          },
+          {
+            "distanceToArrival": 18614.489648,
+            "id": 3807124224,
+            "landingPads": {
+              "large": 0,
+              "medium": 0,
+              "small": 1
+            },
+            "name": "Yamashita Excavation Territory",
+            "type": "Settlement",
+            "updateTime": "2026-11-30T00:47:33Z"
+          },
+          {
+            "distanceToArrival": 18614.279133,
+            "id": 3807124480,
+            "landingPads": {
+              "large": 1,
+              "medium": 0,
+              "small": 0
+            },
+            "name": "Florianz Mining Prospect",
+            "type": "Settlement",
+            "updateTime": "2026-11-25T17:09:03Z"
+          },
+          {
+            "distanceToArrival": 18614.282047,
+            "id": 3807124736,
+            "landingPads": {
+              "large": 1,
+              "medium": 0,
+              "small": 1
+            },
+            "name": "Awolowo Mineralogic Base",
+            "type": "Settlement",
+            "updateTime": "2026-11-22T23:45:58Z"
+          }
+        ],
+        "subType": "Rocky Ice world",
+        "timestamps": {
+          "distanceToArrival": "2026-11-30T16:54:16Z",
+          "meanAnomaly": "2026-11-30T16:54:16Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 101.789281,
+        "ascendingNode": 121.789998,
+        "axialTilt": -0.328372,
+        "bodyId": 39,
+        "distanceToArrival": 25193.765991,
+        "isLandable": true,
+        "meanAnomaly": 213.630348,
+        "name": "Haumea",
+        "orbitalEccentricity": 0.19126,
+        "orbitalInclination": 28.19,
+        "orbitalPeriod": 103703.797967346,
+        "parents": [
+          {
+            "Star": 0
+          }
+        ],
+        "radius": 620.0,
+        "semiMajorAxis": 43.2180290191203,
+        "stations": [
+          {
+            "distanceToArrival": 25201.14032,
+            "id": 3802408192,
+            "landingPads": {
+              "large": 0,
+              "medium": 1,
+              "small": 0
+            },
+            "name": "Hao's Steal",
+            "type": "Settlement",
+            "updateTime": "2026-09-18T23:59:05Z"
+          }
+        ],
+        "subType": "Icy body",
+        "timestamps": {
+          "distanceToArrival": "2026-11-30T16:54:16Z",
+          "meanAnomaly": "2026-11-30T16:54:16Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 288.263247,
+        "ascendingNode": -110.444716,
+        "axialTilt": 0.324726,
+        "bodyId": 40,
+        "distanceToArrival": 25193.805861,
+        "isLandable": true,
+        "meanAnomaly": 120.17885,
+        "name": "Hi'iaka",
+        "orbitalEccentricity": 0.0513,
+        "orbitalInclination": 126.356,
+        "orbitalPeriod": 49.1199987354051,
+        "parents": [
+          {
+            "Planet": 39
+          },
+          {
+            "Star": 0
+          }
+        ],
+        "radius": 160.0,
+        "semiMajorAxis": 0.000333427156221255,
+        "subType": "Icy body",
+        "timestamps": {
+          "distanceToArrival": "2026-11-30T16:54:16Z",
+          "meanAnomaly": "2026-11-30T16:54:16Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 179.364555,
+        "ascendingNode": 104.792806,
+        "axialTilt": 0.234474,
+        "bodyId": 41,
+        "distanceToArrival": 21087.506351,
+        "isLandable": true,
+        "meanAnomaly": 39.667259,
+        "name": "Quaoar",
+        "orbitalEccentricity": 0.034,
+        "orbitalInclination": 7.987,
+        "orbitalPeriod": 104262.247267697,
+        "parents": [
+          {
+            "Star": 0
+          }
+        ],
+        "radius": 1074.0,
+        "semiMajorAxis": 43.3730315900333,
+        "stations": [
+          {
+            "distanceToArrival": 21087.000177,
+            "id": 3802405888,
+            "landingPads": {
+              "large": 1,
+              "medium": 0,
+              "small": 1
+            },
+            "name": "Ponomarenko's Drilling",
+            "type": "Settlement",
+            "updateTime": "2026-11-13T17:22:33Z"
+          }
+        ],
+        "subType": "Rocky Ice world",
+        "timestamps": {
+          "distanceToArrival": "2026-11-30T16:54:16Z",
+          "meanAnomaly": "2026-11-30T16:54:16Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 235.525895,
+        "ascendingNode": 79.359999,
+        "axialTilt": -0.33764,
+        "bodyId": 42,
+        "distanceToArrival": 25368.955169,
+        "isLandable": true,
+        "meanAnomaly": 230.220517,
+        "name": "Makemake",
+        "orbitalEccentricity": 0.15586,
+        "orbitalInclination": 29.006849,
+        "orbitalPeriod": 112817.848308219,
+        "parents": [
+          {
+            "Star": 0
+          }
+        ],
+        "radius": 715.0,
+        "semiMajorAxis": 45.7150326180349,
+        "stations": [
+          {
+            "distanceToArrival": 25369.113599,
+            "id": 3802405632,
+            "landingPads": {
+              "large": 2,
+              "medium": 0,
+              "small": 2
+            },
+            "name": "Adebisi Hospitality Zone",
+            "type": "Settlement",
+            "updateTime": "2026-11-29T10:10:31Z"
+          }
+        ],
+        "subType": "Icy body",
+        "timestamps": {
+          "distanceToArrival": "2026-11-30T16:54:16Z",
+          "meanAnomaly": "2026-11-30T16:54:16Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 269.235511,
+        "ascendingNode": -165.055056,
+        "axialTilt": -0.453617,
+        "bodyId": 43,
+        "distanceToArrival": 24446.987196,
+        "isLandable": true,
+        "meanAnomaly": 33.432546,
+        "name": "(225088) 2007 OR10",
+        "orbitalEccentricity": 0.5066,
+        "orbitalInclination": 30.943001,
+        "orbitalPeriod": 199841.149151325,
+        "parents": [
+          {
+            "Star": 0
+          }
+        ],
+        "radius": 1280.0,
+        "semiMajorAxis": 66.9250477173387,
+        "subType": "Icy body",
+        "timestamps": {
+          "distanceToArrival": "2026-11-30T16:54:16Z",
+          "meanAnomaly": "2026-11-30T16:54:16Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 227.820267,
+        "ascendingNode": 35.952999,
+        "axialTilt": 0.471323,
+        "bodyId": 44,
+        "distanceToArrival": 38975.40961,
+        "isLandable": true,
+        "meanAnomaly": 273.395417,
+        "name": "Eris",
+        "orbitalEccentricity": 0.44,
+        "orbitalInclination": 44.044498,
+        "orbitalPeriod": 203684.586341734,
+        "parents": [
+          {
+            "Star": 0
+          }
+        ],
+        "radius": 1163.0,
+        "semiMajorAxis": 67.7810439576776,
+        "subType": "Icy body",
+        "timestamps": {
+          "distanceToArrival": "2026-11-30T16:54:16Z",
+          "meanAnomaly": "2026-11-30T16:54:16Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 311.290007,
+        "ascendingNode": 144.546002,
+        "axialTilt": -0.143725,
+        "bodyId": 45,
+        "distanceToArrival": 291003.748741,
+        "isLandable": true,
+        "meanAnomaly": 52.107094,
+        "name": "Sedna",
+        "orbitalEccentricity": 0.854,
+        "orbitalInclination": 11.82872,
+        "orbitalPeriod": 4160999.97582259,
+        "parents": [
+          {
+            "Star": 0
+          }
+        ],
+        "radius": 995.0,
+        "semiMajorAxis": 506.200371803526,
+        "subType": "Icy body",
+        "timestamps": {
+          "distanceToArrival": "2026-11-30T16:54:16Z",
+          "meanAnomaly": "2026-11-30T16:54:16Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 121.143654,
+        "ascendingNode": 63.876414,
+        "axialTilt": -0.367077,
+        "bodyId": 46,
+        "distanceToArrival": 484207.138605,
+        "isLandable": true,
+        "meanAnomaly": 256.24227,
+        "name": "Persephone",
+        "orbitalEccentricity": 0.6,
+        "orbitalInclination": 30.0,
+        "orbitalPeriod": 5474999.96092584,
+        "parents": [
+          {
+            "Star": 0
+          }
+        ],
+        "radius": 14427.148,
+        "semiMajorAxis": 700.000496880403,
+        "subType": "Icy body",
+        "timestamps": {
+          "distanceToArrival": "2026-11-30T16:54:16Z",
+          "meanAnomaly": "2026-11-30T16:54:16Z"
+        },
+        "type": "Planet"
+      }
+    ],
+    "date": "2026-11-30T23:10:58Z",
+    "id64": 10477373803,
+    "name": "Sol",
+    "stations": [
+      {
+        "distanceToArrival": 171.908597,
+        "id": 128016384,
+        "landingPads": {
+          "large": 6,
+          "medium": 13,
+          "small": 10
+        },
+        "name": "Daedalus",
+        "type": "Orbis Starport",
+        "updateTime": "2026-11-30T21:44:04Z"
+      },
+      {
+        "distanceToArrival": 508.312169,
+        "id": 128016640,
+        "landingPads": {
+          "large": 6,
+          "medium": 13,
+          "small": 9
+        },
+        "name": "Galileo",
+        "type": "Ocellus Starport",
+        "updateTime": "2026-11-30T22:12:33Z"
+      },
+      {
+        "distanceToArrival": 507.451395,
+        "id": 128016896,
+        "landingPads": {
+          "large": 5,
+          "medium": 9,
+          "small": 8
+        },
+        "name": "Abraham Lincoln",
+        "type": "Orbis Starport",
+        "updateTime": "2026-11-30T23:13:02Z"
+      },
+      {
+        "distanceToArrival": 502.085524,
+        "id": 128017152,
+        "landingPads": {
+          "large": 6,
+          "medium": 13,
+          "small": 8
+        },
+        "name": "M.Gorbachev",
+        "type": "Orbis Starport",
+        "updateTime": "2198-09-24T02:41:44Z"
+      },
+      {
+        "distanceToArrival": 507.22057,
+        "id": 128017408,
+        "landingPads": {
+          "large": 6,
+          "medium": 11,
+          "small": 6
+        },
+        "name": "Li Qing Jao",
+        "type": "Orbis Starport",
+        "updateTime": "2026-11-30T21:55:56Z"
+      },
+      {
+        "distanceToArrival": 829.94787,
+        "id": 128017664,
+        "landingPads": {
+          "large": 6,
+          "medium": 12,
+          "small": 6
+        },
+        "name": "Mars High",
+        "type": "Orbis Starport",
+        "updateTime": "2026-11-30T23:06:19Z"
+      },
+      {
+        "distanceToArrival": 2604.33458,
+        "id": 128017920,
+        "landingPads": {
+          "large": 6,
+          "medium": 12,
+          "small": 7
+        },
+        "name": "Columbus",
+        "type": "Ocellus Starport",
+        "updateTime": "2026-11-30T19:02:14Z"
+      },
+      {
+        "distanceToArrival": 4714.492294,
+        "id": 128018176,
+        "landingPads": {
+          "large": 5,
+          "medium": 13,
+          "small": 7
+        },
+        "name": "Titan City",
+        "type": "Orbis Starport",
+        "updateTime": "2026-11-30T19:09:34Z"
+      },
+      {
+        "distanceToArrival": 496.966721,
+        "id": 128977009,
+        "name": "Rescue Ship - Li Qing Jao",
+        "type": "Mega ship",
+        "updateTime": "2021-03-18T16:19:26Z"
+      },
+      {
+        "distanceToArrival": 362.394336,
+        "id": 3228719104,
+        "landingPads": {
+          "large": 0,
+          "medium": 1,
+          "small": 4
+        },
+        "name": "Burnell Station",
+        "type": "Outpost",
+        "updateTime": "2026-11-30T21:49:01Z"
+      }
+    ]
+  }
+}
