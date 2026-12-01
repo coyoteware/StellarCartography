@@ -615,17 +615,19 @@ async fn system_details(
 }
 
 /// A system's bodies and stations, positioned for now, for the system map.
-/// `refresh` skips the hour-long online cache.
+/// `refresh` skips the hour-long online cache; `offline` (the map's
+/// periodic position update) only reads the cache.
 #[tauri::command]
 async fn system_map(
     state: State<'_, AppState>,
     id64: Option<String>,
     name: String,
     refresh: bool,
+    offline: Option<bool>,
 ) -> CmdResult<galaxy_core::orrery::SystemMap> {
     let id64: Option<u64> = id64.and_then(|s| s.parse().ok());
     let first = state.settings.lock().map_err(err)?.details_source;
-    let found = state.online.system_map(first, id64, &name, refresh).await;
+    let found = state.online.system_map(first, id64, &name, refresh, offline.unwrap_or(false)).await;
     let now = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0.0, |d| d.as_secs_f64());
     let mut map = match &found.bodies {
         Some(bodies) => galaxy_core::orrery::build(bodies, now),

@@ -18,7 +18,7 @@ use serde::Serialize;
 
 use crate::details::{iso_from_unix, RemoteStatus, Source};
 pub use kepler::{Ellipse, Tree, V3};
-use kepler::{add, dist};
+use kepler::{add, dist, sub};
 
 /// Light-seconds in an astronomical unit.
 pub const LS_PER_AU: f64 = 499.004784;
@@ -49,6 +49,10 @@ pub struct Orbit {
     pub epoch: f64,
     /// Signed: negative runs the orbit backwards.
     pub period_s: f64,
+    /// False when the source doesn't say where along the orbit the body is
+    /// (EDSM, scans from before the game reported it): the body is placed at
+    /// periapsis, whatever the time.
+    pub phase_known: bool,
 }
 
 /// A planet's ring or a star's belt.
@@ -147,6 +151,8 @@ pub struct MapBody {
     pub landable: bool,
     /// False when the source gave no orbit: placed by its arrival distance.
     pub position_known: bool,
+    /// Where along its orbit it is isn't known: it's drawn at periapsis.
+    pub approximate: bool,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize)]
@@ -214,13 +220,22 @@ pub fn build(input: &SystemBodies, at: f64) -> SystemMap {
         input.bodies.iter().filter(|b| b.kind != BodyKind::Barycentre).map(|b| (b.body_id, b)).collect();
     let main_pos = |t: f64| tree.main_star().map_or([0.0; 3], |m| tree.position(m, t));
     let known = |b: &Body| b.orbit.is_some() || tree.parent(b.body_id).is_none();
-    let position = |b: &Body, t: f64| {
-        if known(b) {
-            tree.position(b.body_id, t)
-        } else {
-            add(main_pos(t), [b.distance_ls.unwrap_or(0.0), 0.0, 0.0])
+    let phase_known = |b: &Body| b.orbit.as_ref().is_none_or(|o| o.phase_known);
+    // A body without an orbit is drawn by its arrival distance; whatever
+    // orbits it (its moons) moves with it, by this much.
+    let shift = |id: u32, t: f64| -> V3 {
+        let mut at = Some(id);
+        for _ in 0..64 {
+            let Some(i) = at else { break };
+            if let Some(b) = listed.get(&i).filter(|b| !known(b)) {
+                let drawn = add(main_pos(t), [b.distance_ls.unwrap_or(0.0), 0.0, 0.0]);
+                return sub(drawn, tree.position(i, t));
+            }
+            at = tree.parent(i);
         }
+        [0.0; 3]
     };
+    let position = |b: &Body, t: f64| add(tree.position(b.body_id, t), shift(b.body_id, t));
 
     // The listed ancestors of each body: its list parent and depth.
     let ancestry = |id: u32| {
@@ -267,12 +282,17 @@ pub fn build(input: &SystemBodies, at: f64) -> SystemMap {
                 list_parent,
                 depth,
                 position: position(b, at),
-                orbit: if known(b) { tree.ellipse(b.body_id, at) } else { None },
+                orbit: if known(b) {
+                    tree.ellipse(b.body_id, at).map(|e| Ellipse { centre: add(e.centre, shift(b.body_id, at)), ..e })
+                } else {
+                    None
+                },
                 radius_ls: b.radius_ls,
                 rings: b.rings.clone(),
                 ring_axes: tree.child_axes(b.body_id),
                 landable: b.landable,
                 position_known: known(b),
+                approximate: input.approximate || !phase_known(b),
             }
         })
         .collect();
@@ -285,9 +305,21 @@ pub fn build(input: &SystemBodies, at: f64) -> SystemMap {
             let named = st.edsm_body.as_deref().and_then(by_name);
             let (body, link) = if let Some(b) = st.surface_body.and_then(|id| listed.get(&id)) {
                 (Some(*b), StationLink::Surface)
+            } else if let Some(b) = named.filter(|_| input.approximate) {
+                // Positions from EDSM are only approximate, so distances
+                // can't overrule its own link.
+                (Some(b), StationLink::Edsm)
             } else if let (Some(d), Some(t)) = (st.distance_ls, st.updated_at) {
                 let from_star = main_pos(t);
-                let off = |b: &Body| (dist(position(b, t), from_star) - d).abs();
+                // Where a body's place along its orbit isn't known, its
+                // recorded arrival distance is the better match.
+                let off = |b: &Body| {
+                    if phase_known(b) {
+                        (dist(position(b, t), from_star) - d).abs()
+                    } else {
+                        b.distance_ls.map_or(f64::INFINITY, |r| (r - d).abs())
+                    }
+                };
                 match named.filter(|b| off(b) <= STATION_MATCH_LS) {
                     Some(b) => (Some(b), StationLink::Edsm),
                     None => {
@@ -374,6 +406,52 @@ mod tests {
         let m = build(&s, 0.0);
         let mars = m.bodies.iter().find(|b| b.name == "Mars").unwrap();
         assert!(!mars.position_known && mars.position.iter().all(|v| v.is_finite()));
+    }
+
+    fn sol() -> SystemBodies {
+        spansh::parse(include_str!("fixtures/sol.json")).unwrap()
+    }
+
+    fn named<'a>(m: &'a SystemMap, name: &str) -> &'a MapBody {
+        m.bodies.iter().find(|b| b.name == name).unwrap()
+    }
+
+    #[test]
+    fn bodies_of_unknown_phase_are_drawn_with_their_orbit_and_marked() {
+        let mut s = sol();
+        s.bodies.iter_mut().find(|b| b.name == "Mars").unwrap().orbit.as_mut().unwrap().phase_known = false;
+        let m = build(&s, 1_796_000_000.0);
+        let mars = named(&m, "Mars");
+        assert!(mars.approximate && mars.position_known && mars.orbit.is_some());
+        assert!(!named(&m, "Earth").approximate);
+    }
+
+    #[test]
+    fn moons_follow_a_parent_placed_by_distance() {
+        let mut s = sol();
+        s.bodies.iter_mut().find(|b| b.name == "Earth").unwrap().orbit = None;
+        let m = build(&s, 1_796_000_000.0);
+        let (earth, moon) = (named(&m, "Earth"), named(&m, "Moon"));
+        assert!(dist(earth.position, moon.position) < 2.0, "the Moon stays by Earth");
+        assert!(dist(moon.orbit.unwrap().centre, earth.position) < 2.0, "its orbit too");
+    }
+
+    #[test]
+    fn approximate_maps_trust_edsm_links_and_recorded_distances() {
+        let mut s = sol();
+        s.approximate = true;
+        for b in &mut s.bodies {
+            if let Some(o) = b.orbit.as_mut() {
+                o.phase_known = false;
+            }
+        }
+        apply_edsm_links(&mut s, &[("Abraham Lincoln".into(), "Earth".into())]);
+        let m = build(&s, 1_796_000_000.0);
+        let station = |name: &str| m.stations.iter().find(|x| x.name == name).unwrap();
+        let lincoln = station("Abraham Lincoln");
+        assert_eq!((lincoln.body, lincoln.link), (Some(named(&m, "Earth").body_id), StationLink::Edsm));
+        let mars_high = station("Mars High");
+        assert_eq!((mars_high.body, mars_high.link), (Some(named(&m, "Mars").body_id), StationLink::Inferred));
     }
 
     #[test]

@@ -184,16 +184,20 @@ fn body(b: RawBody, stations: &mut Vec<StationRec>) -> Body {
     };
     let ts = b.timestamps.as_ref();
     let epoch = unix(ts.and_then(|t| t.mean_anomaly.as_deref()));
-    let orbit = match (b.semi_major_axis, b.orbital_period, epoch) {
-        (Some(a), Some(p), Some(epoch)) if p != 0.0 && a.is_finite() && p.is_finite() => Some(Orbit {
+    // Scans from before the game reported the mean anomaly have the rest of
+    // the orbit: drawn at periapsis, and marked approximate.
+    let phase_known = epoch.is_some() && b.mean_anomaly.is_some();
+    let orbit = match (b.semi_major_axis, b.orbital_period) {
+        (Some(a), Some(p)) if p != 0.0 && a.is_finite() && p.is_finite() => Some(Orbit {
             a_ls: a * LS_PER_AU,
             e: b.orbital_eccentricity.unwrap_or(0.0),
             inclination: b.orbital_inclination.unwrap_or(0.0),
             node: b.ascending_node.unwrap_or(0.0),
             periapsis: b.arg_of_periapsis.unwrap_or(0.0),
-            mean_anomaly: b.mean_anomaly.unwrap_or(0.0),
-            epoch,
+            mean_anomaly: if phase_known { b.mean_anomaly.unwrap_or(0.0) } else { 0.0 },
+            epoch: epoch.unwrap_or(0.0),
             period_s: p * 86_400.0,
+            phase_known,
         }),
         _ => None,
     };
@@ -272,6 +276,21 @@ mod tests {
         let slim = slim(raw).unwrap();
         assert_eq!(parse(&slim).unwrap(), parse(raw).unwrap());
         assert!(!slim.contains("\"market\""));
+    }
+
+    #[test]
+    fn bodies_without_mean_anomaly_keep_an_approximate_orbit() {
+        let mut v: serde_json::Value = serde_json::from_str(include_str!("fixtures/sol.json")).unwrap();
+        let bodies = v["system"]["bodies"].as_array_mut().unwrap();
+        let mars = bodies.iter_mut().find(|b| b["name"] == "Mars").unwrap();
+        mars["timestamps"].as_object_mut().unwrap().remove("meanAnomaly");
+        mars.as_object_mut().unwrap().remove("meanAnomaly");
+        let s = parse(&v.to_string()).unwrap();
+        let mars = s.bodies.iter().find(|b| b.name == "Mars").unwrap();
+        let o = mars.orbit.as_ref().expect("an older scan keeps its orbit");
+        assert!(!o.phase_known);
+        let earth = s.bodies.iter().find(|b| b.name == "Earth").unwrap();
+        assert!(earth.orbit.as_ref().unwrap().phase_known);
     }
 
     #[test]

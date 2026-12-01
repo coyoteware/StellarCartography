@@ -1,7 +1,8 @@
 //! Bodies and stations from EDSM: `api-system-v1/bodies` and
 //! `api-system-v1/stations`. EDSM has the orbital elements except where
 //! along its orbit each body is (no mean anomaly, no ascending node), so its
-//! answers are approximate: bodies sit at periapsis with the node at 0°.
+//! answers are approximate: bodies sit at periapsis, whatever the time, with
+//! the node at 0°.
 //! It lists no barycentres, though `parents` still names them. Its station
 //! list does say which body a station belongs to, by name, which the map
 //! uses to settle close calls (see `orrery::build`).
@@ -131,6 +132,7 @@ fn body(b: EdsmBody) -> Option<Body> {
             mean_anomaly: 0.0,
             epoch: updated.unwrap_or(0.0),
             period_s: p * 86_400.0,
+            phase_known: false,
         }),
         _ => None,
     };

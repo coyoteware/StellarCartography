@@ -251,13 +251,36 @@ impl Online {
     /// The system's bodies and stations for the system map, from the sites
     /// in the order the settings give, with the same caching and fallbacks
     /// as [`Online::lookup`]. A Spansh answer also gets EDSM's word on which
-    /// body each station belongs to, when EDSM has it.
-    pub async fn system_map(&self, first: OnlineSource, id64: Option<u64>, name: &str, refresh: bool) -> MapLookup {
+    /// body each station belongs to, when EDSM has it. `offline` makes no
+    /// request and takes any cached copy, however old: orbits don't go
+    /// stale, so the map's periodic position update needs nothing more.
+    pub async fn system_map(
+        &self,
+        first: OnlineSource,
+        id64: Option<u64>,
+        name: &str,
+        refresh: bool,
+        offline: bool,
+    ) -> MapLookup {
         let order = match first {
             OnlineSource::Off => return MapLookup { bodies: None, remote: vec![] },
             OnlineSource::Spansh => [Source::Spansh, Source::Edsm],
             OnlineSource::Edsm => [Source::Edsm, Source::Spansh],
         };
+        if offline {
+            let mut bodies = order.into_iter().find_map(|source| {
+                let (_, body) = self.cached(source, &map_key(source, id64, name)?)?;
+                parse_map(source, &body).ok().filter(|b| !b.bodies.is_empty())
+            });
+            if let Some(b) = bodies.as_mut().filter(|b| b.source == Source::Spansh) {
+                if let Some((_, body)) = self.cached(Source::Edsm, &stations_key(id64, name)) {
+                    if let Ok(links) = orrery::edsm::station_bodies(&body) {
+                        orrery::apply_edsm_links(b, &links);
+                    }
+                }
+            }
+            return MapLookup { bodies, remote: vec![] };
+        }
         let mut remote = Vec::new();
         let mut stale: Option<SystemBodies> = None;
         let mut found = None;
@@ -297,11 +320,7 @@ impl Online {
         name: &str,
         refresh: bool,
     ) -> Result<(SystemBodies, RemoteStatus)> {
-        let key = match id64 {
-            Some(id) => format!("bodies:{id}"),
-            None if source == Source::Spansh => bail!("Spansh needs the system's id64"),
-            None => format!("bodies:name:{}", name.to_lowercase()),
-        };
+        let Some(key) = map_key(source, id64, name) else { bail!("Spansh needs the system's id64") };
         // A successful answer with no bodies means the site has no record.
         let answered = |b: SystemBodies, fetched: i64| {
             let missing = b.bodies.is_empty();
@@ -358,10 +377,7 @@ impl Online {
     /// Notes EDSM's body for each station. Only a help in close calls, so a
     /// failure is logged and otherwise ignored.
     async fn link_stations(&self, bodies: &mut SystemBodies, id64: Option<u64>, name: &str, refresh: bool) {
-        let key = match id64 {
-            Some(id) => format!("map-stations:{id}"),
-            None => format!("map-stations:name:{}", name.to_lowercase()),
-        };
+        let key = stations_key(id64, name);
         let cached = self.cached(Source::Edsm, &key);
         let fresh = cached.as_ref().filter(|(fetched, _)| !refresh && now() - fetched < FRESH.as_secs() as i64);
         let body = match fresh {
@@ -409,6 +425,23 @@ fn parse_map(source: Source, body: &str) -> Result<SystemBodies> {
             orrery::edsm::parse(&b.bodies, &b.stations)
         }
         Source::Journal => bail!("not an online source"),
+    }
+}
+
+/// The cache key for a site's bodies answer (Spansh needs the id64).
+fn map_key(source: Source, id64: Option<u64>, name: &str) -> Option<String> {
+    match id64 {
+        Some(id) => Some(format!("bodies:{id}")),
+        None if source == Source::Spansh => None,
+        None => Some(format!("bodies:name:{}", name.to_lowercase())),
+    }
+}
+
+/// The cache key for EDSM's station list, kept for the system map's links.
+fn stations_key(id64: Option<u64>, name: &str) -> String {
+    match id64 {
+        Some(id) => format!("map-stations:{id}"),
+        None => format!("map-stations:name:{}", name.to_lowercase()),
     }
 }
 
@@ -524,7 +557,7 @@ mod tests {
     fn map_off_makes_no_requests() {
         let dir = tempfile::tempdir().unwrap();
         let online = Online::new(&dir.path().join("c.sqlite"));
-        let m = tauri::async_runtime::block_on(online.system_map(OnlineSource::Off, Some(1), "x", false));
+        let m = tauri::async_runtime::block_on(online.system_map(OnlineSource::Off, Some(1), "x", false, false));
         assert!(m.bodies.is_none() && m.remote.is_empty());
     }
 
@@ -540,9 +573,24 @@ mod tests {
             Some(634010113794),
             "Pyramio XY-A c2",
             false,
+            false,
         ));
         assert_eq!(m.bodies.unwrap().bodies.len(), 1);
         assert!(m.remote[0].ok && !m.remote[0].missing);
+    }
+
+    #[test]
+    fn map_offline_serves_any_cached_copy() {
+        let dir = tempfile::tempdir().unwrap();
+        let online = Online::new(&dir.path().join("c.sqlite"));
+        let body = galaxy_core::orrery::spansh::slim(SINGLE).unwrap();
+        online.store(Source::Spansh, "bodies:999999999999", &body);
+        // Older than FRESH: an online lookup would ask again.
+        online.cache.as_ref().unwrap().lock().unwrap().execute("UPDATE remote SET fetched_at = 1", []).unwrap();
+        let m = tauri::async_runtime::block_on(online.system_map(OnlineSource::Spansh, Some(999999999999), "x", false, true));
+        assert_eq!(m.bodies.unwrap().bodies.len(), 1, "orbits don't go stale");
+        let none = tauri::async_runtime::block_on(online.system_map(OnlineSource::Spansh, Some(1), "y", false, true));
+        assert!(none.bodies.is_none());
     }
 
     #[test]

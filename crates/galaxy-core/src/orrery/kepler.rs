@@ -49,6 +49,10 @@ pub fn add(a: V3, b: V3) -> V3 {
     [a[0] + b[0], a[1] + b[1], a[2] + b[2]]
 }
 
+pub fn sub(a: V3, b: V3) -> V3 {
+    [a[0] - b[0], a[1] - b[1], a[2] - b[2]]
+}
+
 pub fn scale(a: V3, k: f64) -> V3 {
     [a[0] * k, a[1] * k, a[2] * k]
 }
@@ -96,10 +100,11 @@ fn ecc(o: &Orbit) -> f64 {
     }
 }
 
-/// The eccentric anomaly at time `t`.
+/// The eccentric anomaly at time `t` (fixed when the phase isn't known).
 fn eccentric_anomaly(o: &Orbit, t: f64) -> f64 {
     let tau = std::f64::consts::TAU;
-    let m = (o.mean_anomaly.to_radians() + tau * (t - o.epoch) / o.period_s).rem_euclid(tau);
+    let advance = if o.phase_known { tau * (t - o.epoch) / o.period_s } else { 0.0 };
+    let m = (o.mean_anomaly.to_radians() + advance).rem_euclid(tau);
     let e = ecc(o);
     let mut ea = m + e * m.sin();
     for _ in 0..30 {
