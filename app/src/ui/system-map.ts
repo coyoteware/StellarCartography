@@ -133,12 +133,13 @@ export class SystemMapUi {
     const delta = layer.setOrigin(here);
     view.camera.position.add(delta);
     view.controls.target.add(delta);
+    // Close enough to see it, far enough to see its nearest neighbour
+    // (a planet's moons, a star's first planet) beside it.
     const body = layer.bodyOf(key) ?? this.map.bodies.find((b) => b.bodyId === layer.stationOf(key)?.body);
-    let range = body?.radiusLs ? body.radiusLs * 40 : 0;
-    if (!range) {
-      const others = this.map.bodies.map((b) => distance(b.position, here)).filter((d) => d > 1e-6);
-      range = others.length ? Math.min(...others) / 10 : 10;
-    }
+    const size = (body?.radiusLs ?? 0) * 40;
+    const others = this.map.bodies.map((b) => distance(b.position, here)).filter((d) => d > 1e-6);
+    const neighbour = others.length ? Math.min(...others) * 2.5 : 10;
+    const range = size ? Math.max(size, Math.min(neighbour, size * 100)) : neighbour;
     view.flyTo(new THREE.Vector3(), Math.max(range, 0.5));
   }
 

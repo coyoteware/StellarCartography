@@ -1784,6 +1784,11 @@ ol.route-list {
 
 /* --- System map ------------------------------------------------------------- */
 
+/* The long Bodies list mustn't squeeze the layers panel down to its title. */
+body.system-mode #layers-panel {
+  flex: none;
+}
+
 /* The galaxy's labels and pins stay put while the system map is shown. */
 body.system-mode #poi-labels > :not(.system-label) {
   display: none !important;

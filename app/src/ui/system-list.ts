@@ -203,7 +203,9 @@ export class SystemList {
     if (row instanceof HTMLElement) return h("li", undefined, row);
     const isAnchor = row.key === this.anchor;
     const where = this.order === "distance" && row.where ? h("span", "muted small where", row.where) : null;
-    const value = h("span", "value", isAnchor ? "anchor" : formatDistance(row.dist, row.approx));
+    // Stations share their body's position: at the anchor's body they're "at anchor", not "≈ 0 km".
+    const text = isAnchor ? "anchor" : row.dist < 1e-9 && row.key.startsWith("s") ? "at anchor" : formatDistance(row.dist, row.approx);
+    const value = h("span", "value", text);
     const el = h(
       "li",
       `srow${isAnchor ? " anchor" : ""}`,

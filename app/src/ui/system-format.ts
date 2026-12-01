@@ -69,7 +69,10 @@ export function hoverText(map: SystemMap, key: MapKey, anchor: MapKey | null): s
   } else if (anchor) {
     const from = positionOf(map, anchor);
     const approx = !!station || !!stationOf(map, anchor) || map.approximate;
-    if (from) parts.push(`${formatDistance(distance(from, item.position), approx)} from ${nameOf(map, anchor)}`);
+    // A station at the anchor's own body is "at" it; there's no distance to give.
+    if (from && distance(from, item.position) > 1e-9) {
+      parts.push(`${formatDistance(distance(from, item.position), approx)} from ${nameOf(map, anchor)}`);
+    }
   }
   if (station) parts.push(stationPlace(map, station));
   if (body && !body.positionKnown) parts.push("position unknown");
