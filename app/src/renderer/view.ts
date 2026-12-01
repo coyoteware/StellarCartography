@@ -296,10 +296,28 @@ export class View {
     return this.currentMode;
   }
 
+  /** A flight (flyTo) is under way. */
+  get flying(): boolean {
+    return this.flight !== null;
+  }
+
+  /**
+   * Applies what's left of a drag's damped momentum at once, so none of it
+   * carries over between the galaxy (light years) and a system map
+   * (light-seconds).
+   */
+  private settleControls(): void {
+    const damping = this.controls.enableDamping;
+    this.controls.enableDamping = false;
+    this.controls.update();
+    this.controls.enableDamping = damping;
+  }
+
   /** Switches to the system map, keeping the galaxy camera to go back to. */
   enterSystem(): void {
     if (this.currentMode === "system") return;
     this.flight = null;
+    this.settleControls();
     this.parked = {
       position: this.camera.position.clone(),
       target: this.controls.target.clone(),
@@ -319,6 +337,7 @@ export class View {
   leaveSystem(): void {
     if (this.currentMode === "galaxy") return;
     this.flight = null;
+    this.settleControls();
     const p = this.parked;
     if (p) {
       this.camera.position.copy(p.position);

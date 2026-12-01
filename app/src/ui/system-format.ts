@@ -1,7 +1,7 @@
 // Words and numbers for the system map: distances, kinds, the hover text.
 
 import type { MapBody, MapStation, SystemMap, V3 } from "../api";
-import type { MapKey } from "../renderer/system";
+import { stationKey, type MapKey } from "../renderer/system";
 
 const KM_PER_LS = 299_792.458;
 
@@ -27,7 +27,22 @@ export function bodyOf(map: SystemMap, key: MapKey): MapBody | undefined {
 }
 
 export function stationOf(map: SystemMap, key: MapKey): MapStation | undefined {
-  return key.startsWith("s") ? map.stations[Number(key.slice(1))] : undefined;
+  return key.startsWith("s") ? map.stations.find((s) => stationKey(s) === key) : undefined;
+}
+
+/** "≈" for distances to or from anything not placed exactly (stations, approximate bodies). */
+export function isApprox(map: SystemMap, key: MapKey): boolean {
+  const body = bodyOf(map, key);
+  return map.approximate || !!stationOf(map, key) || (!!body && (body.approximate || !body.positionKnown));
+}
+
+/** The anchor-to-`key` distance as the line and labels show it, or null when there's none to give. */
+export function lineDistance(map: SystemMap, key: MapKey, anchor: MapKey | null): string | null {
+  if (!anchor || anchor === key) return null;
+  const a = positionOf(map, anchor);
+  const b = positionOf(map, key);
+  if (!a || !b || distance(a, b) <= 1e-9) return null;
+  return formatDistance(distance(a, b), isApprox(map, key) || isApprox(map, anchor));
 }
 
 export function positionOf(map: SystemMap, key: MapKey): V3 | undefined {
@@ -66,15 +81,13 @@ export function hoverText(map: SystemMap, key: MapKey, anchor: MapKey | null): s
   const parts = [body ? body.name : station!.name, kindLabel(item)];
   if (anchor === key) {
     parts.push("measuring from here");
-  } else if (anchor) {
-    const from = positionOf(map, anchor);
-    const approx = !!station || !!stationOf(map, anchor) || map.approximate;
+  } else {
     // A station at the anchor's own body is "at" it; there's no distance to give.
-    if (from && distance(from, item.position) > 1e-9) {
-      parts.push(`${formatDistance(distance(from, item.position), approx)} from ${nameOf(map, anchor)}`);
-    }
+    const d = lineDistance(map, key, anchor);
+    if (d && anchor) parts.push(`${d} from ${nameOf(map, anchor)}`);
   }
   if (station) parts.push(stationPlace(map, station));
   if (body && !body.positionKnown) parts.push("position unknown");
+  else if (body?.approximate) parts.push("position along its orbit unknown");
   return parts.join(" · ");
 }

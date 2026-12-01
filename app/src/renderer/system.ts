@@ -19,8 +19,13 @@ import { STAR_SEQUENCE, starClass } from "../overlays";
 import { srgb } from "./poi";
 import { projector } from "./pick";
 
-/** A body (`b` + body id) or a station (`s` + its index in the map's list). */
-export type MapKey = `b${number}` | `s${number}`;
+/** A body (`b` + body id) or a station (`s` + its MarketID, or `s:` + its name). */
+export type MapKey = `b${number}` | `s${string}`;
+
+/** A station's key: stable when stations come and go (fleet carriers do). */
+export function stationKey(s: MapStation): MapKey {
+  return s.marketId !== null ? `s${s.marketId}` : `s:${s.name}`;
+}
 
 /** Marker sizes in CSS pixels. */
 const STAR_SIZE = 13;
@@ -37,7 +42,8 @@ const ORBIT_FADE_PX = 12;
 const MOON_LABEL_PX = 24;
 const LABEL_FONT_PX = 11;
 const MAX_LABELS = 60;
-const ORBIT_SEGMENTS = 128;
+/** Vertices per orbit, crowded round the body so it sits on the line close up. */
+const ORBIT_SEGMENTS = 256;
 
 const SHAPE = { dot: 0, square: 1, diamond: 2, ring: 3 } as const;
 
@@ -147,6 +153,9 @@ export class SystemLayer {
   private anchor: MapKey | null = null;
   private hover: MapKey | null = null;
   private readonly labelPool: HTMLDivElement[] = [];
+  /** The distance at the middle of the anchor line. */
+  private readonly lineLabel: HTMLDivElement;
+  private lineText: string | null = null;
   extent = 1;
 
   constructor(private readonly labelRoot: HTMLElement) {
@@ -194,6 +203,10 @@ export class SystemLayer {
     this.orbits.renderOrder = 1;
     this.object.add(this.rings, this.orbits, this.spheres, this.line, this.points, this.anchorMarker);
     this.object.visible = false;
+    this.lineLabel = document.createElement("div");
+    this.lineLabel.className = "poi-label system-label line-label";
+    this.lineLabel.hidden = true;
+    labelRoot.append(this.lineLabel);
   }
 
   /** Draws `map`, keeping the anchor and hover when they're still in it. */
@@ -214,7 +227,7 @@ export class SystemLayer {
     }
     // Stations circle their body on screen, eight to a ring.
     const perBody = new Map<number | null, number>();
-    map.stations.forEach((s, i) => {
+    map.stations.forEach((s) => {
       // Settlements are many and small: the list has them, folded per body.
       if (s.kind === "Settlement") return;
       const k = perBody.get(s.body) ?? 0;
@@ -222,7 +235,7 @@ export class SystemLayer {
       const angle = Math.PI / 4 + (k % 8) * (Math.PI / 4);
       const radius = STATION_OFFSET + 7 * Math.floor(k / 8);
       items.push({
-        key: `s${i}`,
+        key: stationKey(s),
         pos: s.position,
         label: s.name,
         rank: 3,
@@ -260,9 +273,17 @@ export class SystemLayer {
     this.placeAnchor();
   }
 
-  setHover(key: MapKey | null): void {
+  /** Highlights `key` and draws the anchor line to it, with `distance` at its middle. */
+  setHover(key: MapKey | null, distance: string | null = null): void {
     this.hover = key && this.byKey.has(key) ? key : null;
+    this.lineText = this.hover ? distance : null;
     this.placeAnchor();
+  }
+
+  /** A scene position back in the system frame. */
+  toSystem(local: THREE.Vector3): V3 {
+    const o = this.originPos;
+    return [local.x + o[0], -local.z + o[1], local.y + o[2]];
   }
 
   /**
@@ -364,6 +385,8 @@ export class SystemLayer {
     this.geometry.setDrawRange(0, 0);
     for (const el of this.labelPool) el.remove();
     this.labelPool.length = 0;
+    this.lineLabel.hidden = true;
+    this.lineText = null;
     this.line.visible = false;
     this.object.visible = false;
   }
@@ -437,9 +460,15 @@ export class SystemLayer {
         const c = this.local(centre);
         const au = this.axis(u);
         const av = this.axis(v);
+        // The body's own angle on the ellipse, so it's a vertex; the rest
+        // are spaced closer near it, where the chords would otherwise show.
+        const d = [0, 1, 2].map((k) => b.position[k] - centre[k]);
+        const dot = (a: V3, w: number[]) => a[0] * w[0] + a[1] * w[1] + a[2] * w[2];
+        const th0 = Math.atan2(dot(v, d) / Math.max(dot(v, v), 1e-30), dot(u, d) / Math.max(dot(u, u), 1e-30));
         const pts: number[] = [];
         for (let k = 0; k < ORBIT_SEGMENTS; k++) {
-          const th = (k / ORBIT_SEGMENTS) * Math.PI * 2;
+          const s = (2 * k) / ORBIT_SEGMENTS - 1;
+          const th = th0 + Math.PI * Math.sign(s) * s * s;
           const p = c.clone().addScaledVector(au, Math.cos(th)).addScaledVector(av, Math.sin(th));
           pts.push(p.x, p.y, p.z);
         }
@@ -547,6 +576,23 @@ export class SystemLayer {
     }
     candidates.sort((a, b) => a.rank - b.rank);
     const placed: [number, number, number, number][] = [];
+    // The anchor line's distance, at its middle, goes first.
+    const anchor = this.anchor ? this.item(this.anchor) : undefined;
+    const hovered = this.hover ? this.item(this.hover) : undefined;
+    const mid =
+      this.line.visible && this.lineText && anchor && hovered
+        ? this.local(anchor.pos).add(this.local(hovered.pos)).multiplyScalar(0.5)
+        : null;
+    const m = mid ? project(mid.x, mid.y, mid.z) : null;
+    this.lineLabel.hidden = !m;
+    if (m) {
+      const width = this.lineText!.length * LABEL_FONT_PX * 0.56 + 8;
+      const x0 = m.sx - width / 2;
+      const y0 = m.sy - LABEL_FONT_PX * 1.6;
+      if (this.lineLabel.textContent !== this.lineText) this.lineLabel.textContent = this.lineText;
+      this.lineLabel.style.transform = `translate(${x0.toFixed(1)}px, ${y0.toFixed(1)}px)`;
+      placed.push([x0, y0, x0 + width, y0 + LABEL_FONT_PX * 1.5]);
+    }
     let used = 0;
     for (const c of candidates) {
       if (used >= MAX_LABELS) break;

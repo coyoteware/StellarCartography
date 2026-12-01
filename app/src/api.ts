@@ -454,6 +454,8 @@ export interface MapBody {
   landable: boolean;
   /** False when the source gave no orbit: placed by its arrival distance. */
   positionKnown: boolean;
+  /** Where along its orbit it is isn't known: drawn at periapsis. */
+  approximate: boolean;
 }
 
 export interface MapStation {
@@ -502,9 +504,12 @@ export const datasetInfo = () => invoke<DataStatus>("dataset_info");
 /** Everything known about a system, from the journals and online sources. `refresh` skips the cache. */
 export const systemDetails = (id64: string | null, name: string, refresh = false) =>
   invoke<SystemDetails>("system_details", { id64, name, refresh });
-/** A system's bodies and stations for the system map, positioned for now. `refresh` skips the cache. */
-export const systemMap = (id64: string | null, name: string, refresh = false) =>
-  invoke<SystemMap>("system_map", { id64, name, refresh });
+/**
+ * A system's bodies and stations for the system map, positioned for now.
+ * `refresh` skips the cache; `offline` only reads it (the periodic update).
+ */
+export const systemMap = (id64: string | null, name: string, refresh = false, offline = false) =>
+  invoke<SystemMap>("system_map", { id64, name, refresh, offline });
 /** Opens an EDSM, Inara or Spansh page in the default browser. */
 export const openExternal = (url: string) => invoke<void>("open_external", { url });
 export const visitedSystems = () => invoke<VisitedSystem[]>("visited_systems");

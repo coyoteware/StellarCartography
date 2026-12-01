@@ -8,7 +8,7 @@ import type { SystemLayer, MapKey } from "../renderer/system";
 import type { View } from "../renderer/view";
 import type { SystemPanel } from "./details";
 import type { SystemList } from "./system-list";
-import { distance, formatDistance, hoverText, nameOf } from "./system-format";
+import { distance, formatDistance, hoverText, lineDistance, nameOf } from "./system-format";
 import { errorText } from "./toast";
 
 /** How often positions are brought up to date (moons move noticeably in minutes). */
@@ -55,7 +55,8 @@ export class SystemMapUi {
     list.message("Loading bodies…");
     this.say("Loading bodies…");
     void this.load(false, true);
-    this.timer = window.setInterval(() => void this.load(false, false), UPDATE_MS);
+    // Orbits don't go stale: the minute's update reads the cache, no request.
+    this.timer = window.setInterval(() => void this.load(false, false, true), UPDATE_MS);
   }
 
   /** Back to the galaxy. */
@@ -118,6 +119,7 @@ export class SystemMapUi {
 
   setAnchor(key: MapKey): void {
     this.deps.layer.setAnchor(key);
+    if (this.hovered) this.setHover(this.hovered, !this.deps.hoverLabel.hidden);
     this.renderList();
     this.deps.list.highlight(key, false);
     if (this.map && this.hovered) this.deps.hoverLabel.textContent = hoverText(this.map, this.hovered, key);
@@ -146,6 +148,15 @@ export class SystemMapUi {
   /** Per frame, from the view's loop. */
   frame(): void {
     const { view, layer } = this.deps;
+    // Far from the scene's origin, float precision on the GPU runs out:
+    // re-centre on what the camera is looking at, moving the camera with it.
+    const target = view.controls.target;
+    const range = view.camera.position.distanceTo(target);
+    if (this.map && !view.flying && target.length() > Math.max(100 * range, 1)) {
+      const delta = layer.setOrigin(layer.toSystem(target));
+      view.camera.position.add(delta);
+      target.add(delta);
+    }
     const canvas = view.renderer.domElement;
     layer.update(view.camera, canvas.clientWidth, canvas.clientHeight, view.pixelRatio);
   }
@@ -172,7 +183,8 @@ export class SystemMapUi {
 
   private setHover(key: MapKey | null, fromMap = true): void {
     this.hovered = key;
-    this.deps.layer.setHover(key);
+    const anchor = this.deps.layer.anchorKey;
+    this.deps.layer.setHover(key, key && this.map ? lineDistance(this.map, key, anchor) : null);
     this.deps.list.highlight(key, fromMap && !!key);
     if (!key || !fromMap) this.deps.hoverLabel.hidden = true;
     this.deps.view.wake();
@@ -193,13 +205,13 @@ export class SystemMapUi {
     return this.map?.approximate ? "Positions approximate: EDSM has no orbital positions." : undefined;
   }
 
-  private async load(refresh: boolean, first: boolean): Promise<void> {
+  private async load(refresh: boolean, first: boolean, offline = false): Promise<void> {
     const system = this.system;
     if (!system) return;
     const mine = ++this.seq;
     let map: SystemMap;
     try {
-      map = await systemMap(system.id64, system.name, refresh);
+      map = await systemMap(system.id64, system.name, refresh, offline);
     } catch (e) {
       if (mine !== this.seq) return;
       // A failed minute's update leaves the map as it was.

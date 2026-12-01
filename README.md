@@ -222,10 +222,10 @@ Settings → System details switches the online source, or turns lookups off
 
 **System map** in a system's details (or M) swaps the galaxy for an orrery
 of that system: every star, planet and moon, and the stations, in 3D at
-their true distances in light-seconds, where they are now. Moons and
-stations sit at their real distance from their planet, so zoom in to tell
-them apart; markers keep their size on screen, and a body is drawn at its
-true size once it's that close. Orbits, rings and belts are drawn in their
+their true distances in light-seconds, where they are now. Moons sit at
+their real distance from their planet, so zoom in to tell them apart
+(stations are drawn at their body, see below); markers keep their size on
+screen, and a body is drawn at its true size once it's that close. Orbits, rings and belts are drawn in their
 own planes, tilts included. **Galaxy map**, M or Esc goes back to the galaxy
 exactly where you left it; choosing another system does too.
 
@@ -250,14 +250,17 @@ says when the body was inferred.
 The bodies come from [Spansh](https://spansh.co.uk)'s per-system dump, with
 EDSM's bodies list as the fallback, following Settings → System details (and
 nothing when online lookups are off). EDSM doesn't say where along its orbit
-each body is, so a map from EDSM alone is marked approximate. Answers are
+each body is, so a map from EDSM alone is marked approximate; so are bodies
+Spansh only has from scans older than the game's reporting of it, drawn at
+the closest point of their orbit and marked "≈". Answers are
 cached for an hour with the system details, without the dump's market
 listings. The game doesn't publish how its orbital elements combine; the
 conventions here (all angles negated, each body's moons in its own tilted
 frame, circumbinary orbits in the binary's plane) follow
-[sdangit/orrery](https://github.com/sdangit/orrery)'s research, and the
-tests check them against Spansh's recorded arrival distances: across 11
-systems and 261 bodies the worst is 0.028 ls out.
+[sdangit/orrery](https://github.com/sdangit/orrery)'s research. Checked
+against Spansh's recorded arrival distances across 11 systems and 261
+bodies, the worst was 0.028 ls out; the tests hold five of those systems to
+within 0.05 ls.
 
 ## Jump buttons
 

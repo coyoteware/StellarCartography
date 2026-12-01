@@ -3,9 +3,9 @@
 // measures from it, double-clicking flies there, hovering draws the line.
 
 import type { MapBody, MapStation, SystemMap } from "../api";
-import { STATION_COLOUR, bodyColour, type MapKey } from "../renderer/system";
+import { STATION_COLOUR, bodyColour, stationKey, type MapKey } from "../renderer/system";
 import { h } from "./dom";
-import { distance, formatDistance, kindLabel, positionOf, stationPlace } from "./system-format";
+import { distance, formatDistance, isApprox, kindLabel, positionOf, stationPlace } from "./system-format";
 
 export type ListOrder = "orbit" | "distance";
 
@@ -129,17 +129,18 @@ export class SystemList {
       title: b.name,
       kind: kindLabel(b),
       dist: from ? distance(from, b.position) : 0,
-      approx: map.approximate || !b.positionKnown || (!!this.anchor && this.anchor.startsWith("s")),
+      approx: isApprox(map, `b${b.bodyId}`) || (!!this.anchor && isApprox(map, this.anchor)),
       where: parent ? parent.shortName : "",
     };
   }
 
-  private stationRow(map: SystemMap, s: MapStation, i: number, depth: number): Row {
+  private stationRow(map: SystemMap, s: MapStation, depth: number): Row {
     const from = this.from(map);
     const settlement = s.kind === "Settlement";
+    const key = stationKey(s);
     return {
-      key: `s${i}`,
-      target: settlement && s.body !== null ? `b${s.body}` : `s${i}`,
+      key,
+      target: settlement && s.body !== null ? `b${s.body}` : key,
       depth,
       glyph: glyph(s.link === "unknown" ? "ring" : s.carrier ? "diamond" : "square", STATION_COLOUR),
       name: s.name,
@@ -151,8 +152,8 @@ export class SystemList {
     };
   }
 
-  private shownStations(map: SystemMap): [MapStation, number][] {
-    return map.stations.map((s, i) => [s, i] as [MapStation, number]).filter(([s]) => this.carriers || !s.carrier);
+  private shownStations(map: SystemMap): MapStation[] {
+    return map.stations.filter((s) => this.carriers || !s.carrier);
   }
 
   /** The tree: bodies in orbit order, each followed by its stations and its folded settlements. */
@@ -162,14 +163,14 @@ export class SystemList {
     const byDistance = (a: Row, b: Row) => a.dist - b.dist;
     for (const b of map.bodies) {
       rows.push(this.bodyRow(map, b));
-      const own = stations.filter(([s]) => s.body === b.bodyId);
+      const own = stations.filter((s) => s.body === b.bodyId);
       rows.push(
         ...own
-          .filter(([s]) => s.kind !== "Settlement")
-          .map(([s, i]) => this.stationRow(map, s, i, b.depth + 1))
+          .filter((s) => s.kind !== "Settlement")
+          .map((s) => this.stationRow(map, s, b.depth + 1))
           .sort(byDistance),
       );
-      const settlements = own.filter(([s]) => s.kind === "Settlement");
+      const settlements = own.filter((s) => s.kind === "Settlement");
       if (settlements.length) {
         const opened = this.open.has(b.bodyId);
         const fold = h("button", "srow fold", `${opened ? "▾" : "▸"} Settlements (${settlements.length})`);
@@ -181,11 +182,11 @@ export class SystemList {
           this.render(map, this.anchor, this.carriers);
         });
         rows.push(fold);
-        if (opened) rows.push(...settlements.map(([s, i]) => this.stationRow(map, s, i, b.depth + 2)));
+        if (opened) rows.push(...settlements.map((s) => this.stationRow(map, s, b.depth + 2)));
       }
     }
     // Stations with no body to go under (nothing to place them by).
-    rows.push(...stations.filter(([s]) => s.body === null).map(([s, i]) => this.stationRow(map, s, i, 0)));
+    rows.push(...stations.filter((s) => s.body === null).map((s) => this.stationRow(map, s, 0)));
     return rows;
   }
 
@@ -193,7 +194,7 @@ export class SystemList {
   private distanceRows(map: SystemMap): Row[] {
     const rows = [
       ...map.bodies.map((b) => this.bodyRow(map, b)),
-      ...this.shownStations(map).map(([s, i]) => this.stationRow(map, s, i, 0)),
+      ...this.shownStations(map).map((s) => this.stationRow(map, s, 0)),
     ];
     for (const r of rows) r.depth = 0;
     return rows.sort((a, b) => a.dist - b.dist);
