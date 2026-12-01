@@ -1,0 +1,3900 @@
+{
+  "system": {
+    "bodies": [
+      {
+        "axialTilt": 0.0,
+        "belts": [
+          {
+            "innerRadius": 11925000000.0,
+            "name": "Colonia A Belt",
+            "outerRadius": 190800000000.0,
+            "type": "Metal Rich"
+          }
+        ],
+        "bodyId": 0,
+        "distanceToArrival": 0.0,
+        "mainStar": true,
+        "name": "Colonia",
+        "solarRadius": 1.37939443853343,
+        "subType": "F (White) Star",
+        "timestamps": {
+          "distanceToArrival": "2026-11-30T22:39:37Z"
+        },
+        "type": "Star"
+      },
+      {
+        "argOfPeriapsis": 90.871507,
+        "ascendingNode": 93.284804,
+        "axialTilt": 0.48361,
+        "bodyId": 1,
+        "distanceToArrival": 12.959671,
+        "isLandable": false,
+        "meanAnomaly": 133.324502,
+        "name": "Colonia 1",
+        "orbitalEccentricity": 1e-6,
+        "orbitalInclination": -0.001146,
+        "orbitalPeriod": 1.24935191814815,
+        "parents": [
+          {
+            "Star": 0
+          }
+        ],
+        "radius": 5740.8735,
+        "semiMajorAxis": 0.0259710174119691,
+        "subType": "Metal-rich body",
+        "timestamps": {
+          "distanceToArrival": "2026-11-30T22:39:37Z",
+          "meanAnomaly": "2026-11-30T22:39:37Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 16.706132,
+        "ascendingNode": 32.410904,
+        "axialTilt": 0.383997,
+        "bodyId": 13,
+        "distanceToArrival": 1010.826559,
+        "isLandable": false,
+        "meanAnomaly": 150.545482,
+        "name": "Colonia 2",
+        "orbitalEccentricity": 0.000635,
+        "orbitalInclination": 0.013808,
+        "orbitalPeriod": 859.917845163079,
+        "parents": [
+          {
+            "Star": 0
+          }
+        ],
+        "radius": 76631.216,
+        "rings": [
+          {
+            "innerRadius": 115770000.0,
+            "name": "Colonia 2 A Ring",
+            "outerRadius": 145680000.0,
+            "type": "Metal Rich"
+          },
+          {
+            "innerRadius": 145780000.0,
+            "name": "Colonia 2 B Ring",
+            "outerRadius": 337840000.0,
+            "type": "Rocky"
+          }
+        ],
+        "semiMajorAxis": 2.02456547974206,
+        "subType": "Class III gas giant",
+        "timestamps": {
+          "distanceToArrival": "2026-11-30T22:43:27Z",
+          "meanAnomaly": "2026-11-30T22:43:27Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 80.721334,
+        "ascendingNode": -80.652404,
+        "axialTilt": 0.517441,
+        "bodyId": 16,
+        "distanceToArrival": 1012.220517,
+        "isLandable": true,
+        "meanAnomaly": 158.414749,
+        "name": "Colonia 2 a",
+        "orbitalEccentricity": 0.001361,
+        "orbitalInclination": 0.002177,
+        "orbitalPeriod": 1.06290101452546,
+        "parents": [
+          {
+            "Planet": 13
+          },
+          {
+            "Star": 0
+          }
+        ],
+        "radius": 1010.159875,
+        "semiMajorAxis": 0.00285400205419801,
+        "stations": [
+          {
+            "distanceToArrival": 1012.207932,
+            "id": 128734402,
+            "landingPads": {
+              "large": 4,
+              "medium": 4,
+              "small": 4
+            },
+            "name": "Colonia Hub",
+            "type": "Planetary Outpost",
+            "updateTime": "2026-11-30T23:06:45Z"
+          },
+          {
+            "distanceToArrival": 1011.788852,
+            "id": 3810699520,
+            "landingPads": {
+              "large": 1,
+              "medium": 0,
+              "small": 2
+            },
+            "name": "Fiorentino Hydroponics Estate",
+            "type": "Settlement",
+            "updateTime": "2026-11-30T18:59:43Z"
+          },
+          {
+            "distanceToArrival": 1010.128583,
+            "id": 3810699776,
+            "landingPads": {
+              "large": 1,
+              "medium": 0,
+              "small": 2
+            },
+            "name": "Shore Cultivation Collection",
+            "type": "Settlement",
+            "updateTime": "2026-11-28T02:11:26Z"
+          },
+          {
+            "distanceToArrival": 1011.9896,
+            "id": 3810700032,
+            "landingPads": {
+              "large": 0,
+              "medium": 0,
+              "small": 1
+            },
+            "name": "Bevis Agricultural Complex",
+            "type": "Settlement",
+            "updateTime": "2026-11-29T18:22:28Z"
+          },
+          {
+            "distanceToArrival": 1012.217683,
+            "id": 3810700288,
+            "landingPads": {
+              "large": 0,
+              "medium": 0,
+              "small": 1
+            },
+            "name": "Edwards Foods",
+            "type": "Settlement",
+            "updateTime": "2026-11-29T21:10:56Z"
+          },
+          {
+            "distanceToArrival": 1009.521444,
+            "id": 3810700544,
+            "landingPads": {
+              "large": 1,
+              "medium": 0,
+              "small": 1
+            },
+            "name": "Akinyemi Horticultural Market",
+            "type": "Settlement",
+            "updateTime": "2026-11-28T04:56:10Z"
+          },
+          {
+            "distanceToArrival": 1010.793289,
+            "id": 3810700800,
+            "landingPads": {
+              "large": 1,
+              "medium": 0,
+              "small": 1
+            },
+            "name": "Hasegawa Agricultural Garden",
+            "type": "Settlement",
+            "updateTime": "2026-11-24T19:31:16Z"
+          },
+          {
+            "distanceToArrival": 1009.487172,
+            "id": 3810701056,
+            "landingPads": {
+              "large": 1,
+              "medium": 0,
+              "small": 0
+            },
+            "name": "Otto's Foundry",
+            "type": "Settlement",
+            "updateTime": "2026-11-28T05:14:08Z"
+          }
+        ],
+        "subType": "Rocky body",
+        "timestamps": {
+          "distanceToArrival": "2026-11-30T22:43:52Z",
+          "meanAnomaly": "2026-11-30T22:43:52Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 269.341106,
+        "ascendingNode": -31.892376,
+        "axialTilt": -0.382279,
+        "bodyId": 17,
+        "distanceToArrival": 1007.737664,
+        "isLandable": false,
+        "meanAnomaly": 192.407513,
+        "name": "Colonia 2 b",
+        "orbitalEccentricity": 0.005294,
+        "orbitalInclination": 0.082334,
+        "orbitalPeriod": 3.71712204759259,
+        "parents": [
+          {
+            "Planet": 13
+          },
+          {
+            "Star": 0
+          }
+        ],
+        "radius": 932.0890625,
+        "semiMajorAxis": 0.00657500469416314,
+        "subType": "Rocky body",
+        "timestamps": {
+          "distanceToArrival": "2026-11-30T22:43:46Z",
+          "meanAnomaly": "2026-11-30T22:43:46Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 159.294819,
+        "ascendingNode": 153.760959,
+        "axialTilt": -0.298328,
+        "bodyId": 18,
+        "distanceToArrival": 1012.468389,
+        "isLandable": false,
+        "meanAnomaly": 38.468994,
+        "name": "Colonia 2 c",
+        "orbitalEccentricity": 0.00133,
+        "orbitalInclination": 0.066005,
+        "orbitalPeriod": 5.45769881594907,
+        "parents": [
+          {
+            "Planet": 13
+          },
+          {
+            "Star": 0
+          }
+        ],
+        "radius": 942.308125,
+        "semiMajorAxis": 0.00849400589712305,
+        "subType": "Rocky body",
+        "timestamps": {
+          "distanceToArrival": "2026-11-30T22:43:57Z",
+          "meanAnomaly": "2026-11-30T22:43:57Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 245.049702,
+        "ascendingNode": -177.180954,
+        "axialTilt": -0.198098,
+        "bodyId": 20,
+        "distanceToArrival": 1016.140415,
+        "isLandable": false,
+        "meanAnomaly": 278.720244,
+        "name": "Colonia 2 d",
+        "orbitalEccentricity": 0.007577,
+        "orbitalInclination": -0.891923,
+        "orbitalPeriod": 19.7823787177083,
+        "parents": [
+          {
+            "Planet": 13
+          },
+          {
+            "Star": 0
+          }
+        ],
+        "radius": 1348.117875,
+        "semiMajorAxis": 0.0200430148470096,
+        "subType": "Rocky body",
+        "timestamps": {
+          "distanceToArrival": "2026-11-30T22:43:40Z",
+          "meanAnomaly": "2026-11-30T22:43:40Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 263.07214,
+        "ascendingNode": -140.525582,
+        "bodyId": 22,
+        "meanAnomaly": 32.974595,
+        "name": "Colonia barycentre 22",
+        "orbitalEccentricity": 0.005132,
+        "orbitalInclination": 0.898856,
+        "orbitalPeriod": 1587.6675369563,
+        "semiMajorAxis": 3.04696109237649,
+        "timestamps": {
+          "meanAnomaly": "2026-11-30T23:12:10Z"
+        },
+        "type": "Barycentre"
+      },
+      {
+        "argOfPeriapsis": 312.773651,
+        "ascendingNode": -10.314214,
+        "axialTilt": 1.983615,
+        "bodyId": 23,
+        "distanceToArrival": 1497.472414,
+        "meanAnomaly": 105.478063,
+        "name": "Colonia 3",
+        "orbitalEccentricity": 0.031548,
+        "orbitalInclination": 5.671652,
+        "orbitalPeriod": 177.134428587222,
+        "parents": [
+          {
+            "Null": 22
+          },
+          {
+            "Star": 0
+          }
+        ],
+        "rings": [
+          {
+            "innerRadius": 78206000.0,
+            "name": "Colonia 3 A Ring",
+            "outerRadius": 619230000.0,
+            "type": "Rocky"
+          }
+        ],
+        "semiMajorAxis": 0.0479562565350317,
+        "solarRadius": 0.0732116635514019,
+        "subType": "Y (Brown dwarf) Star",
+        "timestamps": {
+          "distanceToArrival": "2026-11-30T22:39:39Z",
+          "meanAnomaly": "2026-11-30T22:39:39Z"
+        },
+        "type": "Star"
+      },
+      {
+        "argOfPeriapsis": 51.715744,
+        "ascendingNode": 135.803545,
+        "axialTilt": 0.386993,
+        "bodyId": 25,
+        "distanceToArrival": 1498.332046,
+        "isLandable": false,
+        "meanAnomaly": 266.324223,
+        "name": "Colonia 3 a",
+        "orbitalEccentricity": 0.000165,
+        "orbitalInclination": 0.050764,
+        "orbitalPeriod": 1.23961600991898,
+        "parents": [
+          {
+            "Star": 23
+          },
+          {
+            "Null": 22
+          },
+          {
+            "Star": 0
+          }
+        ],
+        "radius": 1470.812375,
+        "semiMajorAxis": 0.00579600404882682,
+        "subType": "Rocky body",
+        "timestamps": {
+          "distanceToArrival": "2026-11-30T23:12:11Z",
+          "meanAnomaly": "2026-11-30T23:12:11Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 210.624838,
+        "ascendingNode": 164.735789,
+        "axialTilt": 0.439878,
+        "bodyId": 26,
+        "distanceToArrival": 1496.592191,
+        "isLandable": false,
+        "meanAnomaly": 278.552631,
+        "name": "Colonia 3 b",
+        "orbitalEccentricity": 0.000099,
+        "orbitalInclination": -0.08686,
+        "orbitalPeriod": 1.81929001377315,
+        "parents": [
+          {
+            "Star": 23
+          },
+          {
+            "Null": 22
+          },
+          {
+            "Star": 0
+          }
+        ],
+        "radius": 1392.700625,
+        "semiMajorAxis": 0.00748500522456225,
+        "subType": "Rocky body",
+        "timestamps": {
+          "distanceToArrival": "2026-11-30T23:12:10Z",
+          "meanAnomaly": "2026-11-30T23:12:10Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 51.643149,
+        "ascendingNode": -71.636055,
+        "axialTilt": 0.969059,
+        "bodyId": 27,
+        "distanceToArrival": 1500.519865,
+        "isLandable": true,
+        "meanAnomaly": 40.737867,
+        "name": "Colonia 3 c",
+        "orbitalEccentricity": 0.000548,
+        "orbitalInclination": -0.210848,
+        "orbitalPeriod": 3.24118992796296,
+        "parents": [
+          {
+            "Star": 23
+          },
+          {
+            "Null": 22
+          },
+          {
+            "Star": 0
+          }
+        ],
+        "radius": 2196.86225,
+        "semiMajorAxis": 0.0110000072958503,
+        "stations": [
+          {
+            "distanceToArrival": 1494.398183,
+            "id": 3810706944,
+            "landingPads": {
+              "large": 0,
+              "medium": 0,
+              "small": 1
+            },
+            "name": "Diawara Biochemical Facility",
+            "type": "Settlement",
+            "updateTime": "2026-11-29T04:52:13Z"
+          }
+        ],
+        "subType": "Rocky body",
+        "timestamps": {
+          "distanceToArrival": "2026-11-30T23:12:11Z",
+          "meanAnomaly": "2026-11-30T23:12:11Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 29.878372,
+        "ascendingNode": -122.07817,
+        "axialTilt": -0.143819,
+        "bodyId": 28,
+        "distanceToArrival": 1500.519742,
+        "isLandable": true,
+        "meanAnomaly": 256.85793,
+        "name": "Colonia 3 c a",
+        "orbitalEccentricity": 0.0,
+        "orbitalInclination": 84.874246,
+        "orbitalPeriod": 0.223884993680556,
+        "parents": [
+          {
+            "Planet": 27
+          },
+          {
+            "Star": 23
+          },
+          {
+            "Null": 22
+          },
+          {
+            "Star": 0
+          }
+        ],
+        "radius": 959.2691875,
+        "semiMajorAxis": 0.0000340000247602989,
+        "stations": [
+          {
+            "distanceToArrival": 1501.797547,
+            "id": 3810703360,
+            "landingPads": {
+              "large": 1,
+              "medium": 0,
+              "small": 1
+            },
+            "name": "Lavoie Genetics Institution",
+            "type": "Settlement",
+            "updateTime": "2026-11-30T18:56:20Z"
+          },
+          {
+            "distanceToArrival": 1497.109739,
+            "id": 3810703616,
+            "landingPads": {
+              "large": 1,
+              "medium": 0,
+              "small": 2
+            },
+            "name": "Soria Hydroponics Garden",
+            "type": "Settlement",
+            "updateTime": "2026-11-29T13:31:22Z"
+          },
+          {
+            "distanceToArrival": 1498.715641,
+            "id": 3810703872,
+            "landingPads": {
+              "large": 1,
+              "medium": 0,
+              "small": 2
+            },
+            "name": "Hahn Hydroponics Collection",
+            "type": "Settlement",
+            "updateTime": "2026-11-29T17:43:31Z"
+          },
+          {
+            "distanceToArrival": 1497.049647,
+            "id": 3810704128,
+            "landingPads": {
+              "large": 1,
+              "medium": 0,
+              "small": 0
+            },
+            "name": "Qian Synthetics Exchange",
+            "type": "Settlement",
+            "updateTime": "2026-11-29T13:21:47Z"
+          },
+          {
+            "distanceToArrival": 1498.68773,
+            "id": 3810704384,
+            "landingPads": {
+              "large": 1,
+              "medium": 0,
+              "small": 0
+            },
+            "name": "Romano Drilling Facility",
+            "type": "Settlement",
+            "updateTime": "2026-11-29T17:39:14Z"
+          },
+          {
+            "distanceToArrival": 1500.519466,
+            "id": 3810704640,
+            "landingPads": {
+              "large": 1,
+              "medium": 0,
+              "small": 0
+            },
+            "name": "Chernenko Dredging Installation",
+            "type": "Settlement",
+            "updateTime": "2026-11-30T23:12:25Z"
+          }
+        ],
+        "subType": "Rocky body",
+        "timestamps": {
+          "distanceToArrival": "2026-11-30T23:12:12Z",
+          "meanAnomaly": "2026-11-30T23:12:12Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 164.956267,
+        "ascendingNode": 27.896169,
+        "axialTilt": -0.476577,
+        "bodyId": 29,
+        "distanceToArrival": 1490.646011,
+        "isLandable": true,
+        "meanAnomaly": 58.71908,
+        "name": "Colonia 3 d",
+        "orbitalEccentricity": 0.000043,
+        "orbitalInclination": -0.014324,
+        "orbitalPeriod": 7.2550091340625,
+        "parents": [
+          {
+            "Star": 23
+          },
+          {
+            "Null": 22
+          },
+          {
+            "Star": 0
+          }
+        ],
+        "radius": 1637.91775,
+        "semiMajorAxis": 0.0188220126554065,
+        "stations": [
+          {
+            "distanceToArrival": 1490.131683,
+            "id": 3810708736,
+            "landingPads": {
+              "large": 1,
+              "medium": 0,
+              "small": 1
+            },
+            "name": "Umburter Research Expedition",
+            "type": "Settlement",
+            "updateTime": "2026-11-29T18:03:49Z"
+          }
+        ],
+        "subType": "Rocky body",
+        "timestamps": {
+          "distanceToArrival": "2026-11-30T23:12:10Z",
+          "meanAnomaly": "2026-11-30T23:12:10Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 132.773656,
+        "ascendingNode": -10.314214,
+        "axialTilt": 0.025747,
+        "bodyId": 30,
+        "distanceToArrival": 1557.405186,
+        "isLandable": false,
+        "meanAnomaly": 105.481851,
+        "name": "Colonia 4",
+        "orbitalEccentricity": 0.031548,
+        "orbitalInclination": 5.671652,
+        "orbitalPeriod": 177.134428587222,
+        "parents": [
+          {
+            "Null": 22
+          },
+          {
+            "Star": 0
+          }
+        ],
+        "radius": 20248.052,
+        "rings": [
+          {
+            "innerRadius": 55669000.0,
+            "name": "Colonia 4 A Ring",
+            "outerRadius": 57981000.0,
+            "type": "Metallic"
+          },
+          {
+            "innerRadius": 58081000.0,
+            "name": "Colonia 4 B Ring",
+            "outerRadius": 77840000.0,
+            "type": "Rocky"
+          }
+        ],
+        "semiMajorAxis": 0.124124877514653,
+        "subType": "Class III gas giant",
+        "timestamps": {
+          "distanceToArrival": "2026-11-30T22:42:20Z",
+          "meanAnomaly": "2026-11-30T22:42:20Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 156.285411,
+        "ascendingNode": -117.821146,
+        "bodyId": 33,
+        "meanAnomaly": 295.519336,
+        "name": "Colonia barycentre 33",
+        "orbitalEccentricity": 0.004521,
+        "orbitalInclination": 0.076547,
+        "orbitalPeriod": 3448.06709499271,
+        "semiMajorAxis": 5.10988266712222,
+        "timestamps": {
+          "meanAnomaly": "2026-11-30T22:42:31Z"
+        },
+        "type": "Barycentre"
+      },
+      {
+        "argOfPeriapsis": 275.411942,
+        "ascendingNode": 92.859099,
+        "axialTilt": -0.181327,
+        "bodyId": 34,
+        "distanceToArrival": 2544.457224,
+        "isLandable": false,
+        "meanAnomaly": 105.599197,
+        "name": "Colonia 5",
+        "orbitalEccentricity": 0.179857,
+        "orbitalInclination": 4.195254,
+        "orbitalPeriod": 349.378530625949,
+        "parents": [
+          {
+            "Null": 33
+          },
+          {
+            "Star": 0
+          }
+        ],
+        "radius": 66019.828,
+        "rings": [
+          {
+            "innerRadius": 120050000.0,
+            "name": "Colonia 5 A Ring",
+            "outerRadius": 150770000.0,
+            "type": "Metal Rich"
+          },
+          {
+            "innerRadius": 150870000.0,
+            "name": "Colonia 5 B Ring",
+            "outerRadius": 520080000.0,
+            "type": "Metal Rich"
+          }
+        ],
+        "semiMajorAxis": 0.000885080772599686,
+        "subType": "Class IV gas giant",
+        "timestamps": {
+          "distanceToArrival": "2026-11-30T22:42:31Z",
+          "meanAnomaly": "2026-11-30T22:42:31Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 237.584169,
+        "ascendingNode": -158.560915,
+        "axialTilt": -0.272851,
+        "bodyId": 37,
+        "distanceToArrival": 2544.50684,
+        "isLandable": true,
+        "meanAnomaly": 294.36443,
+        "name": "Colonia 5 a",
+        "orbitalEccentricity": 0.000473,
+        "orbitalInclination": 0.053228,
+        "orbitalPeriod": 0.95930802462963,
+        "parents": [
+          {
+            "Planet": 34
+          },
+          {
+            "Null": 33
+          },
+          {
+            "Star": 0
+          }
+        ],
+        "radius": 1166.689875,
+        "semiMajorAxis": 0.00410300273091456,
+        "stations": [
+          {
+            "id": 128761388,
+            "name": "Piccard's Horizons",
+            "updateTime": "2026-11-28T20:12:29Z"
+          },
+          {
+            "distanceToArrival": 2543.384572,
+            "id": 3810708992,
+            "landingPads": {
+              "large": 0,
+              "medium": 0,
+              "small": 1
+            },
+            "name": "Worster Botanical Farm",
+            "type": "Settlement",
+            "updateTime": "2026-11-29T14:13:13Z"
+          },
+          {
+            "distanceToArrival": 2542.650941,
+            "id": 3810709248,
+            "landingPads": {
+              "large": 1,
+              "medium": 0,
+              "small": 2
+            },
+            "name": "Rayne Horticultural Nursery",
+            "type": "Settlement",
+            "updateTime": "2026-11-27T18:23:31Z"
+          },
+          {
+            "distanceToArrival": 2545.449201,
+            "id": 3810709504,
+            "landingPads": {
+              "large": 1,
+              "medium": 0,
+              "small": 1
+            },
+            "name": "Chukwunyelu Mining Platform",
+            "type": "Settlement",
+            "updateTime": "2026-11-28T22:52:34Z"
+          }
+        ],
+        "subType": "Rocky body",
+        "timestamps": {
+          "distanceToArrival": "2026-11-30T22:42:56Z",
+          "meanAnomaly": "2026-11-30T22:42:56Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 98.41192,
+        "ascendingNode": 26.041162,
+        "axialTilt": -1.946286,
+        "bodyId": 38,
+        "distanceToArrival": 2549.173861,
+        "isLandable": false,
+        "meanAnomaly": 59.381128,
+        "name": "Colonia 5 b",
+        "orbitalEccentricity": 0.006736,
+        "orbitalInclination": 0.018392,
+        "orbitalPeriod": 3.51440809943287,
+        "parents": [
+          {
+            "Planet": 34
+          },
+          {
+            "Null": 33
+          },
+          {
+            "Star": 0
+          }
+        ],
+        "radius": 1165.82125,
+        "semiMajorAxis": 0.00975100725662571,
+        "subType": "Rocky body",
+        "timestamps": {
+          "distanceToArrival": "2026-11-30T22:42:41Z",
+          "meanAnomaly": "2026-11-30T22:42:41Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 218.396501,
+        "ascendingNode": 31.586247,
+        "axialTilt": -0.266461,
+        "bodyId": 39,
+        "distanceToArrival": 2545.251526,
+        "isLandable": true,
+        "meanAnomaly": 277.857791,
+        "name": "Colonia 5 c",
+        "orbitalEccentricity": 0.007599,
+        "orbitalInclination": -1.253861,
+        "orbitalPeriod": 5.41075181077546,
+        "parents": [
+          {
+            "Planet": 34
+          },
+          {
+            "Null": 33
+          },
+          {
+            "Star": 0
+          }
+        ],
+        "radius": 929.301625,
+        "semiMajorAxis": 0.0130010083255839,
+        "stations": [
+          {
+            "distanceToArrival": 2547.215633,
+            "id": 3810701312,
+            "landingPads": {
+              "large": 1,
+              "medium": 0,
+              "small": 0
+            },
+            "name": "Konig Synthetics Enterprise",
+            "type": "Settlement",
+            "updateTime": "2026-11-28T16:43:59Z"
+          },
+          {
+            "distanceToArrival": 2547.754242,
+            "id": 3810701568,
+            "landingPads": {
+              "large": 1,
+              "medium": 0,
+              "small": 0
+            },
+            "name": "Taylor Engineering Foundry",
+            "type": "Settlement",
+            "updateTime": "2026-11-28T18:43:40Z"
+          },
+          {
+            "distanceToArrival": 2546.178439,
+            "id": 3810701824,
+            "landingPads": {
+              "large": 1,
+              "medium": 0,
+              "small": 2
+            },
+            "name": "Albrecht Hydroponics Hub",
+            "type": "Settlement",
+            "updateTime": "2026-11-30T19:39:00Z"
+          },
+          {
+            "distanceToArrival": 2550.738653,
+            "id": 3810702080,
+            "landingPads": {
+              "large": 1,
+              "medium": 0,
+              "small": 2
+            },
+            "name": "Busch Horticultural Hub",
+            "type": "Settlement",
+            "updateTime": "2026-11-29T21:04:04Z"
+          },
+          {
+            "distanceToArrival": 2546.224978,
+            "id": 3810702336,
+            "landingPads": {
+              "large": 1,
+              "medium": 0,
+              "small": 2
+            },
+            "name": "Schneider Agricultural Hub",
+            "type": "Settlement",
+            "updateTime": "2026-11-30T19:29:36Z"
+          },
+          {
+            "distanceToArrival": 2538.885552,
+            "id": 3810702592,
+            "landingPads": {
+              "large": 0,
+              "medium": 0,
+              "small": 1
+            },
+            "name": "Kotsubinsky Hydroponics Centre",
+            "type": "Settlement",
+            "updateTime": "2026-11-25T11:38:21Z"
+          },
+          {
+            "distanceToArrival": 2549.968776,
+            "id": 3810702848,
+            "landingPads": {
+              "large": 0,
+              "medium": 0,
+              "small": 1
+            },
+            "name": "Bell Agricultural Complex",
+            "type": "Settlement",
+            "updateTime": "2026-11-30T10:50:11Z"
+          },
+          {
+            "distanceToArrival": 2549.797566,
+            "id": 3810703104,
+            "landingPads": {
+              "large": 1,
+              "medium": 0,
+              "small": 1
+            },
+            "name": "Mani Biological Site",
+            "type": "Settlement",
+            "updateTime": "2026-11-29T03:59:12Z"
+          }
+        ],
+        "subType": "Rocky body",
+        "timestamps": {
+          "distanceToArrival": "2026-11-30T22:42:51Z",
+          "meanAnomaly": "2026-11-30T22:42:51Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 206.477657,
+        "ascendingNode": 104.854482,
+        "axialTilt": -0.241708,
+        "bodyId": 40,
+        "distanceToArrival": 2537.008552,
+        "isLandable": true,
+        "meanAnomaly": 28.074228,
+        "name": "Colonia 5 d",
+        "orbitalEccentricity": 0.000665,
+        "orbitalInclination": 2.352278,
+        "orbitalPeriod": 12.2194647513079,
+        "parents": [
+          {
+            "Planet": 34
+          },
+          {
+            "Null": 33
+          },
+          {
+            "Star": 0
+          }
+        ],
+        "radius": 1134.729875,
+        "semiMajorAxis": 0.0223790154824513,
+        "stations": [
+          {
+            "distanceToArrival": 2541.614854,
+            "id": 3810709760,
+            "landingPads": {
+              "large": 1,
+              "medium": 0,
+              "small": 0
+            },
+            "name": "Bak Industrial Facility",
+            "type": "Settlement",
+            "updateTime": "2026-11-29T23:58:29Z"
+          },
+          {
+            "distanceToArrival": 2541.868395,
+            "id": 3810710016,
+            "landingPads": {
+              "large": 1,
+              "medium": 0,
+              "small": 2
+            },
+            "name": "Nakajima Horticultural Estate",
+            "type": "Settlement",
+            "updateTime": "2026-11-29T22:51:20Z"
+          },
+          {
+            "distanceToArrival": 2544.729368,
+            "id": 3810710272,
+            "landingPads": {
+              "large": 0,
+              "medium": 0,
+              "small": 1
+            },
+            "name": "Hully Horticultural Garden",
+            "type": "Settlement",
+            "updateTime": "2026-11-27T16:50:42Z"
+          },
+          {
+            "distanceToArrival": 2547.469432,
+            "id": 3810710528,
+            "landingPads": {
+              "large": 0,
+              "medium": 0,
+              "small": 1
+            },
+            "name": "Hasegawa Botanical Nursery",
+            "type": "Settlement",
+            "updateTime": "2026-11-28T22:37:36Z"
+          },
+          {
+            "distanceToArrival": 2548.739218,
+            "id": 3810710784,
+            "landingPads": {
+              "large": 1,
+              "medium": 0,
+              "small": 1
+            },
+            "name": "Eesuola Biochemical Exploration",
+            "type": "Settlement",
+            "updateTime": "2026-11-28T16:51:56Z"
+          }
+        ],
+        "subType": "Rocky body",
+        "timestamps": {
+          "distanceToArrival": "2026-11-30T22:43:09Z",
+          "meanAnomaly": "2026-11-30T22:43:09Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 327.510248,
+        "ascendingNode": 145.456911,
+        "axialTilt": 0.545094,
+        "bodyId": 41,
+        "distanceToArrival": 2555.939913,
+        "isLandable": true,
+        "meanAnomaly": 15.054538,
+        "name": "Colonia 5 e",
+        "orbitalEccentricity": 0.005945,
+        "orbitalInclination": -1.948515,
+        "orbitalPeriod": 20.17812872375,
+        "parents": [
+          {
+            "Planet": 34
+          },
+          {
+            "Null": 33
+          },
+          {
+            "Star": 0
+          }
+        ],
+        "radius": 1281.16775,
+        "semiMajorAxis": 0.0312650235193037,
+        "stations": [
+          {
+            "distanceToArrival": 2551.883489,
+            "id": 3810704896,
+            "landingPads": {
+              "large": 1,
+              "medium": 0,
+              "small": 0
+            },
+            "name": "Barthwal Synthetics Plant",
+            "type": "Settlement",
+            "updateTime": "2026-11-29T20:26:52Z"
+          },
+          {
+            "distanceToArrival": 2532.425162,
+            "id": 3810705152,
+            "landingPads": {
+              "large": 1,
+              "medium": 0,
+              "small": 0
+            },
+            "name": "Arias Industrial Installation",
+            "type": "Settlement",
+            "updateTime": "2026-11-25T07:54:07Z"
+          },
+          {
+            "distanceToArrival": 2530.926269,
+            "id": 3810705408,
+            "landingPads": {
+              "large": 1,
+              "medium": 0,
+              "small": 2
+            },
+            "name": "Bogacki Horticultural Nursery",
+            "type": "Settlement",
+            "updateTime": "2026-11-21T14:46:29Z"
+          },
+          {
+            "distanceToArrival": 2549.083365,
+            "id": 3810705664,
+            "landingPads": {
+              "large": 1,
+              "medium": 0,
+              "small": 2
+            },
+            "name": "Olanrewaju Cultivation Complex",
+            "type": "Settlement",
+            "updateTime": "2026-11-29T05:06:21Z"
+          },
+          {
+            "distanceToArrival": 2548.556944,
+            "id": 3810705920,
+            "landingPads": {
+              "large": 0,
+              "medium": 0,
+              "small": 1
+            },
+            "name": "Soulier Horticultural Complex",
+            "type": "Settlement",
+            "updateTime": "2026-11-29T02:20:49Z"
+          },
+          {
+            "distanceToArrival": 2532.397196,
+            "id": 3810706176,
+            "landingPads": {
+              "large": 1,
+              "medium": 0,
+              "small": 1
+            },
+            "name": "Hidalgo Cultivation Centre",
+            "type": "Settlement",
+            "updateTime": "2026-11-25T07:40:26Z"
+          },
+          {
+            "distanceToArrival": 2551.498876,
+            "id": 3810706432,
+            "landingPads": {
+              "large": 1,
+              "medium": 0,
+              "small": 1
+            },
+            "name": "Frost Cultivation Hub",
+            "type": "Settlement",
+            "updateTime": "2026-11-29T18:15:20Z"
+          },
+          {
+            "distanceToArrival": 2555.588049,
+            "id": 3810706688,
+            "landingPads": {
+              "large": 1,
+              "medium": 0,
+              "small": 1
+            },
+            "name": "Dragomanov Analysis Centre",
+            "type": "Settlement",
+            "updateTime": "2026-11-30T20:05:47Z"
+          }
+        ],
+        "subType": "Rocky body",
+        "timestamps": {
+          "distanceToArrival": "2026-11-30T22:43:03Z",
+          "meanAnomaly": "2026-11-30T22:43:03Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 120.369271,
+        "ascendingNode": 111.000314,
+        "axialTilt": 0.453799,
+        "bodyId": 42,
+        "distanceToArrival": 2555.96533,
+        "isLandable": true,
+        "meanAnomaly": 312.311897,
+        "name": "Colonia 5 e a",
+        "orbitalEccentricity": 0.0,
+        "orbitalInclination": 61.788685,
+        "orbitalPeriod": 1.2410109931713,
+        "parents": [
+          {
+            "Planet": 41
+          },
+          {
+            "Planet": 34
+          },
+          {
+            "Null": 33
+          },
+          {
+            "Star": 0
+          }
+        ],
+        "radius": 558.040875,
+        "semiMajorAxis": 0.0000610000421612017,
+        "subType": "Rocky body",
+        "timestamps": {
+          "distanceToArrival": "2026-11-30T22:43:01Z",
+          "meanAnomaly": "2026-11-30T22:43:01Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 95.411947,
+        "ascendingNode": 92.859099,
+        "axialTilt": -0.235733,
+        "bodyId": 43,
+        "distanceToArrival": 2656.886081,
+        "isLandable": false,
+        "meanAnomaly": 105.599388,
+        "name": "Colonia 6",
+        "orbitalEccentricity": 0.179857,
+        "orbitalInclination": 4.195254,
+        "orbitalPeriod": 349.378530625949,
+        "parents": [
+          {
+            "Null": 33
+          },
+          {
+            "Star": 0
+          }
+        ],
+        "radius": 13663.604,
+        "semiMajorAxis": 0.208671066096439,
+        "subType": "High metal content world",
+        "timestamps": {
+          "distanceToArrival": "2026-11-30T22:42:47Z",
+          "meanAnomaly": "2026-11-30T22:42:47Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 234.886271,
+        "ascendingNode": -49.549734,
+        "axialTilt": 0.322508,
+        "bodyId": 44,
+        "distanceToArrival": 3710.558512,
+        "meanAnomaly": 243.550916,
+        "name": "Colonia 7",
+        "orbitalEccentricity": 0.016545,
+        "orbitalInclination": 0.070245,
+        "orbitalPeriod": 5984.63767932521,
+        "parents": [
+          {
+            "Star": 0
+          }
+        ],
+        "rings": [
+          {
+            "innerRadius": 101890000.0,
+            "name": "Colonia 7 A Ring",
+            "outerRadius": 170690000.0,
+            "type": "Metallic"
+          },
+          {
+            "innerRadius": 170790000.0,
+            "name": "Colonia 7 B Ring",
+            "outerRadius": 570410000.0,
+            "type": "Rocky"
+          }
+        ],
+        "semiMajorAxis": 7.37993221497972,
+        "solarRadius": 0.0680541941049605,
+        "subType": "Y (Brown dwarf) Star",
+        "timestamps": {
+          "distanceToArrival": "2026-11-30T22:39:39Z",
+          "meanAnomaly": "2026-11-30T22:39:39Z"
+        },
+        "type": "Star"
+      },
+      {
+        "argOfPeriapsis": 126.100441,
+        "ascendingNode": -14.478415,
+        "axialTilt": -2.851923,
+        "bodyId": 47,
+        "distanceToArrival": 3703.949889,
+        "isLandable": true,
+        "meanAnomaly": 203.105851,
+        "name": "Colonia 7 a",
+        "orbitalEccentricity": 0.000217,
+        "orbitalInclination": 0.400154,
+        "orbitalPeriod": 6.49988078685185,
+        "parents": [
+          {
+            "Star": 44
+          },
+          {
+            "Star": 0
+          }
+        ],
+        "radius": 1478.904625,
+        "semiMajorAxis": 0.016113011521774,
+        "stations": [
+          {
+            "distanceToArrival": 3717.190681,
+            "id": 3811459072,
+            "landingPads": {
+              "large": 1,
+              "medium": 0,
+              "small": 0
+            },
+            "name": "Degefa Industrial Enterprise",
+            "type": "Settlement",
+            "updateTime": "2026-11-29T11:55:02Z"
+          },
+          {
+            "distanceToArrival": 3712.767445,
+            "id": 3811459328,
+            "landingPads": {
+              "large": 1,
+              "medium": 0,
+              "small": 0
+            },
+            "name": "Alvarado Synthetics Complex",
+            "type": "Settlement",
+            "updateTime": "2026-11-28T11:31:15Z"
+          },
+          {
+            "distanceToArrival": 3703.607389,
+            "id": 3811459584,
+            "landingPads": {
+              "large": 0,
+              "medium": 0,
+              "small": 1
+            },
+            "name": "Faconti Industrial Productions",
+            "type": "Settlement",
+            "updateTime": "2026-11-30T20:22:17Z"
+          },
+          {
+            "distanceToArrival": 3715.461089,
+            "id": 3811459840,
+            "landingPads": {
+              "large": 1,
+              "medium": 0,
+              "small": 1
+            },
+            "name": "Khmelnytsky Biochemical Complex",
+            "type": "Settlement",
+            "updateTime": "2026-11-15T04:19:28Z"
+          }
+        ],
+        "subType": "Rocky body",
+        "timestamps": {
+          "distanceToArrival": "2026-11-30T22:44:24Z",
+          "meanAnomaly": "2026-11-30T22:44:24Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 38.884526,
+        "ascendingNode": -106.257144,
+        "axialTilt": -0.079162,
+        "bodyId": 48,
+        "distanceToArrival": 3703.951988,
+        "isLandable": true,
+        "meanAnomaly": 157.358367,
+        "name": "Colonia 7 a a",
+        "orbitalEccentricity": 0.0,
+        "orbitalInclination": -72.096711,
+        "orbitalPeriod": 0.499977999259259,
+        "parents": [
+          {
+            "Planet": 47
+          },
+          {
+            "Star": 44
+          },
+          {
+            "Star": 0
+          }
+        ],
+        "radius": 538.20925,
+        "semiMajorAxis": 0.0000380000250951834,
+        "subType": "Rocky body",
+        "timestamps": {
+          "distanceToArrival": "2026-11-30T22:44:22Z",
+          "meanAnomaly": "2026-11-30T22:44:22Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 316.984544,
+        "ascendingNode": 50.939674,
+        "axialTilt": 0.246335,
+        "bodyId": 49,
+        "distanceToArrival": 3711.135888,
+        "isLandable": true,
+        "meanAnomaly": 161.310469,
+        "name": "Colonia 7 b",
+        "orbitalEccentricity": 0.001063,
+        "orbitalInclination": -0.013465,
+        "orbitalPeriod": 11.4838895560417,
+        "parents": [
+          {
+            "Star": 44
+          },
+          {
+            "Star": 0
+          }
+        ],
+        "radius": 1246.632125,
+        "semiMajorAxis": 0.0235490163294579,
+        "stations": [
+          {
+            "distanceToArrival": 3700.936661,
+            "id": 3811460096,
+            "landingPads": {
+              "large": 1,
+              "medium": 0,
+              "small": 0
+            },
+            "name": "Cartier's Productions",
+            "type": "Settlement",
+            "updateTime": "2026-11-28T22:44:17Z"
+          },
+          {
+            "distanceToArrival": 3699.649703,
+            "id": 3811460352,
+            "landingPads": {
+              "large": 1,
+              "medium": 0,
+              "small": 0
+            },
+            "name": "Vinet Synthetics Hub",
+            "type": "Settlement",
+            "updateTime": "2026-11-27T15:34:17Z"
+          },
+          {
+            "distanceToArrival": 3700.192407,
+            "id": 3811460608,
+            "landingPads": {
+              "large": 1,
+              "medium": 0,
+              "small": 0
+            },
+            "name": "Flores Industrial Moulding",
+            "type": "Settlement",
+            "updateTime": "2026-11-16T05:43:53Z"
+          },
+          {
+            "distanceToArrival": 3719.094136,
+            "id": 3811460864,
+            "landingPads": {
+              "large": 0,
+              "medium": 0,
+              "small": 1
+            },
+            "name": "Hashimoto Genetics Assembly",
+            "type": "Settlement",
+            "updateTime": "2026-11-23T15:19:37Z"
+          }
+        ],
+        "subType": "Rocky body",
+        "timestamps": {
+          "distanceToArrival": "2026-11-30T22:44:18Z",
+          "meanAnomaly": "2026-11-30T22:44:18Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 185.317867,
+        "ascendingNode": 67.640477,
+        "axialTilt": 0.032617,
+        "bodyId": 50,
+        "distanceToArrival": 3695.555521,
+        "isLandable": true,
+        "meanAnomaly": 250.159759,
+        "name": "Colonia 7 c",
+        "orbitalEccentricity": 0.000385,
+        "orbitalInclination": -0.010772,
+        "orbitalPeriod": 59.6497000919444,
+        "parents": [
+          {
+            "Star": 44
+          },
+          {
+            "Star": 0
+          }
+        ],
+        "radius": 2152.1785,
+        "semiMajorAxis": 0.0706300470792559,
+        "stations": [
+          {
+            "distanceToArrival": 3699.450228,
+            "id": 3811458048,
+            "landingPads": {
+              "large": 1,
+              "medium": 0,
+              "small": 0
+            },
+            "name": "Nnadi Engineering Forge",
+            "type": "Settlement",
+            "updateTime": "2026-11-29T18:30:27Z"
+          },
+          {
+            "distanceToArrival": 3699.368896,
+            "id": 3811458304,
+            "landingPads": {
+              "large": 1,
+              "medium": 0,
+              "small": 0
+            },
+            "name": "Anenih Synthetics Moulding",
+            "type": "Settlement",
+            "updateTime": "2026-11-29T19:05:00Z"
+          },
+          {
+            "distanceToArrival": 3706.526871,
+            "id": 3811458560,
+            "landingPads": {
+              "large": 1,
+              "medium": 0,
+              "small": 0
+            },
+            "name": "Flanagan Chemical Installation",
+            "type": "Settlement",
+            "updateTime": "2026-11-27T17:48:19Z"
+          },
+          {
+            "distanceToArrival": 3692.378407,
+            "id": 3811458816,
+            "landingPads": {
+              "large": 0,
+              "medium": 0,
+              "small": 3
+            },
+            "name": "Laflamme Astrophysics Institution",
+            "type": "Settlement",
+            "updateTime": "2026-11-12T22:40:25Z"
+          }
+        ],
+        "subType": "Rocky body",
+        "timestamps": {
+          "distanceToArrival": "2026-11-30T22:44:10Z",
+          "meanAnomaly": "2026-11-30T22:44:10Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 80.73858,
+        "ascendingNode": 23.425437,
+        "axialTilt": -0.377938,
+        "bodyId": 51,
+        "distanceToArrival": 3752.645268,
+        "isLandable": true,
+        "meanAnomaly": 9.289495,
+        "name": "Colonia 7 d",
+        "orbitalEccentricity": 0.00258,
+        "orbitalInclination": -1.187913,
+        "orbitalPeriod": 94.6722945405324,
+        "parents": [
+          {
+            "Star": 44
+          },
+          {
+            "Star": 0
+          }
+        ],
+        "radius": 1722.038875,
+        "semiMajorAxis": 0.096102068100683,
+        "stations": [
+          {
+            "distanceToArrival": 3753.013949,
+            "id": 3810711040,
+            "landingPads": {
+              "large": 1,
+              "medium": 0,
+              "small": 1
+            },
+            "name": "Knapper Astrophysics Complex",
+            "type": "Settlement",
+            "updateTime": "2026-11-30T15:48:26Z"
+          }
+        ],
+        "subType": "Rocky body",
+        "timestamps": {
+          "distanceToArrival": "2026-11-30T22:44:07Z",
+          "meanAnomaly": "2026-11-30T22:44:07Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 58.429488,
+        "ascendingNode": -122.704758,
+        "axialTilt": -0.346026,
+        "bodyId": 52,
+        "distanceToArrival": 3700.671983,
+        "isLandable": true,
+        "meanAnomaly": 76.664046,
+        "name": "Colonia 7 e",
+        "orbitalEccentricity": 0.001438,
+        "orbitalInclination": 1.145514,
+        "orbitalPeriod": 156.064131469641,
+        "parents": [
+          {
+            "Star": 44
+          },
+          {
+            "Star": 0
+          }
+        ],
+        "radius": 1782.31825,
+        "semiMajorAxis": 0.134107088343378,
+        "stations": [
+          {
+            "distanceToArrival": 3672.00598,
+            "id": 3810711552,
+            "landingPads": {
+              "large": 0,
+              "medium": 0,
+              "small": 3
+            },
+            "name": "Hahm's Biochemicals",
+            "type": "Settlement",
+            "updateTime": "2026-11-30T15:41:05Z"
+          },
+          {
+            "distanceToArrival": 3649.150819,
+            "id": 3810711808,
+            "landingPads": {
+              "large": 0,
+              "medium": 0,
+              "small": 1
+            },
+            "name": "Sato Industrial Site",
+            "type": "Settlement",
+            "updateTime": "2026-11-21T23:40:31Z"
+          }
+        ],
+        "subType": "Rocky body",
+        "timestamps": {
+          "distanceToArrival": "2026-11-30T22:44:27Z",
+          "meanAnomaly": "2026-11-30T22:44:27Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 192.627672,
+        "ascendingNode": 41.228839,
+        "axialTilt": 0.135441,
+        "bodyId": 53,
+        "distanceToArrival": 3661.405795,
+        "isLandable": true,
+        "meanAnomaly": 240.753774,
+        "name": "Colonia 7 f",
+        "orbitalEccentricity": 0.000244,
+        "orbitalInclination": -4.089028,
+        "orbitalPeriod": 226.16210497088,
+        "parents": [
+          {
+            "Star": 44
+          },
+          {
+            "Star": 0
+          }
+        ],
+        "radius": 1834.45225,
+        "semiMajorAxis": 0.171737119910002,
+        "stations": [
+          {
+            "distanceToArrival": 3675.4864,
+            "id": 3810711296,
+            "landingPads": {
+              "large": 1,
+              "medium": 0,
+              "small": 1
+            },
+            "name": "Etienam Analysis Institution",
+            "type": "Settlement",
+            "updateTime": "2026-11-23T21:03:47Z"
+          }
+        ],
+        "subType": "Rocky body",
+        "timestamps": {
+          "distanceToArrival": "2026-11-30T22:44:12Z",
+          "meanAnomaly": "2026-11-30T22:44:12Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 344.317622,
+        "ascendingNode": -59.030463,
+        "axialTilt": -0.069152,
+        "bodyId": 55,
+        "distanceToArrival": 3732.963406,
+        "isLandable": true,
+        "meanAnomaly": 254.031453,
+        "name": "Colonia 7 g",
+        "orbitalEccentricity": 0.049942,
+        "orbitalInclination": 0.559952,
+        "orbitalPeriod": 565.986873375046,
+        "parents": [
+          {
+            "Star": 44
+          },
+          {
+            "Star": 0
+          }
+        ],
+        "radius": 2771.569,
+        "semiMajorAxis": 0.31655921204307,
+        "stations": [
+          {
+            "distanceToArrival": 3734.813504,
+            "id": 128959193,
+            "landingPads": {
+              "large": 2,
+              "medium": 2,
+              "small": 4
+            },
+            "name": "Holloway Biology Centre",
+            "type": "Planetary Outpost",
+            "updateTime": "2026-11-29T17:54:24Z"
+          },
+          {
+            "distanceToArrival": 3735.7874,
+            "id": 3810707200,
+            "landingPads": {
+              "large": 0,
+              "medium": 0,
+              "small": 3
+            },
+            "name": "Rossi Biochemical Site",
+            "type": "Settlement",
+            "updateTime": "2026-11-29T02:42:16Z"
+          },
+          {
+            "distanceToArrival": 3750.205896,
+            "id": 3810707456,
+            "landingPads": {
+              "large": 1,
+              "medium": 0,
+              "small": 0
+            },
+            "name": "Schneider Industrial Depot",
+            "type": "Settlement",
+            "updateTime": "2026-11-19T15:21:46Z"
+          },
+          {
+            "distanceToArrival": 3743.926947,
+            "id": 3810707712,
+            "landingPads": {
+              "large": 1,
+              "medium": 0,
+              "small": 0
+            },
+            "name": "Maldonado Chemical Depot",
+            "type": "Settlement",
+            "updateTime": "2026-11-23T18:56:57Z"
+          },
+          {
+            "distanceToArrival": 3734.661401,
+            "id": 3810707968,
+            "landingPads": {
+              "large": 1,
+              "medium": 0,
+              "small": 0
+            },
+            "name": "Loeffler Synthetics Silo",
+            "type": "Settlement",
+            "updateTime": "2026-11-29T20:16:39Z"
+          },
+          {
+            "distanceToArrival": 3745.313913,
+            "id": 3810708224,
+            "landingPads": {
+              "large": 1,
+              "medium": 0,
+              "small": 2
+            },
+            "name": "Davidenko Nutrition Hub",
+            "type": "Settlement",
+            "updateTime": "2026-11-22T21:02:01Z"
+          },
+          {
+            "distanceToArrival": 3750.23006,
+            "id": 3810708480,
+            "landingPads": {
+              "large": 0,
+              "medium": 0,
+              "small": 1
+            },
+            "name": "Kotyschenko Horticultural Biome",
+            "type": "Settlement",
+            "updateTime": "2026-11-22T22:46:36Z"
+          }
+        ],
+        "subType": "Rocky body",
+        "timestamps": {
+          "distanceToArrival": "2026-11-30T22:44:13Z",
+          "meanAnomaly": "2026-11-30T22:44:13Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 99.65455,
+        "ascendingNode": -62.511585,
+        "axialTilt": -2.336266,
+        "bodyId": 61,
+        "distanceToArrival": 5034.174205,
+        "isLandable": false,
+        "meanAnomaly": 318.180421,
+        "name": "Colonia 8",
+        "orbitalEccentricity": 0.000423,
+        "orbitalInclination": 0.02607,
+        "orbitalPeriod": 9569.73530076168,
+        "parents": [
+          {
+            "Star": 0
+          }
+        ],
+        "radius": 25842.788,
+        "rings": [
+          {
+            "innerRadius": 41819000.0,
+            "name": "Colonia 8 A Ring",
+            "outerRadius": 224380000.0,
+            "type": "Icy"
+          }
+        ],
+        "semiMajorAxis": 10.0916092208853,
+        "subType": "Icy body",
+        "timestamps": {
+          "distanceToArrival": "2026-11-30T23:12:23Z",
+          "meanAnomaly": "2026-11-30T23:12:23Z"
+        },
+        "type": "Planet"
+      }
+    ],
+    "date": "2026-11-30T23:10:45Z",
+    "id64": 3238296097059,
+    "name": "Colonia",
+    "stations": [
+      {
+        "distanceToArrival": 1557.311607,
+        "id": 128667761,
+        "landingPads": {
+          "large": 9,
+          "medium": 18,
+          "small": 17
+        },
+        "name": "Jaques Station",
+        "type": "Orbis Starport",
+        "updateTime": "2026-11-30T23:07:47Z"
+      },
+      {
+        "distanceToArrival": 1009.499207,
+        "id": 128789730,
+        "landingPads": {
+          "large": 0,
+          "medium": 1,
+          "small": 4
+        },
+        "name": "Colonia Orbital",
+        "type": "Outpost",
+        "updateTime": "2026-11-30T08:17:08Z"
+      },
+      {
+        "distanceToArrival": 1503.560738,
+        "id": 128844088,
+        "landingPads": {
+          "large": 1,
+          "medium": 2,
+          "small": 4
+        },
+        "name": "Dove Enigma",
+        "type": "Mega ship",
+        "updateTime": "2026-11-30T20:48:11Z"
+      },
+      {
+        "distanceToArrival": 1009.729047,
+        "id": 3700007936,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "XFH-1XH",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-11-02T00:14:28Z"
+      },
+      {
+        "distanceToArrival": 1013.388736,
+        "id": 3700010240,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "QBB-L9H",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2025-11-12T01:22:58Z"
+      },
+      {
+        "distanceToArrival": 1484.564361,
+        "id": 3700034816,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "TFT-8TJ",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-08-18T10:33:25Z"
+      },
+      {
+        "distanceToArrival": 1524.762175,
+        "id": 3700078592,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "Q5V-9TB",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-11-12T04:19:57Z"
+      },
+      {
+        "distanceToArrival": 1570.340638,
+        "id": 3700234752,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "V0N-B3F",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2023-08-26T13:12:19Z"
+      },
+      {
+        "distanceToArrival": 0.0,
+        "id": 3700310528,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "J9T-LVZ",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-11-28T10:50:02Z"
+      },
+      {
+        "distanceToArrival": 0.0,
+        "id": 3700353792,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "QLW-0AZ",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2025-11-15T18:06:43Z"
+      },
+      {
+        "distanceToArrival": 1003.164904,
+        "id": 3700516352,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "T5M-BVZ",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-10-26T05:16:08Z"
+      },
+      {
+        "distanceToArrival": 1521.227644,
+        "id": 3700685568,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "L3Q-09Z",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2023-04-28T18:51:57Z"
+      },
+      {
+        "distanceToArrival": 0.0,
+        "id": 3700813824,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "XBY-6KG",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-07-21T23:21:56Z"
+      },
+      {
+        "distanceToArrival": 1012.417762,
+        "id": 3700869120,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "TFZ-51Q",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2025-12-27T21:51:49Z"
+      },
+      {
+        "distanceToArrival": 1016.13078,
+        "id": 3700887040,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "T8K-B0Z",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-11-30T22:51:14Z"
+      },
+      {
+        "distanceToArrival": 1010.8282,
+        "id": 3700942592,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "T0Q-8VT",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-10-26T00:01:35Z"
+      },
+      {
+        "distanceToArrival": 12.959653,
+        "id": 3700952064,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "Q6Y-WTH",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-11-26T21:20:19Z"
+      },
+      {
+        "distanceToArrival": 12.959674,
+        "id": 3700965120,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "HBJ-1KJ",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-11-29T22:40:12Z"
+      },
+      {
+        "distanceToArrival": 0.0,
+        "id": 3700973312,
+        "name": "V52-V8B",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2020-06-12T01:02:52Z"
+      },
+      {
+        "distanceToArrival": 1011.124317,
+        "id": 3701048832,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "TFZ-62F",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-10-25T23:07:56Z"
+      },
+      {
+        "distanceToArrival": 12.959673,
+        "id": 3701059072,
+        "landingPads": {
+          "large": 16,
+          "medium": 8,
+          "small": 8
+        },
+        "name": "ZXCV",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-08-03T01:34:22Z"
+      },
+      {
+        "distanceToArrival": 0.0,
+        "id": 3701116416,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "T4N-36T",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-04-20T15:32:48Z"
+      },
+      {
+        "distanceToArrival": 1013.139879,
+        "id": 3701276928,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "H3H-L8Z",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-10-26T06:04:17Z"
+      },
+      {
+        "distanceToArrival": 1010.349949,
+        "id": 3701290240,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "J3W-T7X",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2021-10-15T17:10:47Z"
+      },
+      {
+        "distanceToArrival": 0.0,
+        "id": 3701480960,
+        "name": "V0L-BTK",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2020-06-27T20:44:41Z"
+      },
+      {
+        "distanceToArrival": 0.0,
+        "id": 3701642496,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "K5H-78W",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2024-02-24T07:46:17Z"
+      },
+      {
+        "distanceToArrival": 1536.454427,
+        "id": 3701771520,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "QZQ-51N",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-11-18T07:04:10Z"
+      },
+      {
+        "distanceToArrival": 0.0,
+        "id": 3701812992,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "H1N-8XK",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-08-31T22:56:27Z"
+      },
+      {
+        "distanceToArrival": 0.0,
+        "id": 3701948672,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "A1T-21W",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-11-24T14:03:24Z"
+      },
+      {
+        "distanceToArrival": 277965.018537,
+        "id": 3702067200,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "TNW-T7B",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2025-08-07T20:32:03Z"
+      },
+      {
+        "distanceToArrival": 12.95967,
+        "id": 3702104832,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "X4Y-L1Z",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-07-29T08:14:59Z"
+      },
+      {
+        "distanceToArrival": 0.0,
+        "id": 3702176256,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "X8X-8HX",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2025-01-18T14:35:48Z"
+      },
+      {
+        "distanceToArrival": 0.0,
+        "id": 3702286336,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "H0K-00Z",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-07-23T15:06:53Z"
+      },
+      {
+        "distanceToArrival": 1010.206616,
+        "id": 3702354944,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "V2K-38J",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2025-04-09T22:30:06Z"
+      },
+      {
+        "distanceToArrival": 1003.172473,
+        "id": 3702385664,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "KHV-4QZ",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-10-26T05:10:13Z"
+      },
+      {
+        "distanceToArrival": 0.0,
+        "id": 3702547968,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "HBG-42L",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-11-05T22:36:13Z"
+      },
+      {
+        "distanceToArrival": 3780.60224,
+        "id": 3702558464,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "XBQ-B4Y",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2025-03-09T19:59:20Z"
+      },
+      {
+        "distanceToArrival": 0.0,
+        "id": 3702685952,
+        "name": "XZK-9KW",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2021-12-29T11:39:44Z"
+      },
+      {
+        "distanceToArrival": 1512.850521,
+        "id": 3702700544,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "HBW-48F",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-09-04T08:08:39Z"
+      },
+      {
+        "distanceToArrival": 1012.166978,
+        "id": 3702707200,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "N5N-14F",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-11-16T01:21:08Z"
+      },
+      {
+        "distanceToArrival": 12.959657,
+        "id": 3702851584,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "N6M-3HZ",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-10-26T06:12:56Z"
+      },
+      {
+        "distanceToArrival": 12.959651,
+        "id": 3703127808,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "QZK-G5Z",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2023-04-17T07:24:58Z"
+      },
+      {
+        "distanceToArrival": 950.773101,
+        "id": 3703150080,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "V7N-69Z",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2025-08-15T02:16:47Z"
+      },
+      {
+        "distanceToArrival": 1003.684022,
+        "id": 3703169280,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "J2B-1XQ",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-10-25T22:51:02Z"
+      },
+      {
+        "distanceToArrival": 1012.266614,
+        "id": 3703192320,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "VHJ-L6F",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-11-03T18:21:39Z"
+      },
+      {
+        "distanceToArrival": 0.0,
+        "id": 3703240704,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "V3G-G9B",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-11-29T22:33:51Z"
+      },
+      {
+        "distanceToArrival": 1494.646045,
+        "id": 3703310336,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "YHQ-1HZ",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-07-05T09:41:27Z"
+      },
+      {
+        "distanceToArrival": 0.0,
+        "id": 3703456256,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "KHK-18L",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-08-31T11:42:00Z"
+      },
+      {
+        "distanceToArrival": 12.959673,
+        "id": 3703458560,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "J0Z-53V",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2021-08-17T17:12:08Z"
+      },
+      {
+        "distanceToArrival": 2553.98872,
+        "id": 3703478272,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "H6H-TKK",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-01-24T22:29:41Z"
+      },
+      {
+        "distanceToArrival": 0.0,
+        "id": 3703507200,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "W3J-09V",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-09-07T01:21:41Z"
+      },
+      {
+        "distanceToArrival": 1516.816642,
+        "id": 3703591168,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "V3Y-9XT",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-11-05T19:37:04Z"
+      },
+      {
+        "distanceToArrival": 1010.725572,
+        "id": 3703658240,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "KLT-L3L",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-10-25T23:49:02Z"
+      },
+      {
+        "distanceToArrival": 1010.10491,
+        "id": 3703728640,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "K8J-16N",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-10-26T00:50:30Z"
+      },
+      {
+        "distanceToArrival": 579.062763,
+        "id": 3703776000,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "KLG-GKY",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2024-11-20T19:30:02Z"
+      },
+      {
+        "distanceToArrival": 1013.055998,
+        "id": 3703967232,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "JBF-N9L",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-10-26T05:29:54Z"
+      },
+      {
+        "distanceToArrival": 2546.290808,
+        "id": 3704075776,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "K6Z-B2W",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-08-28T20:39:09Z"
+      },
+      {
+        "distanceToArrival": 0.0,
+        "id": 3704322560,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "KHX-26M",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-11-17T01:55:59Z"
+      },
+      {
+        "distanceToArrival": 1092.679063,
+        "id": 3704333568,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "HZH-26X",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2024-11-20T09:07:23Z"
+      },
+      {
+        "distanceToArrival": 528.138082,
+        "id": 3704556032,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "V0N-50B",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-11-09T19:04:20Z"
+      },
+      {
+        "distanceToArrival": 1010.608417,
+        "id": 3704669184,
+        "name": "VLJ-5VM",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2021-01-10T00:00:09Z"
+      },
+      {
+        "distanceToArrival": 1009.822847,
+        "id": 3704856064,
+        "landingPads": {
+          "large": 16,
+          "medium": 8,
+          "small": 8
+        },
+        "name": "UETF",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-09-07T03:41:56Z"
+      },
+      {
+        "distanceToArrival": 1010.470651,
+        "id": 3704908288,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "VNN-2VF",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-10-25T22:57:14Z"
+      },
+      {
+        "distanceToArrival": 2975.72463,
+        "id": 3704996096,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "VNY-G2Q",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2025-09-02T15:11:29Z"
+      },
+      {
+        "distanceToArrival": 20.610081,
+        "id": 3705026816,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "N1Y-5HZ",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2025-01-09T18:57:58Z"
+      },
+      {
+        "distanceToArrival": 1512.707214,
+        "id": 3705070336,
+        "landingPads": {
+          "large": 16,
+          "medium": 8,
+          "small": 8
+        },
+        "name": "CVVC",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-08-09T06:05:57Z"
+      },
+      {
+        "distanceToArrival": 1259.891894,
+        "id": 3705076480,
+        "name": "XZQ-L8Z",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2023-10-17T00:28:20Z"
+      },
+      {
+        "distanceToArrival": 1009.508169,
+        "id": 3705111040,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "XBN-W6T",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-07-31T03:43:31Z"
+      },
+      {
+        "distanceToArrival": 2599.59925,
+        "id": 3705167616,
+        "name": "V9X-7KH",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2025-02-13T20:24:14Z"
+      },
+      {
+        "distanceToArrival": 189.621951,
+        "id": 3705505280,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "Q1Z-78Z",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-10-29T05:43:12Z"
+      },
+      {
+        "distanceToArrival": 1010.675846,
+        "id": 3705674240,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "KHY-31T",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-10-26T00:28:41Z"
+      },
+      {
+        "distanceToArrival": 1010.461494,
+        "id": 3705803520,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "G2B-0HT",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-10-25T23:02:22Z"
+      },
+      {
+        "distanceToArrival": 0.0,
+        "id": 3705830400,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "B9Y-72Z",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-11-28T22:05:09Z"
+      },
+      {
+        "distanceToArrival": 0.0,
+        "id": 3705854464,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "V0G-B4M",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2024-10-25T00:57:51Z"
+      },
+      {
+        "distanceToArrival": 1520.203627,
+        "id": 3706107392,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "W8V-84V",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2025-06-15T20:12:39Z"
+      },
+      {
+        "distanceToArrival": 12.95966,
+        "id": 3706128896,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "V5N-44T",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-11-23T22:57:30Z"
+      },
+      {
+        "distanceToArrival": 1013.047093,
+        "id": 3706149632,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "Q3M-LXY",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-10-26T05:26:21Z"
+      },
+      {
+        "distanceToArrival": 324.069104,
+        "id": 3706346240,
+        "name": "QHL-N4Z",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2023-11-03T12:08:05Z"
+      },
+      {
+        "distanceToArrival": 227919.161514,
+        "id": 3706423552,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "V0F-55J",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-09-20T20:58:34Z"
+      },
+      {
+        "distanceToArrival": 1513.420658,
+        "id": 3706436352,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "X6V-5HZ",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-10-29T14:16:21Z"
+      },
+      {
+        "distanceToArrival": 12.959657,
+        "id": 3706688000,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "QZY-9HW",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2021-07-14T11:27:37Z"
+      },
+      {
+        "distanceToArrival": 1009.316062,
+        "id": 3706699264,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "B8J-2XL",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-10-26T05:01:53Z"
+      },
+      {
+        "distanceToArrival": 0.0,
+        "id": 3706801664,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "V1V-LVY",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-10-10T16:33:04Z"
+      },
+      {
+        "distanceToArrival": 38.863516,
+        "id": 3706918400,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "V1J-29Y",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2023-10-23T14:26:57Z"
+      },
+      {
+        "distanceToArrival": 1010.725499,
+        "id": 3706938624,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "H3Q-67J",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-10-25T23:23:27Z"
+      },
+      {
+        "distanceToArrival": 1678.59723,
+        "id": 3706955776,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "V7H-NXX",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-06-18T06:32:21Z"
+      },
+      {
+        "distanceToArrival": 25.989228,
+        "id": 3707010304,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "QFK-93Q",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2021-11-23T22:35:33Z"
+      },
+      {
+        "distanceToArrival": 1513.894016,
+        "id": 3707022336,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "HNF-G2Q",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-11-29T18:39:09Z"
+      },
+      {
+        "distanceToArrival": 1006.423513,
+        "id": 3707046400,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "H7W-98K",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2024-03-21T01:49:45Z"
+      },
+      {
+        "distanceToArrival": 601.401555,
+        "id": 3707140608,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "H0J-GQQ",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2025-06-29T13:11:20Z"
+      },
+      {
+        "distanceToArrival": 1010.709561,
+        "id": 3707190272,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "K8J-38H",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-10-26T00:25:01Z"
+      },
+      {
+        "distanceToArrival": 1009.763973,
+        "id": 3707269376,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "B0M-2KV",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-08-01T22:53:52Z"
+      },
+      {
+        "distanceToArrival": 1512.775955,
+        "id": 3707340800,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "Q6V-98Z",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-08-23T15:01:48Z"
+      },
+      {
+        "distanceToArrival": 1011.577462,
+        "id": 3707490816,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "HLQ-TAZ",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2022-01-12T18:07:13Z"
+      },
+      {
+        "distanceToArrival": 1020.640092,
+        "id": 3707594496,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "H0N-G5T",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-11-27T23:48:09Z"
+      },
+      {
+        "distanceToArrival": 1008.407616,
+        "id": 3707682560,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "V6Z-L2H",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-06-27T20:48:29Z"
+      },
+      {
+        "distanceToArrival": 1007.564218,
+        "id": 3707759104,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "VLL-1HV",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2022-11-24T17:16:55Z"
+      },
+      {
+        "distanceToArrival": 0.0,
+        "id": 3707854080,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "H6W-48H",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2022-03-18T16:17:53Z"
+      },
+      {
+        "distanceToArrival": 754.890979,
+        "id": 3707855360,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "G3H-W1J",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-11-22T00:25:12Z"
+      },
+      {
+        "distanceToArrival": 1013.135224,
+        "id": 3707915520,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "QZY-T6X",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-10-26T06:02:20Z"
+      },
+      {
+        "distanceToArrival": 1010.725489,
+        "id": 3707994368,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "V0G-W9H",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-10-25T23:13:09Z"
+      },
+      {
+        "distanceToArrival": 12.959668,
+        "id": 3708049664,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "H0J-B5J",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-07-06T11:23:09Z"
+      },
+      {
+        "distanceToArrival": 1010.656996,
+        "id": 3708082944,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "J1Q-3VK",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-10-26T00:37:19Z"
+      },
+      {
+        "distanceToArrival": 1003.169882,
+        "id": 3708097024,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "V0T-56X",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-10-26T05:12:14Z"
+      },
+      {
+        "distanceToArrival": 0.0,
+        "id": 3708245248,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "TFX-T2J",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-11-22T23:45:50Z"
+      },
+      {
+        "distanceToArrival": 0.0,
+        "id": 3708269312,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "QZJ-62F",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-09-25T18:36:44Z"
+      },
+      {
+        "distanceToArrival": 1505.448744,
+        "id": 3708295936,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "H1L-BVH",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-07-24T15:59:29Z"
+      },
+      {
+        "distanceToArrival": 0.0,
+        "id": 3708305920,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "Q7Y-34Q",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-01-31T17:16:56Z"
+      },
+      {
+        "distanceToArrival": 334.816597,
+        "id": 3708306944,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "QHG-6VN",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2024-02-15T00:04:50Z"
+      },
+      {
+        "distanceToArrival": 18.098732,
+        "id": 3708318976,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "T3W-29Z",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-10-18T07:33:09Z"
+      },
+      {
+        "distanceToArrival": 153400.680154,
+        "id": 3708443392,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "Q5G-94B",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-04-04T21:26:26Z"
+      },
+      {
+        "distanceToArrival": 12.959654,
+        "id": 3708555008,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "T4G-34G",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2024-05-19T18:42:30Z"
+      },
+      {
+        "distanceToArrival": 0.0,
+        "id": 3708766976,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "TFH-04G",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-03-12T19:23:20Z"
+      },
+      {
+        "distanceToArrival": 1010.11394,
+        "id": 3708814336,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "Q3J-NXZ",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-10-26T00:47:41Z"
+      },
+      {
+        "distanceToArrival": 351.219987,
+        "id": 3709064192,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "T6T-GTK",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-11-28T18:51:38Z"
+      },
+      {
+        "distanceToArrival": 1010.167703,
+        "id": 3709153280,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "AZL-TTZ",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2023-01-05T15:58:10Z"
+      },
+      {
+        "distanceToArrival": 1529.496912,
+        "id": 3709281792,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "TZH-B8Z",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-08-23T14:54:41Z"
+      },
+      {
+        "distanceToArrival": 3265.891959,
+        "id": 3709636096,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "QHL-NTG",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2025-04-09T14:45:07Z"
+      },
+      {
+        "distanceToArrival": 1012.219749,
+        "id": 3709678848,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "T2Q-90N",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-11-30T22:45:15Z"
+      },
+      {
+        "distanceToArrival": 1008.181404,
+        "id": 3710018560,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "W4Z-8VZ",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-10-03T21:52:44Z"
+      },
+      {
+        "distanceToArrival": 1513.679727,
+        "id": 3710113280,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "XBL-21L",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-11-16T11:55:25Z"
+      },
+      {
+        "distanceToArrival": 12.959657,
+        "id": 3710220288,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "TZV-LVB",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-10-26T06:10:58Z"
+      },
+      {
+        "distanceToArrival": 1513.364022,
+        "id": 3710511360,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "TZN-T0J",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-10-25T07:25:31Z"
+      },
+      {
+        "distanceToArrival": 0.0,
+        "id": 3710540288,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "W3T-3TB",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-10-27T09:02:37Z"
+      },
+      {
+        "distanceToArrival": 2544.688698,
+        "id": 3710592256,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "W2B-G7N",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-11-21T12:11:16Z"
+      },
+      {
+        "distanceToArrival": 1513.106158,
+        "id": 3710791936,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "W4Q-1XH",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-10-03T09:21:52Z"
+      },
+      {
+        "distanceToArrival": 1003.706726,
+        "id": 3710859520,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "K5L-50M",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-10-25T22:48:16Z"
+      },
+      {
+        "distanceToArrival": 12.959674,
+        "id": 3711031808,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "K2X-B9Q",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2025-09-08T16:15:01Z"
+      },
+      {
+        "distanceToArrival": 1008.761538,
+        "id": 3711200512,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "KHZ-18F",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-08-17T20:14:26Z"
+      },
+      {
+        "distanceToArrival": 12.959662,
+        "id": 3711290880,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "W7V-2XT",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-09-04T07:59:56Z"
+      },
+      {
+        "distanceToArrival": 12.95965,
+        "id": 3711329024,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "G9V-5VB",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-01-19T13:51:28Z"
+      },
+      {
+        "distanceToArrival": 1010.725522,
+        "id": 3711339776,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "Q3K-5HM",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-10-25T23:45:37Z"
+      },
+      {
+        "distanceToArrival": 1011.618344,
+        "id": 3711412224,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "T8L-76J",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2025-04-05T12:35:32Z"
+      },
+      {
+        "distanceToArrival": 0.0,
+        "id": 3711479040,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "G5G-4QT",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-11-16T23:23:47Z"
+      },
+      {
+        "distanceToArrival": 1735.308837,
+        "id": 3711489280,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "W8N-T4F",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2025-12-22T10:38:35Z"
+      },
+      {
+        "distanceToArrival": 1467.074733,
+        "id": 3711654144,
+        "landingPads": {
+          "large": 16,
+          "medium": 8,
+          "small": 8
+        },
+        "name": "GRDZ",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-08-30T00:41:18Z"
+      },
+      {
+        "distanceToArrival": 2539.292287,
+        "id": 3711773184,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "Q5Z-LTW",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-08-17T00:38:44Z"
+      },
+      {
+        "distanceToArrival": 1007.699411,
+        "id": 3711776768,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "V7Q-5XX",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-06-19T11:09:56Z"
+      },
+      {
+        "distanceToArrival": 0.0,
+        "id": 3711800576,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "VZG-6QZ",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-07-19T21:16:13Z"
+      },
+      {
+        "distanceToArrival": 1009.308065,
+        "id": 3711806208,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "G2Q-W2K",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-10-26T05:04:31Z"
+      },
+      {
+        "distanceToArrival": 2549.30016,
+        "id": 3711839488,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "V0G-B5Y",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-10-22T23:06:53Z"
+      },
+      {
+        "distanceToArrival": 1499.574149,
+        "id": 3711925248,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "WNK-T3T",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2025-05-16T21:46:42Z"
+      },
+      {
+        "distanceToArrival": 297.194745,
+        "id": 3712191744,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "V8X-1QW",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-11-12T12:05:46Z"
+      },
+      {
+        "distanceToArrival": 1003.160227,
+        "id": 3712307200,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "KLB-65L",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-10-26T05:19:47Z"
+      },
+      {
+        "distanceToArrival": 1455.333561,
+        "id": 3712532736,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "CZY-45M",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-09-11T07:27:29Z"
+      },
+      {
+        "distanceToArrival": 1011.268464,
+        "id": 3712935680,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "VZV-59J",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-08-06T06:40:02Z"
+      },
+      {
+        "distanceToArrival": 1013.129697,
+        "id": 3712969728,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "W1T-90Z",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-10-26T06:00:01Z"
+      },
+      {
+        "distanceToArrival": 1010.832108,
+        "id": 3713000448,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "VBM-2XW",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-05-14T16:36:50Z"
+      },
+      {
+        "distanceToArrival": 1496.688747,
+        "id": 3713016832,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "XNQ-6QJ",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-11-23T23:45:41Z"
+      },
+      {
+        "distanceToArrival": 1468.30507,
+        "id": 3713067008,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "N1F-W7Z",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-10-12T09:58:29Z"
+      },
+      {
+        "distanceToArrival": 1013.07688,
+        "id": 3713187584,
+        "landingPads": {
+          "large": 16,
+          "medium": 8,
+          "small": 8
+        },
+        "name": "AVG1",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-10-26T05:38:19Z"
+      },
+      {
+        "distanceToArrival": 1003.176118,
+        "id": 3713434624,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "K4J-51J",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-10-26T05:07:23Z"
+      },
+      {
+        "distanceToArrival": 1009.330801,
+        "id": 3713598464,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "W9N-NVZ",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-10-26T04:58:59Z"
+      },
+      {
+        "distanceToArrival": 1013.072084,
+        "id": 3713693952,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "M2K-GVZ",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-10-26T05:36:23Z"
+      },
+      {
+        "distanceToArrival": 0.0,
+        "id": 3714013952,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "UZM-T4G",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-07-23T19:02:22Z"
+      },
+      {
+        "distanceToArrival": 0.0,
+        "id": 3714282240,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "XZY-T3Q",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-11-21T00:05:55Z"
+      },
+      {
+        "distanceToArrival": 2536.971657,
+        "id": 3714284032,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "TFH-86N",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2025-11-23T11:23:02Z"
+      },
+      {
+        "distanceToArrival": 0.0,
+        "id": 3714496256,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "K3Y-2HZ",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-09-25T19:39:42Z"
+      },
+      {
+        "distanceToArrival": 2550.558422,
+        "id": 3714532096,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "K2Q-90K",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-08-14T04:44:11Z"
+      },
+      {
+        "distanceToArrival": 0.0,
+        "id": 3714656768,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "K8Q-WTY",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-04-19T23:41:48Z"
+      },
+      {
+        "distanceToArrival": 1454.258523,
+        "id": 3714702592,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "TLZ-6VW",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-03-14T02:29:50Z"
+      },
+      {
+        "distanceToArrival": 23687.08924,
+        "id": 3714737664,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "T7W-05G",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-09-27T03:51:15Z"
+      },
+      {
+        "distanceToArrival": 0.0,
+        "id": 3714990336,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "T4N-36T",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-06-20T15:24:33Z"
+      },
+      {
+        "distanceToArrival": 2103.614428,
+        "id": 3715081984,
+        "name": "BLY-W0G",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-05-17T23:15:41Z"
+      },
+      {
+        "distanceToArrival": 0.0,
+        "id": 3715082752,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "J7M-55B",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-11-29T22:06:37Z"
+      },
+      {
+        "distanceToArrival": 1010.943586,
+        "id": 3715166720,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "W2Y-L9Z",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-11-30T14:52:01Z"
+      },
+      {
+        "distanceToArrival": 1838.300548,
+        "id": 3715197184,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "VNK-0VK",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-11-20T09:41:56Z"
+      },
+      {
+        "distanceToArrival": 1513.767914,
+        "id": 3715287296,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "Q5M-NQZ",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-11-22T02:26:35Z"
+      },
+      {
+        "distanceToArrival": 1513.913097,
+        "id": 3715317248,
+        "landingPads": {
+          "large": 16,
+          "medium": 8,
+          "small": 8
+        },
+        "name": "PGLS",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-11-30T21:45:17Z"
+      },
+      {
+        "distanceToArrival": 1008.444562,
+        "id": 3715434752,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "B9X-98G",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-10-24T02:02:30Z"
+      },
+      {
+        "distanceToArrival": 12.959675,
+        "id": 3715491584,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "M8Q-40Z",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-08-20T16:12:03Z"
+      },
+      {
+        "distanceToArrival": 12.959652,
+        "id": 3715678976,
+        "landingPads": {
+          "large": 16,
+          "medium": 8,
+          "small": 8
+        },
+        "name": "MSBL",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-10-27T21:25:27Z"
+      },
+      {
+        "distanceToArrival": 1019.664247,
+        "id": 3715696128,
+        "landingPads": {
+          "large": 16,
+          "medium": 8,
+          "small": 8
+        },
+        "name": "SR99",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-09-26T21:18:00Z"
+      },
+      {
+        "distanceToArrival": 1014.713075,
+        "id": 3716126464,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "TNZ-57Z",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-11-23T21:17:28Z"
+      }
+    ]
+  }
+}

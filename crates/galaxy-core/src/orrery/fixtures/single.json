@@ -1,0 +1,23 @@
+{
+  "system": {
+    "bodies": [
+      {
+        "axialTilt": 0.0,
+        "bodyId": 0,
+        "distanceToArrival": 0.0,
+        "mainStar": true,
+        "name": "Pyramio XY-A c2",
+        "solarRadius": 0.590728695902229,
+        "subType": "M (Red dwarf) Star",
+        "timestamps": {
+          "distanceToArrival": "2024-04-21T17:24:11Z"
+        },
+        "type": "Star"
+      }
+    ],
+    "date": "2024-04-21T17:24:12Z",
+    "id64": 634010113794,
+    "name": "Pyramio XY-A c2",
+    "stations": []
+  }
+}

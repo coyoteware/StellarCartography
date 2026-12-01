@@ -1,0 +1,1820 @@
+{
+  "system": {
+    "bodies": [
+      {
+        "argOfPeriapsis": 201.271868,
+        "ascendingNode": 0.0,
+        "axialTilt": -0.041915,
+        "belts": [
+          {
+            "innerRadius": 879730000.0,
+            "name": "Shinrarta Dezhra A A Belt",
+            "outerRadius": 2186700000.0,
+            "type": "Rocky"
+          }
+        ],
+        "bodyId": 1,
+        "distanceToArrival": 0.0,
+        "mainStar": true,
+        "meanAnomaly": 324.899764,
+        "name": "Shinrarta Dezhra",
+        "orbitalEccentricity": 0.018651,
+        "orbitalInclination": 21.118831,
+        "orbitalPeriod": 1847.15594406481,
+        "parents": [
+          {
+            "Null": 0
+          }
+        ],
+        "semiMajorAxis": 1.1569602727459,
+        "solarRadius": 0.766601524083393,
+        "subType": "K (Yellow-Orange) Star",
+        "timestamps": {
+          "distanceToArrival": "2026-11-30T20:22:21Z",
+          "meanAnomaly": "2026-11-30T20:22:21Z"
+        },
+        "type": "Star"
+      },
+      {
+        "argOfPeriapsis": 21.271873,
+        "ascendingNode": 0.0,
+        "axialTilt": 0.229071,
+        "bodyId": 2,
+        "distanceToArrival": 1474.348302,
+        "meanAnomaly": 324.899764,
+        "name": "LTT 4550",
+        "orbitalEccentricity": 0.018651,
+        "orbitalInclination": 21.118831,
+        "orbitalPeriod": 1847.15594406481,
+        "parents": [
+          {
+            "Null": 0
+          }
+        ],
+        "semiMajorAxis": 1.8430418908929,
+        "solarRadius": 0.56445308411215,
+        "subType": "M (Red dwarf) Star",
+        "timestamps": {
+          "distanceToArrival": "2026-11-30T20:22:21Z",
+          "meanAnomaly": "2026-11-30T20:22:21Z"
+        },
+        "type": "Star"
+      },
+      {
+        "argOfPeriapsis": 115.330592,
+        "ascendingNode": -54.042659,
+        "axialTilt": 0.271899,
+        "bodyId": 11,
+        "distanceToArrival": 40.335655,
+        "isLandable": true,
+        "meanAnomaly": 17.764144,
+        "name": "Shinrarta Dezhra A 1",
+        "orbitalEccentricity": 0.002692,
+        "orbitalInclination": -0.044359,
+        "orbitalPeriod": 10.4631538744329,
+        "parents": [
+          {
+            "Star": 1
+          },
+          {
+            "Null": 0
+          }
+        ],
+        "radius": 5635.897,
+        "semiMajorAxis": 0.0810398834938175,
+        "stations": [
+          {
+            "distanceToArrival": 40.336212,
+            "id": 128679815,
+            "landingPads": {
+              "large": 3,
+              "medium": 3,
+              "small": 2
+            },
+            "name": "Jameson Base",
+            "type": "Planetary Outpost",
+            "updateTime": "2026-11-30T22:07:34Z"
+          },
+          {
+            "id": 3534249216,
+            "name": "Nixon Enterprise",
+            "updateTime": "2026-11-28T04:36:33Z"
+          },
+          {
+            "id": 3534249728,
+            "name": "Burke Beacon",
+            "updateTime": "2026-11-21T04:28:08Z"
+          },
+          {
+            "id": 3534250240,
+            "name": "Wandrei Base",
+            "updateTime": "2026-11-20T19:15:24Z"
+          },
+          {
+            "id": 3534250496,
+            "name": "Wolfe Reach",
+            "updateTime": "2026-11-27T05:25:43Z"
+          },
+          {
+            "distanceToArrival": 40.545507,
+            "id": 3922272256,
+            "landingPads": {
+              "large": 2,
+              "medium": 0,
+              "small": 2
+            },
+            "name": "Hardy Tourism Resort",
+            "type": "Settlement",
+            "updateTime": "2026-11-24T18:36:54Z"
+          },
+          {
+            "distanceToArrival": 40.334318,
+            "id": 3922272512,
+            "landingPads": {
+              "large": 1,
+              "medium": 0,
+              "small": 0
+            },
+            "name": "Oyekan Chemical Base",
+            "type": "Settlement",
+            "updateTime": "2026-11-29T22:20:02Z"
+          }
+        ],
+        "subType": "High metal content world",
+        "timestamps": {
+          "distanceToArrival": "2026-11-30T21:23:52Z",
+          "meanAnomaly": "2026-11-30T21:23:52Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 89.081496,
+        "ascendingNode": -160.501116,
+        "axialTilt": 0.445234,
+        "bodyId": 12,
+        "distanceToArrival": 76.141111,
+        "isLandable": true,
+        "meanAnomaly": 217.393607,
+        "name": "Shinrarta Dezhra A 2",
+        "orbitalEccentricity": 0.002841,
+        "orbitalInclination": -0.006905,
+        "orbitalPeriod": 26.9410897184259,
+        "parents": [
+          {
+            "Star": 1
+          },
+          {
+            "Null": 0
+          }
+        ],
+        "radius": 4318.173,
+        "semiMajorAxis": 0.152241792686838,
+        "stations": [
+          {
+            "distanceToArrival": 76.14532,
+            "id": 3791306752,
+            "landingPads": {
+              "large": 4,
+              "medium": 4,
+              "small": 4
+            },
+            "name": "Maler Works",
+            "type": "Planetary Outpost",
+            "updateTime": "2026-11-30T16:58:53Z"
+          },
+          {
+            "distanceToArrival": 76.165202,
+            "id": 3866947840,
+            "landingPads": {
+              "large": 1,
+              "medium": 0,
+              "small": 2
+            },
+            "name": "Henry Botanical Holdings",
+            "type": "Settlement",
+            "updateTime": "2026-11-29T22:02:17Z"
+          },
+          {
+            "distanceToArrival": 76.147783,
+            "id": 3866948096,
+            "landingPads": {
+              "large": 1,
+              "medium": 0,
+              "small": 2
+            },
+            "name": "Sirko Horticultural Garden",
+            "type": "Settlement",
+            "updateTime": "2026-11-30T14:55:08Z"
+          },
+          {
+            "distanceToArrival": 76.184461,
+            "id": 3866948352,
+            "landingPads": {
+              "large": 1,
+              "medium": 0,
+              "small": 1
+            },
+            "name": "Polischuk Agricultural Biosphere",
+            "type": "Settlement",
+            "updateTime": "2026-11-29T03:30:39Z"
+          },
+          {
+            "distanceToArrival": 76.161431,
+            "id": 3866948608,
+            "landingPads": {
+              "large": 0,
+              "medium": 0,
+              "small": 1
+            },
+            "name": "Qi Cultivation Biome",
+            "type": "Settlement",
+            "updateTime": "2026-11-26T00:16:46Z"
+          }
+        ],
+        "subType": "High metal content world",
+        "timestamps": {
+          "distanceToArrival": "2026-11-30T20:22:21Z",
+          "meanAnomaly": "2026-11-30T20:22:21Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 157.786249,
+        "ascendingNode": 157.080236,
+        "axialTilt": -0.257752,
+        "bodyId": 13,
+        "distanceToArrival": 131.124544,
+        "isLandable": false,
+        "meanAnomaly": 118.756685,
+        "name": "Shinrarta Dezhra A 3",
+        "orbitalEccentricity": 0.000588,
+        "orbitalInclination": 0.574221,
+        "orbitalPeriod": 61.065921628912,
+        "parents": [
+          {
+            "Star": 1
+          },
+          {
+            "Null": 0
+          }
+        ],
+        "radius": 6731.429,
+        "semiMajorAxis": 0.262697744075563,
+        "subType": "High metal content world",
+        "timestamps": {
+          "distanceToArrival": "2026-11-30T21:24:06Z",
+          "meanAnomaly": "2026-11-30T21:24:06Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 183.237368,
+        "ascendingNode": 130.04045,
+        "axialTilt": 0.373026,
+        "bodyId": 14,
+        "distanceToArrival": 322.838556,
+        "isLandable": false,
+        "meanAnomaly": 0.901992,
+        "name": "Founders World",
+        "orbitalEccentricity": 0.034386,
+        "orbitalInclination": 8.552103,
+        "orbitalPeriod": 248.729306514618,
+        "parents": [
+          {
+            "Star": 1
+          },
+          {
+            "Null": 0
+          }
+        ],
+        "radius": 5485.766,
+        "semiMajorAxis": 0.670000486400124,
+        "subType": "Earth-like world",
+        "timestamps": {
+          "distanceToArrival": "2026-11-30T22:02:18Z",
+          "meanAnomaly": "2026-11-30T22:02:18Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 253.920598,
+        "ascendingNode": -110.041946,
+        "axialTilt": -0.253364,
+        "bodyId": 15,
+        "distanceToArrival": 1470.145654,
+        "isLandable": true,
+        "meanAnomaly": 5.681715,
+        "name": "Shinrarta Dezhra B 1",
+        "orbitalEccentricity": 0.001068,
+        "orbitalInclination": -0.003237,
+        "orbitalPeriod": 4.64310414261574,
+        "parents": [
+          {
+            "Star": 2
+          },
+          {
+            "Null": 0
+          }
+        ],
+        "radius": 1676.2745,
+        "semiMajorAxis": 0.0403698434809107,
+        "subType": "High metal content world",
+        "timestamps": {
+          "distanceToArrival": "2026-11-30T20:22:21Z",
+          "meanAnomaly": "2026-11-30T20:22:21Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 258.840773,
+        "ascendingNode": -25.100583,
+        "axialTilt": -0.414623,
+        "bodyId": 16,
+        "distanceToArrival": 1498.513581,
+        "isLandable": true,
+        "meanAnomaly": 222.602054,
+        "name": "Shinrarta Dezhra B 2",
+        "orbitalEccentricity": 0.00012,
+        "orbitalInclination": -0.542483,
+        "orbitalPeriod": 7.09440172822917,
+        "parents": [
+          {
+            "Star": 2
+          },
+          {
+            "Null": 0
+          }
+        ],
+        "radius": 1772.744,
+        "semiMajorAxis": 0.0535544172022304,
+        "stations": [
+          {
+            "distanceToArrival": 1459.61922,
+            "id": 3534247424,
+            "landingPads": {
+              "large": 4,
+              "medium": 4,
+              "small": 4
+            },
+            "name": "Gallun's Inheritance",
+            "type": "Planetary Outpost",
+            "updateTime": "2026-11-27T21:32:20Z"
+          },
+          {
+            "id": 3534247680,
+            "name": "Grothendieck's Folly",
+            "updateTime": "2026-11-18T06:47:07Z"
+          },
+          {
+            "distanceToArrival": 1463.656586,
+            "id": 3866946560,
+            "landingPads": {
+              "large": 1,
+              "medium": 0,
+              "small": 2
+            },
+            "name": "Stupka Foods",
+            "type": "Settlement",
+            "updateTime": "2026-11-28T02:17:06Z"
+          }
+        ],
+        "subType": "High metal content world",
+        "timestamps": {
+          "distanceToArrival": "2026-11-30T20:22:21Z",
+          "meanAnomaly": "2026-11-30T20:22:21Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 48.726105,
+        "ascendingNode": -9.88926,
+        "axialTilt": -0.217413,
+        "bodyId": 17,
+        "distanceToArrival": 1499.215254,
+        "isLandable": false,
+        "meanAnomaly": 358.781305,
+        "name": "Shinrarta Dezhra B 3",
+        "orbitalEccentricity": 0.528527,
+        "orbitalInclination": 78.687218,
+        "orbitalPeriod": 68.3841964712847,
+        "parents": [
+          {
+            "Star": 2
+          },
+          {
+            "Null": 0
+          }
+        ],
+        "radius": 66174.836,
+        "semiMajorAxis": 0.242561542255547,
+        "subType": "Class III gas giant",
+        "timestamps": {
+          "distanceToArrival": "2026-11-30T20:22:21Z",
+          "meanAnomaly": "2026-11-30T20:22:21Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 279.854686,
+        "ascendingNode": 38.514293,
+        "axialTilt": -0.381037,
+        "bodyId": 18,
+        "distanceToArrival": 3289.761295,
+        "isLandable": false,
+        "meanAnomaly": 93.947679,
+        "name": "Shinrarta Dezhra AB 1",
+        "orbitalEccentricity": 0.000648,
+        "orbitalInclination": -0.202048,
+        "orbitalPeriod": 4529.74687019984,
+        "parents": [
+          {
+            "Null": 0
+          }
+        ],
+        "radius": 76397.92,
+        "rings": [
+          {
+            "innerRadius": 144980000.0,
+            "name": "Shinrarta Dezhra AB 1 A Ring",
+            "outerRadius": 306960000.0,
+            "type": "Icy"
+          }
+        ],
+        "semiMajorAxis": 5.46212483514246,
+        "subType": "Gas giant with water-based life",
+        "timestamps": {
+          "distanceToArrival": "2026-11-30T20:22:21Z",
+          "meanAnomaly": "2026-11-30T20:22:21Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 105.29646,
+        "ascendingNode": 99.72069,
+        "axialTilt": -0.079228,
+        "bodyId": 20,
+        "distanceToArrival": 3291.244198,
+        "isLandable": true,
+        "meanAnomaly": 4.999867,
+        "name": "Shinrarta Dezhra AB 1 a",
+        "orbitalEccentricity": 2e-6,
+        "orbitalInclination": -0.004319,
+        "orbitalPeriod": 5.05492705162037,
+        "parents": [
+          {
+            "Planet": 18
+          },
+          {
+            "Null": 0
+          }
+        ],
+        "radius": 1382.783125,
+        "semiMajorAxis": 0.00733312118436409,
+        "stations": [
+          {
+            "distanceToArrival": 3293.448556,
+            "id": 3866944000,
+            "landingPads": {
+              "large": 2,
+              "medium": 0,
+              "small": 2
+            },
+            "name": "Syrylak's Leisure",
+            "type": "Settlement",
+            "updateTime": "2026-11-13T19:19:47Z"
+          }
+        ],
+        "subType": "Icy body",
+        "timestamps": {
+          "distanceToArrival": "2026-11-30T20:22:21Z",
+          "meanAnomaly": "2026-11-30T20:22:21Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 300.792823,
+        "ascendingNode": 129.225803,
+        "axialTilt": -0.287234,
+        "bodyId": 21,
+        "distanceToArrival": 3290.594037,
+        "isLandable": false,
+        "meanAnomaly": 86.284313,
+        "name": "Shinrarta Dezhra AB 1 b",
+        "orbitalEccentricity": 0.000164,
+        "orbitalInclination": 0.025755,
+        "orbitalPeriod": 7.85400552881944,
+        "parents": [
+          {
+            "Planet": 18
+          },
+          {
+            "Null": 0
+          }
+        ],
+        "radius": 1432.49525,
+        "semiMajorAxis": 0.00983723520861888,
+        "subType": "Icy body",
+        "timestamps": {
+          "distanceToArrival": "2026-11-30T20:22:21Z",
+          "meanAnomaly": "2026-11-30T20:22:21Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 297.994129,
+        "ascendingNode": 88.230512,
+        "axialTilt": 0.126543,
+        "bodyId": 22,
+        "distanceToArrival": 3290.608987,
+        "isLandable": false,
+        "meanAnomaly": 166.680224,
+        "name": "Shinrarta Dezhra AB 1 b a",
+        "orbitalEccentricity": 0.0,
+        "orbitalInclination": -38.992379,
+        "orbitalPeriod": 0.6849864221875,
+        "parents": [
+          {
+            "Planet": 21
+          },
+          {
+            "Planet": 18
+          },
+          {
+            "Null": 0
+          }
+        ],
+        "radius": 629.1434375,
+        "semiMajorAxis": 0.0000367292702462509,
+        "subType": "Icy body",
+        "timestamps": {
+          "distanceToArrival": "2026-11-30T20:22:21Z",
+          "meanAnomaly": "2026-11-30T20:22:21Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 14.903732,
+        "ascendingNode": -31.548801,
+        "bodyId": 23,
+        "meanAnomaly": 56.626862,
+        "name": "Shinrarta Dezhra barycentre 23",
+        "orbitalEccentricity": 0.000087,
+        "orbitalInclination": -0.029337,
+        "orbitalPeriod": 17.8199813321759,
+        "semiMajorAxis": 0.0169857124406297,
+        "timestamps": {
+          "meanAnomaly": "2026-11-30T20:22:21Z"
+        },
+        "type": "Barycentre"
+      },
+      {
+        "argOfPeriapsis": 58.818854,
+        "ascendingNode": 90.640466,
+        "axialTilt": 0.372128,
+        "bodyId": 24,
+        "distanceToArrival": 3297.036661,
+        "isLandable": false,
+        "meanAnomaly": 127.679219,
+        "name": "Shinrarta Dezhra AB 1 c",
+        "orbitalEccentricity": 0.187655,
+        "orbitalInclination": -1.340739,
+        "orbitalPeriod": 1.59838050604167,
+        "parents": [
+          {
+            "Null": 23
+          },
+          {
+            "Planet": 18
+          },
+          {
+            "Null": 0
+          }
+        ],
+        "radius": 1566.219125,
+        "semiMajorAxis": 0.0000427964293255211,
+        "subType": "Icy body",
+        "timestamps": {
+          "distanceToArrival": "2026-11-30T20:22:21Z",
+          "meanAnomaly": "2026-11-30T20:22:21Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 238.818848,
+        "ascendingNode": 90.640466,
+        "axialTilt": -0.085051,
+        "bodyId": 25,
+        "distanceToArrival": 3297.034045,
+        "isLandable": false,
+        "meanAnomaly": 127.679219,
+        "name": "Shinrarta Dezhra AB 1 d",
+        "orbitalEccentricity": 0.187655,
+        "orbitalInclination": -1.340739,
+        "orbitalPeriod": 1.59838050604167,
+        "parents": [
+          {
+            "Null": 23
+          },
+          {
+            "Planet": 18
+          },
+          {
+            "Null": 0
+          }
+        ],
+        "radius": 1555.742125,
+        "semiMajorAxis": 0.0000436780646934302,
+        "subType": "Icy body",
+        "timestamps": {
+          "distanceToArrival": "2026-11-30T20:22:21Z",
+          "meanAnomaly": "2026-11-30T20:22:21Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 352.351212,
+        "ascendingNode": 96.365746,
+        "axialTilt": -0.256516,
+        "bodyId": 26,
+        "distanceToArrival": 3294.264774,
+        "isLandable": false,
+        "meanAnomaly": 115.200288,
+        "name": "Shinrarta Dezhra AB 1 e",
+        "orbitalEccentricity": 0.00055,
+        "orbitalInclination": 0.005535,
+        "orbitalPeriod": 36.2877920270023,
+        "parents": [
+          {
+            "Planet": 18
+          },
+          {
+            "Null": 0
+          }
+        ],
+        "radius": 1534.459125,
+        "semiMajorAxis": 0.0272888980531428,
+        "subType": "Icy body",
+        "timestamps": {
+          "distanceToArrival": "2026-11-30T20:22:21Z",
+          "meanAnomaly": "2026-11-30T20:22:21Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 49.249844,
+        "ascendingNode": -63.092845,
+        "axialTilt": -0.163277,
+        "bodyId": 28,
+        "distanceToArrival": 3272.319565,
+        "isLandable": false,
+        "meanAnomaly": 237.105007,
+        "name": "Shinrarta Dezhra AB 1 f",
+        "orbitalEccentricity": 0.01191,
+        "orbitalInclination": -0.707801,
+        "orbitalPeriod": 68.4636272490046,
+        "parents": [
+          {
+            "Planet": 18
+          },
+          {
+            "Null": 0
+          }
+        ],
+        "radius": 1689.164,
+        "semiMajorAxis": 0.0416663565887118,
+        "subType": "Icy body",
+        "timestamps": {
+          "distanceToArrival": "2026-11-30T20:22:21Z",
+          "meanAnomaly": "2026-11-30T20:22:21Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 305.503618,
+        "ascendingNode": -84.525766,
+        "axialTilt": 0.868699,
+        "bodyId": 30,
+        "distanceToArrival": 3251.375268,
+        "isLandable": false,
+        "meanAnomaly": 201.799236,
+        "name": "Shinrarta Dezhra AB 2",
+        "orbitalEccentricity": 0.007439,
+        "orbitalInclination": -0.406597,
+        "orbitalPeriod": 7354.81324847097,
+        "parents": [
+          {
+            "Null": 0
+          }
+        ],
+        "radius": 71485.664,
+        "rings": [
+          {
+            "innerRadius": 130900000.0,
+            "name": "Shinrarta Dezhra AB 2 A Ring",
+            "outerRadius": 273390000.0,
+            "type": "Icy"
+          }
+        ],
+        "semiMajorAxis": 7.54559404898396,
+        "subType": "Class I gas giant",
+        "timestamps": {
+          "distanceToArrival": "2026-11-30T20:22:21Z",
+          "meanAnomaly": "2026-11-30T20:22:21Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 67.939407,
+        "ascendingNode": -119.638331,
+        "axialTilt": 0.471382,
+        "bodyId": 32,
+        "distanceToArrival": 3252.310966,
+        "isLandable": false,
+        "meanAnomaly": 177.861665,
+        "name": "Shinrarta Dezhra AB 2 a",
+        "orbitalEccentricity": 0.000154,
+        "orbitalInclination": -0.000333,
+        "orbitalPeriod": 1.1000841925,
+        "parents": [
+          {
+            "Planet": 30
+          },
+          {
+            "Null": 0
+          }
+        ],
+        "radius": 626.9331875,
+        "semiMajorAxis": 0.0023637014516786,
+        "subType": "Icy body",
+        "timestamps": {
+          "distanceToArrival": "2026-11-30T20:22:21Z",
+          "meanAnomaly": "2026-11-30T20:22:21Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 313.046295,
+        "ascendingNode": -119.443012,
+        "axialTilt": -0.108483,
+        "bodyId": 33,
+        "distanceToArrival": 3251.419979,
+        "isLandable": false,
+        "meanAnomaly": 301.840776,
+        "name": "Shinrarta Dezhra AB 2 b",
+        "orbitalEccentricity": 0.000061,
+        "orbitalInclination": 0.004401,
+        "orbitalPeriod": 1.38061624710648,
+        "parents": [
+          {
+            "Planet": 30
+          },
+          {
+            "Null": 0
+          }
+        ],
+        "radius": 739.2898125,
+        "semiMajorAxis": 0.00275015597747397,
+        "subType": "Icy body",
+        "timestamps": {
+          "distanceToArrival": "2026-11-30T20:22:21Z",
+          "meanAnomaly": "2026-11-30T20:22:21Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 276.066377,
+        "ascendingNode": -123.891487,
+        "axialTilt": 0.141553,
+        "bodyId": 34,
+        "distanceToArrival": 3250.837083,
+        "isLandable": false,
+        "meanAnomaly": 98.977924,
+        "name": "Shinrarta Dezhra AB 2 c",
+        "orbitalEccentricity": 0.00019,
+        "orbitalInclination": 0.073881,
+        "orbitalPeriod": 1.76585831299769,
+        "parents": [
+          {
+            "Planet": 30
+          },
+          {
+            "Null": 0
+          }
+        ],
+        "radius": 619.461875,
+        "semiMajorAxis": 0.00324050415282683,
+        "subType": "Icy body",
+        "timestamps": {
+          "distanceToArrival": "2026-11-30T20:22:21Z",
+          "meanAnomaly": "2026-11-30T20:22:21Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 358.374647,
+        "ascendingNode": 84.797171,
+        "axialTilt": 0.475598,
+        "bodyId": 35,
+        "distanceToArrival": 3252.962651,
+        "isLandable": false,
+        "meanAnomaly": 313.457343,
+        "name": "Shinrarta Dezhra AB 2 d",
+        "orbitalEccentricity": 0.000205,
+        "orbitalInclination": -0.071745,
+        "orbitalPeriod": 2.46043696447917,
+        "parents": [
+          {
+            "Planet": 30
+          },
+          {
+            "Null": 0
+          }
+        ],
+        "radius": 1011.683875,
+        "semiMajorAxis": 0.00404250203974877,
+        "subType": "Icy body",
+        "timestamps": {
+          "distanceToArrival": "2026-11-30T20:22:21Z",
+          "meanAnomaly": "2026-11-30T20:22:21Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 346.775572,
+        "ascendingNode": -16.257442,
+        "axialTilt": 3.075285,
+        "bodyId": 36,
+        "distanceToArrival": 3253.907886,
+        "isLandable": false,
+        "meanAnomaly": 171.622728,
+        "name": "Shinrarta Dezhra AB 2 e",
+        "orbitalEccentricity": 0.00038,
+        "orbitalInclination": 0.017725,
+        "orbitalPeriod": 3.76316829136574,
+        "parents": [
+          {
+            "Planet": 30
+          },
+          {
+            "Null": 0
+          }
+        ],
+        "radius": 1386.814625,
+        "semiMajorAxis": 0.00536633546080571,
+        "subType": "Icy body",
+        "timestamps": {
+          "distanceToArrival": "2026-11-30T20:22:21Z",
+          "meanAnomaly": "2026-11-30T20:22:21Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 72.675562,
+        "ascendingNode": 143.314113,
+        "axialTilt": -1.81199,
+        "bodyId": 37,
+        "distanceToArrival": 3255.03401,
+        "isLandable": true,
+        "meanAnomaly": 114.634919,
+        "name": "Shinrarta Dezhra AB 2 f",
+        "orbitalEccentricity": 0.00011,
+        "orbitalInclination": -0.539478,
+        "orbitalPeriod": 20.6683589904398,
+        "parents": [
+          {
+            "Planet": 30
+          },
+          {
+            "Null": 0
+          }
+        ],
+        "radius": 1924.56025,
+        "semiMajorAxis": 0.0167049817239658,
+        "stations": [
+          {
+            "distanceToArrival": 3259.90488,
+            "id": 3791307008,
+            "landingPads": {
+              "large": 4,
+              "medium": 4,
+              "small": 4
+            },
+            "name": "Furrer Depot",
+            "type": "Planetary Outpost",
+            "updateTime": "2026-11-28T12:19:57Z"
+          },
+          {
+            "distanceToArrival": 3251.900782,
+            "id": 3866944256,
+            "landingPads": {
+              "large": 0,
+              "medium": 1,
+              "small": 0
+            },
+            "name": "Linnett Visitor Complex",
+            "type": "Settlement",
+            "updateTime": "2026-11-29T00:58:21Z"
+          },
+          {
+            "distanceToArrival": 3257.921761,
+            "id": 3866944512,
+            "landingPads": {
+              "large": 0,
+              "medium": 0,
+              "small": 1
+            },
+            "name": "Temitope Chemical Facility",
+            "type": "Settlement",
+            "updateTime": "2026-11-27T19:58:31Z"
+          },
+          {
+            "distanceToArrival": 3259.550945,
+            "id": 3866944768,
+            "landingPads": {
+              "large": 1,
+              "medium": 0,
+              "small": 0
+            },
+            "name": "Guzman Engineering",
+            "type": "Settlement",
+            "updateTime": "2026-11-28T18:02:50Z"
+          },
+          {
+            "distanceToArrival": 3259.115609,
+            "id": 3866945024,
+            "landingPads": {
+              "large": 1,
+              "medium": 0,
+              "small": 1
+            },
+            "name": "Wilkins Synthetics Enterprise",
+            "type": "Settlement",
+            "updateTime": "2026-11-28T09:42:18Z"
+          }
+        ],
+        "subType": "Icy body",
+        "timestamps": {
+          "distanceToArrival": "2026-11-30T20:22:21Z",
+          "meanAnomaly": "2026-11-30T20:22:21Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 249.303739,
+        "ascendingNode": 170.636471,
+        "axialTilt": 0.264644,
+        "bodyId": 38,
+        "distanceToArrival": 3255.041678,
+        "isLandable": true,
+        "meanAnomaly": 182.632435,
+        "name": "Shinrarta Dezhra AB 2 f a",
+        "orbitalEccentricity": 0.0,
+        "orbitalInclination": -83.59155,
+        "orbitalPeriod": 0.608472036261574,
+        "parents": [
+          {
+            "Planet": 37
+          },
+          {
+            "Planet": 30
+          },
+          {
+            "Null": 0
+          }
+        ],
+        "radius": 510.92671875,
+        "semiMajorAxis": 0.0000448590742287751,
+        "stations": [
+          {
+            "distanceToArrival": 3255.93392,
+            "id": 3866951168,
+            "landingPads": {
+              "large": 1,
+              "medium": 0,
+              "small": 1
+            },
+            "name": "Zoungrana's Origin",
+            "type": "Settlement",
+            "updateTime": "2026-11-22T01:56:06Z"
+          }
+        ],
+        "subType": "Icy body",
+        "timestamps": {
+          "distanceToArrival": "2026-11-30T20:22:21Z",
+          "meanAnomaly": "2026-11-30T20:22:21Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 62.139705,
+        "ascendingNode": -41.397824,
+        "axialTilt": 0.377034,
+        "bodyId": 39,
+        "distanceToArrival": 3241.48531,
+        "isLandable": true,
+        "meanAnomaly": 357.224896,
+        "name": "Shinrarta Dezhra AB 2 g",
+        "orbitalEccentricity": 0.000335,
+        "orbitalInclination": -0.010288,
+        "orbitalPeriod": 43.0278562837153,
+        "parents": [
+          {
+            "Planet": 30
+          },
+          {
+            "Null": 0
+          }
+        ],
+        "radius": 1987.650375,
+        "semiMajorAxis": 0.0272359061400716,
+        "stations": [
+          {
+            "distanceToArrival": 3265.632189,
+            "id": 3791306496,
+            "landingPads": {
+              "large": 4,
+              "medium": 4,
+              "small": 4
+            },
+            "name": "Ostwald Lab",
+            "type": "Planetary Outpost",
+            "updateTime": "2026-11-19T21:43:09Z"
+          },
+          {
+            "distanceToArrival": 3260.987549,
+            "id": 3866949120,
+            "landingPads": {
+              "large": 2,
+              "medium": 0,
+              "small": 2
+            },
+            "name": "Oliveira's Prize",
+            "type": "Settlement",
+            "updateTime": "2026-11-22T02:07:26Z"
+          },
+          {
+            "distanceToArrival": 3249.806085,
+            "id": 3866949376,
+            "landingPads": {
+              "large": 1,
+              "medium": 0,
+              "small": 0
+            },
+            "name": "Harada Synthetics Exchange",
+            "type": "Settlement",
+            "updateTime": "2026-11-26T19:25:50Z"
+          },
+          {
+            "distanceToArrival": 3267.799514,
+            "id": 3866949632,
+            "landingPads": {
+              "large": 0,
+              "medium": 0,
+              "small": 1
+            },
+            "name": "Pasichnyk Manufacturing Forge",
+            "type": "Settlement",
+            "updateTime": "2026-11-28T19:44:40Z"
+          }
+        ],
+        "subType": "Icy body",
+        "timestamps": {
+          "distanceToArrival": "2026-11-30T20:22:21Z",
+          "meanAnomaly": "2026-11-30T20:22:21Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 223.339218,
+        "ascendingNode": 5.01397,
+        "axialTilt": 0.371127,
+        "bodyId": 40,
+        "distanceToArrival": 3237.160716,
+        "isLandable": true,
+        "meanAnomaly": 208.683499,
+        "name": "Shinrarta Dezhra AB 2 h",
+        "orbitalEccentricity": 0.000421,
+        "orbitalInclination": -0.004175,
+        "orbitalPeriod": 68.5195955965278,
+        "parents": [
+          {
+            "Planet": 30
+          },
+          {
+            "Null": 0
+          }
+        ],
+        "radius": 1937.278625,
+        "semiMajorAxis": 0.0371408533482905,
+        "stations": [
+          {
+            "distanceToArrival": 3242.073365,
+            "id": 3534248448,
+            "landingPads": {
+              "large": 4,
+              "medium": 4,
+              "small": 4
+            },
+            "name": "Neumann Camp",
+            "type": "Planetary Outpost",
+            "updateTime": "2026-11-27T19:37:32Z"
+          },
+          {
+            "distanceToArrival": 3238.617399,
+            "id": 3866946816,
+            "landingPads": {
+              "large": 1,
+              "medium": 0,
+              "small": 1
+            },
+            "name": "Skovoroda Hospitality Site",
+            "type": "Settlement",
+            "updateTime": "2026-11-29T21:08:57Z"
+          },
+          {
+            "distanceToArrival": 3241.43849,
+            "id": 3866947072,
+            "landingPads": {
+              "large": 1,
+              "medium": 0,
+              "small": 0
+            },
+            "name": "Zhong Synthetics Workshop",
+            "type": "Settlement",
+            "updateTime": "2026-11-28T04:16:00Z"
+          },
+          {
+            "distanceToArrival": 3237.362199,
+            "id": 3866947328,
+            "landingPads": {
+              "large": 1,
+              "medium": 0,
+              "small": 0
+            },
+            "name": "Dovbush Industrial Silo",
+            "type": "Settlement",
+            "updateTime": "2026-11-30T17:03:06Z"
+          },
+          {
+            "distanceToArrival": 3238.261691,
+            "id": 3866947584,
+            "landingPads": {
+              "large": 0,
+              "medium": 0,
+              "small": 1
+            },
+            "name": "Giuliani Construction",
+            "type": "Settlement",
+            "updateTime": "2026-11-30T02:39:29Z"
+          }
+        ],
+        "subType": "Icy body",
+        "timestamps": {
+          "distanceToArrival": "2026-11-30T20:22:21Z",
+          "meanAnomaly": "2026-11-30T20:22:21Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 210.081067,
+        "ascendingNode": -81.200485,
+        "axialTilt": 0.281619,
+        "bodyId": 41,
+        "distanceToArrival": 3280.564984,
+        "isLandable": true,
+        "meanAnomaly": 339.904487,
+        "name": "Shinrarta Dezhra AB 2 i",
+        "orbitalEccentricity": 0.001125,
+        "orbitalInclination": -2.917885,
+        "orbitalPeriod": 157.462846901678,
+        "parents": [
+          {
+            "Planet": 30
+          },
+          {
+            "Null": 0
+          }
+        ],
+        "radius": 2836.16775,
+        "semiMajorAxis": 0.0646786186789341,
+        "stations": [
+          {
+            "id": 3534248960,
+            "name": "Dunyach Horizons",
+            "updateTime": "2026-11-12T05:21:42Z"
+          },
+          {
+            "id": 3534249472,
+            "name": "Hyecho Stop",
+            "updateTime": "2026-08-24T01:56:37Z"
+          },
+          {
+            "distanceToArrival": 3282.234925,
+            "id": 3866945536,
+            "landingPads": {
+              "large": 2,
+              "medium": 0,
+              "small": 2
+            },
+            "name": "Zoungrana Bay",
+            "type": "Settlement",
+            "updateTime": "2026-11-28T14:53:46Z"
+          },
+          {
+            "distanceToArrival": 3284.029626,
+            "id": 3866945792,
+            "landingPads": {
+              "large": 1,
+              "medium": 0,
+              "small": 0
+            },
+            "name": "Matsumoto Chemical Holdings",
+            "type": "Settlement",
+            "updateTime": "2026-11-25T20:01:29Z"
+          },
+          {
+            "distanceToArrival": 3281.295616,
+            "id": 3866946048,
+            "landingPads": {
+              "large": 1,
+              "medium": 0,
+              "small": 0
+            },
+            "name": "Inoue's Forge",
+            "type": "Settlement",
+            "updateTime": "2026-11-29T21:47:02Z"
+          },
+          {
+            "distanceToArrival": 3282.079451,
+            "id": 3866946304,
+            "landingPads": {
+              "large": 1,
+              "medium": 0,
+              "small": 0
+            },
+            "name": "Werner Synthetics Enterprise",
+            "type": "Settlement",
+            "updateTime": "2026-11-28T20:10:11Z"
+          }
+        ],
+        "subType": "Icy body",
+        "timestamps": {
+          "distanceToArrival": "2026-11-30T20:22:21Z",
+          "meanAnomaly": "2026-11-30T20:22:21Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 319.132577,
+        "ascendingNode": -43.562328,
+        "axialTilt": -0.176015,
+        "bodyId": 42,
+        "distanceToArrival": 3309.827077,
+        "isLandable": true,
+        "meanAnomaly": 80.158513,
+        "name": "Shinrarta Dezhra AB 2 j",
+        "orbitalEccentricity": 0.0,
+        "orbitalInclination": -6.284122,
+        "orbitalPeriod": 557.151050479329,
+        "parents": [
+          {
+            "Planet": 30
+          },
+          {
+            "Null": 0
+          }
+        ],
+        "radius": 5963.896,
+        "rings": [
+          {
+            "innerRadius": 9416400.0,
+            "name": "Shinrarta Dezhra AB 2 j A Ring",
+            "outerRadius": 24379000.0,
+            "type": "Icy"
+          }
+        ],
+        "semiMajorAxis": 0.150184112251793,
+        "stations": [
+          {
+            "distanceToArrival": 3310.048932,
+            "id": 3534247936,
+            "landingPads": {
+              "large": 4,
+              "medium": 4,
+              "small": 4
+            },
+            "name": "Puleston Arsenal",
+            "type": "Planetary Outpost",
+            "updateTime": "2026-11-28T06:09:46Z"
+          },
+          {
+            "id": 3534248192,
+            "name": "Tsunenaga Terminal",
+            "updateTime": "2026-11-16T04:49:37Z"
+          },
+          {
+            "distanceToArrival": 3309.999856,
+            "id": 3866950400,
+            "landingPads": {
+              "large": 1,
+              "medium": 0,
+              "small": 0
+            },
+            "name": "Wagner Industrial Foundry",
+            "type": "Settlement",
+            "updateTime": "2026-11-28T20:21:21Z"
+          },
+          {
+            "distanceToArrival": 3310.716235,
+            "id": 3866950656,
+            "landingPads": {
+              "large": 0,
+              "medium": 0,
+              "small": 1
+            },
+            "name": "Vinet's Constructions",
+            "type": "Settlement",
+            "updateTime": "2026-11-26T19:50:50Z"
+          },
+          {
+            "distanceToArrival": 3310.003242,
+            "id": 3866950912,
+            "landingPads": {
+              "large": 1,
+              "medium": 0,
+              "small": 1
+            },
+            "name": "Skoropadsky Boarding Site",
+            "type": "Settlement",
+            "updateTime": "2026-11-28T19:23:05Z"
+          }
+        ],
+        "subType": "Icy body",
+        "timestamps": {
+          "distanceToArrival": "2026-11-30T20:22:21Z",
+          "meanAnomaly": "2026-11-30T20:22:21Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 236.558933,
+        "ascendingNode": -55.296935,
+        "axialTilt": 0.189473,
+        "bodyId": 56,
+        "distanceToArrival": 5344.068362,
+        "isLandable": false,
+        "meanAnomaly": 254.609067,
+        "name": "Shinrarta Dezhra AB 3",
+        "orbitalEccentricity": 0.000216,
+        "orbitalInclination": -0.874216,
+        "orbitalPeriod": 11680.8388244223,
+        "parents": [
+          {
+            "Null": 0
+          }
+        ],
+        "radius": 31441.79,
+        "rings": [
+          {
+            "innerRadius": 54955000.0,
+            "name": "Shinrarta Dezhra AB 3 A Ring",
+            "outerRadius": 144880000.0,
+            "type": "Icy"
+          }
+        ],
+        "semiMajorAxis": 10.2713695868105,
+        "subType": "Class I gas giant",
+        "timestamps": {
+          "distanceToArrival": "2026-11-30T20:22:21Z",
+          "meanAnomaly": "2026-11-30T20:22:21Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 15.787631,
+        "ascendingNode": -172.667664,
+        "axialTilt": -2.382057,
+        "bodyId": 58,
+        "distanceToArrival": 5340.629348,
+        "isLandable": true,
+        "meanAnomaly": 298.068728,
+        "name": "Shinrarta Dezhra AB 3 a",
+        "orbitalEccentricity": 0.00155,
+        "orbitalInclination": -0.000648,
+        "orbitalPeriod": 15.3437794910532,
+        "parents": [
+          {
+            "Planet": 56
+          },
+          {
+            "Null": 0
+          }
+        ],
+        "radius": 928.43125,
+        "semiMajorAxis": 0.00725660860900965,
+        "stations": [
+          {
+            "distanceToArrival": 5342.008895,
+            "id": 3866945280,
+            "landingPads": {
+              "large": 2,
+              "medium": 0,
+              "small": 2
+            },
+            "name": "Kulkarni Sanctuary",
+            "type": "Settlement",
+            "updateTime": "2026-11-29T21:27:11Z"
+          }
+        ],
+        "subType": "Icy body",
+        "timestamps": {
+          "distanceToArrival": "2026-11-30T20:22:21Z",
+          "meanAnomaly": "2026-11-30T20:22:21Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 0.449006,
+        "ascendingNode": 144.988172,
+        "bodyId": 59,
+        "meanAnomaly": 94.729413,
+        "name": "Shinrarta Dezhra barycentre 59",
+        "orbitalEccentricity": 0.00229,
+        "orbitalInclination": 0.111108,
+        "orbitalPeriod": 20.3327531064005,
+        "semiMajorAxis": 0.00875473331309191,
+        "timestamps": {
+          "meanAnomaly": "2026-11-30T20:22:21Z"
+        },
+        "type": "Barycentre"
+      },
+      {
+        "argOfPeriapsis": 87.751504,
+        "ascendingNode": 156.995047,
+        "axialTilt": 0.059536,
+        "bodyId": 60,
+        "distanceToArrival": 5346.853106,
+        "isLandable": true,
+        "meanAnomaly": 82.00898,
+        "name": "Shinrarta Dezhra AB 3 b",
+        "orbitalEccentricity": 0.155586,
+        "orbitalInclination": -8.664972,
+        "orbitalPeriod": 2.66469628722222,
+        "parents": [
+          {
+            "Null": 59
+          },
+          {
+            "Planet": 56
+          },
+          {
+            "Null": 0
+          }
+        ],
+        "radius": 831.0789375,
+        "semiMajorAxis": 0.0000235030384210743,
+        "stations": [
+          {
+            "distanceToArrival": 5348.99527,
+            "id": 3866950144,
+            "landingPads": {
+              "large": 0,
+              "medium": 1,
+              "small": 0
+            },
+            "name": "Denisenko's Venue",
+            "type": "Settlement",
+            "updateTime": "2026-11-29T23:13:18Z"
+          }
+        ],
+        "subType": "Icy body",
+        "timestamps": {
+          "distanceToArrival": "2026-11-30T20:22:21Z",
+          "meanAnomaly": "2026-11-30T20:22:21Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 267.751499,
+        "ascendingNode": 156.995047,
+        "axialTilt": 0.11793,
+        "bodyId": 61,
+        "distanceToArrival": 5346.882369,
+        "isLandable": true,
+        "meanAnomaly": 82.00898,
+        "name": "Shinrarta Dezhra AB 3 c",
+        "orbitalEccentricity": 0.155586,
+        "orbitalInclination": -8.664972,
+        "orbitalPeriod": 2.66469628722222,
+        "parents": [
+          {
+            "Null": 59
+          },
+          {
+            "Planet": 56
+          },
+          {
+            "Null": 0
+          }
+        ],
+        "radius": 716.665125,
+        "semiMajorAxis": 0.0000367411766028833,
+        "stations": [
+          {
+            "distanceToArrival": 5349.668914,
+            "id": 3866952192,
+            "landingPads": {
+              "large": 1,
+              "medium": 0,
+              "small": 1
+            },
+            "name": "Mohanty's Joy",
+            "type": "Settlement",
+            "updateTime": "2026-11-29T15:37:56Z"
+          }
+        ],
+        "subType": "Icy body",
+        "timestamps": {
+          "distanceToArrival": "2026-11-30T20:22:21Z",
+          "meanAnomaly": "2026-11-30T20:22:21Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 227.252217,
+        "ascendingNode": -131.704922,
+        "axialTilt": 2.678059,
+        "bodyId": 62,
+        "distanceToArrival": 5337.444181,
+        "isLandable": true,
+        "meanAnomaly": 205.022081,
+        "name": "Shinrarta Dezhra AB 3 d",
+        "orbitalEccentricity": 0.000057,
+        "orbitalInclination": -0.271907,
+        "orbitalPeriod": 47.9327190529398,
+        "parents": [
+          {
+            "Planet": 56
+          },
+          {
+            "Null": 0
+          }
+        ],
+        "radius": 1332.249625,
+        "semiMajorAxis": 0.0155072045577748,
+        "stations": [
+          {
+            "distanceToArrival": 5353.33257,
+            "id": 3866951936,
+            "landingPads": {
+              "large": 1,
+              "medium": 0,
+              "small": 1
+            },
+            "name": "Burrows's Club",
+            "type": "Settlement",
+            "updateTime": "2026-11-21T03:24:15Z"
+          }
+        ],
+        "subType": "Icy body",
+        "timestamps": {
+          "distanceToArrival": "2026-11-30T20:22:21Z",
+          "meanAnomaly": "2026-11-30T20:22:21Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 263.460918,
+        "ascendingNode": -55.755466,
+        "axialTilt": -0.300933,
+        "bodyId": 63,
+        "distanceToArrival": 5343.114659,
+        "isLandable": true,
+        "meanAnomaly": 202.998491,
+        "name": "Shinrarta Dezhra AB 3 e",
+        "orbitalEccentricity": 0.000118,
+        "orbitalInclination": 0.00046,
+        "orbitalPeriod": 81.0811896291088,
+        "parents": [
+          {
+            "Planet": 56
+          },
+          {
+            "Null": 0
+          }
+        ],
+        "radius": 928.4400625,
+        "semiMajorAxis": 0.0220153466704587,
+        "stations": [
+          {
+            "distanceToArrival": 5406.550562,
+            "id": 3866951680,
+            "landingPads": {
+              "large": 2,
+              "medium": 0,
+              "small": 2
+            },
+            "name": "Bichard Tourism Resort",
+            "type": "Settlement",
+            "updateTime": "2026-10-20T00:22:00Z"
+          }
+        ],
+        "subType": "Icy body",
+        "timestamps": {
+          "distanceToArrival": "2026-11-30T20:22:21Z",
+          "meanAnomaly": "2026-11-30T20:22:21Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 358.458972,
+        "ascendingNode": 6.21384,
+        "axialTilt": 0.204285,
+        "bodyId": 64,
+        "distanceToArrival": 5357.838025,
+        "isLandable": true,
+        "meanAnomaly": 253.200594,
+        "name": "Shinrarta Dezhra AB 3 f",
+        "orbitalEccentricity": 0.000111,
+        "orbitalInclination": -0.007474,
+        "orbitalPeriod": 120.538618001678,
+        "parents": [
+          {
+            "Planet": 56
+          },
+          {
+            "Null": 0
+          }
+        ],
+        "radius": 1376.0405,
+        "semiMajorAxis": 0.0286767274936398,
+        "stations": [
+          {
+            "distanceToArrival": 5370.235171,
+            "id": 3866949888,
+            "landingPads": {
+              "large": 1,
+              "medium": 0,
+              "small": 1
+            },
+            "name": "Orakpo's Transit",
+            "type": "Settlement",
+            "updateTime": "2026-11-20T12:47:28Z"
+          }
+        ],
+        "subType": "Icy body",
+        "timestamps": {
+          "distanceToArrival": "2026-11-30T20:22:21Z",
+          "meanAnomaly": "2026-11-30T20:22:21Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 317.980492,
+        "ascendingNode": -81.480441,
+        "axialTilt": 0.176105,
+        "bodyId": 65,
+        "distanceToArrival": 5363.128875,
+        "isLandable": true,
+        "meanAnomaly": 136.914365,
+        "name": "Shinrarta Dezhra AB 3 g",
+        "orbitalEccentricity": 0.000018,
+        "orbitalInclination": 0.745065,
+        "orbitalPeriod": 190.296003388032,
+        "parents": [
+          {
+            "Planet": 56
+          },
+          {
+            "Null": 0
+          }
+        ],
+        "radius": 1221.806375,
+        "semiMajorAxis": 0.0388805054074474,
+        "stations": [
+          {
+            "distanceToArrival": 5367.792595,
+            "id": 3866948864,
+            "landingPads": {
+              "large": 2,
+              "medium": 0,
+              "small": 2
+            },
+            "name": "Yanez Tourist Zone",
+            "type": "Settlement",
+            "updateTime": "2026-11-27T17:59:20Z"
+          }
+        ],
+        "subType": "Icy body",
+        "timestamps": {
+          "distanceToArrival": "2026-11-30T20:22:21Z",
+          "meanAnomaly": "2026-11-30T20:22:21Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 241.666798,
+        "ascendingNode": 105.732093,
+        "axialTilt": 0.08793,
+        "bodyId": 66,
+        "distanceToArrival": 5320.064665,
+        "isLandable": true,
+        "meanAnomaly": 85.346047,
+        "name": "Shinrarta Dezhra AB 3 h",
+        "orbitalEccentricity": 0.00005,
+        "orbitalInclination": 2.077992,
+        "orbitalPeriod": 288.389430001933,
+        "parents": [
+          {
+            "Planet": 56
+          },
+          {
+            "Null": 0
+          }
+        ],
+        "radius": 997.5334375,
+        "semiMajorAxis": 0.0512977544265814,
+        "stations": [
+          {
+            "distanceToArrival": 5321.743045,
+            "id": 3922272768,
+            "landingPads": {
+              "large": 2,
+              "medium": 0,
+              "small": 2
+            },
+            "name": "Izdryk's Spa",
+            "type": "Settlement",
+            "updateTime": "2026-11-29T15:17:03Z"
+          }
+        ],
+        "subType": "Icy body",
+        "timestamps": {
+          "distanceToArrival": "2026-11-30T20:22:21Z",
+          "meanAnomaly": "2026-11-30T20:22:21Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 44.641112,
+        "ascendingNode": -51.925277,
+        "axialTilt": -0.178196,
+        "bodyId": 67,
+        "distanceToArrival": 5319.584324,
+        "isLandable": true,
+        "meanAnomaly": 29.293286,
+        "name": "Shinrarta Dezhra AB 3 i",
+        "orbitalEccentricity": 0.028675,
+        "orbitalInclination": 0.365808,
+        "orbitalPeriod": 449.399360352095,
+        "parents": [
+          {
+            "Planet": 56
+          },
+          {
+            "Null": 0
+          }
+        ],
+        "radius": 1144.05975,
+        "semiMajorAxis": 0.0689499212252008,
+        "stations": [
+          {
+            "distanceToArrival": 5327.004075,
+            "id": 3866951424,
+            "landingPads": {
+              "large": 1,
+              "medium": 0,
+              "small": 1
+            },
+            "name": "Basu's Shelter",
+            "type": "Settlement",
+            "updateTime": "2026-11-26T20:19:09Z"
+          }
+        ],
+        "subType": "Icy body",
+        "timestamps": {
+          "distanceToArrival": "2026-11-30T20:22:21Z",
+          "meanAnomaly": "2026-11-30T20:22:21Z"
+        },
+        "type": "Planet"
+      }
+    ],
+    "date": "2026-11-30T23:12:32Z",
+    "id64": 3932277478106,
+    "name": "Shinrarta Dezhra",
+    "stations": [
+      {
+        "distanceToArrival": 322.756493,
+        "id": 128666762,
+        "landingPads": {
+          "large": 9,
+          "medium": 18,
+          "small": 17
+        },
+        "name": "Jameson Memorial",
+        "type": "Orbis Starport",
+        "updateTime": "2026-11-30T23:14:21Z"
+      }
+    ]
+  }
+}

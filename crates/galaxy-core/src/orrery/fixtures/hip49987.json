@@ -1,0 +1,1918 @@
+{
+  "system": {
+    "bodies": [
+      {
+        "argOfPeriapsis": 174.525424,
+        "ascendingNode": -49.320871,
+        "bodyId": 1,
+        "meanAnomaly": 330.930618,
+        "name": "HIP 49987 barycentre 1",
+        "orbitalEccentricity": 0.326159,
+        "orbitalInclination": 27.551137,
+        "orbitalPeriod": 331995.201607545,
+        "semiMajorAxis": 61.8155026818669,
+        "timestamps": {
+          "meanAnomaly": "2026-11-28T10:52:12Z"
+        },
+        "type": "Barycentre"
+      },
+      {
+        "argOfPeriapsis": 143.794426,
+        "ascendingNode": -102.859541,
+        "axialTilt": 0.0,
+        "bodyId": 2,
+        "distanceToArrival": 0.0,
+        "mainStar": true,
+        "meanAnomaly": 256.920682,
+        "name": "HIP 49987 A",
+        "orbitalEccentricity": 0.630257,
+        "orbitalInclination": -31.400572,
+        "orbitalPeriod": 836.761889082419,
+        "parents": [
+          {
+            "Null": 1
+          },
+          {
+            "Null": 0
+          }
+        ],
+        "semiMajorAxis": 0.673686544283801,
+        "solarRadius": 1.24917592523364,
+        "subType": "F (White) Star",
+        "timestamps": {
+          "distanceToArrival": "2026-11-28T10:52:12Z",
+          "meanAnomaly": "2026-11-28T10:52:12Z"
+        },
+        "type": "Star"
+      },
+      {
+        "argOfPeriapsis": 323.79442,
+        "ascendingNode": -102.859541,
+        "axialTilt": 0.0,
+        "belts": [
+          {
+            "innerRadius": 925010000.0,
+            "name": "HIP 49987 B A Belt",
+            "outerRadius": 2014700000.0,
+            "type": "Metal Rich"
+          }
+        ],
+        "bodyId": 3,
+        "distanceToArrival": 1506.779332,
+        "mainStar": false,
+        "meanAnomaly": 255.494004,
+        "name": "HIP 49987 B",
+        "orbitalEccentricity": 0.630257,
+        "orbitalInclination": -31.400572,
+        "orbitalPeriod": 836.761889082419,
+        "parents": [
+          {
+            "Null": 1
+          },
+          {
+            "Null": 0
+          }
+        ],
+        "semiMajorAxis": 1.45588927161784,
+        "solarRadius": 0.728301964054637,
+        "subType": "K (Yellow-Orange) Star",
+        "timestamps": {
+          "distanceToArrival": "2026-11-25T03:17:03Z",
+          "meanAnomaly": "2026-11-25T03:17:03Z"
+        },
+        "type": "Star"
+      },
+      {
+        "argOfPeriapsis": 354.525419,
+        "ascendingNode": -49.320871,
+        "bodyId": 4,
+        "meanAnomaly": 330.927022,
+        "name": "HIP 49987 barycentre 4",
+        "orbitalEccentricity": 0.326159,
+        "orbitalInclination": 27.551137,
+        "orbitalPeriod": 331995.201607545,
+        "semiMajorAxis": 78.1232464653976,
+        "timestamps": {
+          "meanAnomaly": "2026-11-25T03:17:03Z"
+        },
+        "type": "Barycentre"
+      },
+      {
+        "argOfPeriapsis": 318.191131,
+        "ascendingNode": -128.140387,
+        "axialTilt": 0.0,
+        "bodyId": 5,
+        "distanceToArrival": 52330.789689,
+        "mainStar": false,
+        "meanAnomaly": 4.941072,
+        "name": "HIP 49987 C",
+        "orbitalEccentricity": 0.035559,
+        "orbitalInclination": -4.758919,
+        "orbitalPeriod": 235.568614745579,
+        "parents": [
+          {
+            "Null": 4
+          },
+          {
+            "Null": 0
+          }
+        ],
+        "semiMajorAxis": 0.264522150285114,
+        "solarRadius": 0.964233386053199,
+        "subType": "F (White) Star",
+        "timestamps": {
+          "distanceToArrival": "2026-11-25T03:17:03Z",
+          "meanAnomaly": "2026-11-25T03:17:03Z"
+        },
+        "type": "Star"
+      },
+      {
+        "argOfPeriapsis": 138.191136,
+        "ascendingNode": -128.140387,
+        "axialTilt": 0.0,
+        "belts": [
+          {
+            "innerRadius": 721330000.0,
+            "name": "HIP 49987 D A Belt",
+            "outerRadius": 1973300000.0,
+            "type": "Rocky"
+          }
+        ],
+        "bodyId": 6,
+        "distanceToArrival": 52585.743361,
+        "mainStar": false,
+        "meanAnomaly": 4.941072,
+        "name": "HIP 49987 D",
+        "orbitalEccentricity": 0.035559,
+        "orbitalInclination": -4.758919,
+        "orbitalPeriod": 235.568614745579,
+        "parents": [
+          {
+            "Null": 4
+          },
+          {
+            "Null": 0
+          }
+        ],
+        "semiMajorAxis": 0.583304097386193,
+        "solarRadius": 0.628570501797268,
+        "subType": "K (Yellow-Orange) Star",
+        "timestamps": {
+          "distanceToArrival": "2026-11-25T03:17:03Z",
+          "meanAnomaly": "2026-11-25T03:17:03Z"
+        },
+        "type": "Star"
+      },
+      {
+        "argOfPeriapsis": 114.737527,
+        "ascendingNode": -37.937408,
+        "axialTilt": 0.372649,
+        "bodyId": 7,
+        "distanceToArrival": 64.486194,
+        "isLandable": true,
+        "meanAnomaly": 40.734579,
+        "name": "HIP 49987 A 1",
+        "orbitalEccentricity": 0.001174,
+        "orbitalInclination": 0.568602,
+        "orbitalPeriod": 15.1484225083333,
+        "parents": [
+          {
+            "Star": 2
+          },
+          {
+            "Null": 1
+          },
+          {
+            "Null": 0
+          }
+        ],
+        "radius": 4479.128,
+        "semiMajorAxis": 0.129344637330357,
+        "subType": "High metal content world",
+        "timestamps": {
+          "distanceToArrival": "2026-11-25T03:17:11Z",
+          "meanAnomaly": "2026-11-25T03:17:11Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 98.742532,
+        "ascendingNode": -172.663825,
+        "axialTilt": 0.388528,
+        "bodyId": 21,
+        "distanceToArrival": 1496.345185,
+        "isLandable": true,
+        "meanAnomaly": 358.155843,
+        "name": "HIP 49987 B 1",
+        "orbitalEccentricity": 0.000137,
+        "orbitalInclination": -0.060025,
+        "orbitalPeriod": 2.64743425780093,
+        "parents": [
+          {
+            "Star": 3
+          },
+          {
+            "Null": 1
+          },
+          {
+            "Null": 0
+          }
+        ],
+        "radius": 785.3061875,
+        "semiMajorAxis": 0.0312725698297343,
+        "subType": "Metal-rich body",
+        "timestamps": {
+          "distanceToArrival": "2026-11-25T03:24:41Z",
+          "meanAnomaly": "2026-11-25T03:24:41Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 335.18428,
+        "ascendingNode": 103.318117,
+        "bodyId": 22,
+        "meanAnomaly": 199.78387,
+        "name": "HIP 49987 barycentre 22",
+        "orbitalEccentricity": 0.005356,
+        "orbitalInclination": -0.0284,
+        "orbitalPeriod": 4.59386166875,
+        "semiMajorAxis": 0.0451577200617141,
+        "timestamps": {
+          "meanAnomaly": "2026-11-25T03:24:28Z"
+        },
+        "type": "Barycentre"
+      },
+      {
+        "argOfPeriapsis": 118.341292,
+        "ascendingNode": 155.23028,
+        "axialTilt": -0.255008,
+        "bodyId": 23,
+        "distanceToArrival": 1509.638351,
+        "isLandable": true,
+        "meanAnomaly": 58.782139,
+        "name": "HIP 49987 B 2",
+        "orbitalEccentricity": 0.121794,
+        "orbitalInclination": -3.599826,
+        "orbitalPeriod": 0.823418733969907,
+        "parents": [
+          {
+            "Null": 22
+          },
+          {
+            "Star": 3
+          },
+          {
+            "Null": 1
+          },
+          {
+            "Null": 0
+          }
+        ],
+        "radius": 1417.87775,
+        "semiMajorAxis": 0.000026234932287462,
+        "subType": "High metal content world",
+        "timestamps": {
+          "distanceToArrival": "2026-11-25T03:24:28Z",
+          "meanAnomaly": "2026-11-25T03:24:28Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 298.341287,
+        "ascendingNode": 155.23028,
+        "axialTilt": -0.404226,
+        "bodyId": 24,
+        "distanceToArrival": 1509.656046,
+        "isLandable": true,
+        "meanAnomaly": 58.796195,
+        "name": "HIP 49987 B 3",
+        "orbitalEccentricity": 0.121794,
+        "orbitalInclination": -3.599826,
+        "orbitalPeriod": 0.823418733969907,
+        "parents": [
+          {
+            "Null": 22
+          },
+          {
+            "Star": 3
+          },
+          {
+            "Null": 1
+          },
+          {
+            "Null": 0
+          }
+        ],
+        "radius": 1258.209625,
+        "semiMajorAxis": 0.0000377644280085599,
+        "subType": "High metal content world",
+        "timestamps": {
+          "distanceToArrival": "2026-11-25T03:24:31Z",
+          "meanAnomaly": "2026-11-25T03:24:31Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 10.467084,
+        "ascendingNode": 39.541905,
+        "axialTilt": -0.020749,
+        "bodyId": 25,
+        "distanceToArrival": 1491.508733,
+        "isLandable": true,
+        "meanAnomaly": 16.138232,
+        "name": "HIP 49987 B 4",
+        "orbitalEccentricity": 0.005845,
+        "orbitalInclination": 0.062218,
+        "orbitalPeriod": 6.79011863690972,
+        "parents": [
+          {
+            "Star": 3
+          },
+          {
+            "Null": 1
+          },
+          {
+            "Null": 0
+          }
+        ],
+        "radius": 1215.128125,
+        "semiMajorAxis": 0.0585955912308449,
+        "subType": "High metal content world",
+        "timestamps": {
+          "distanceToArrival": "2026-11-25T03:25:06Z",
+          "meanAnomaly": "2026-11-25T03:25:06Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 156.676244,
+        "ascendingNode": -57.935638,
+        "axialTilt": 0.060096,
+        "bodyId": 26,
+        "distanceToArrival": 1540.168034,
+        "isLandable": true,
+        "meanAnomaly": 330.795551,
+        "name": "HIP 49987 B 5",
+        "orbitalEccentricity": 0.000545,
+        "orbitalInclination": -0.392553,
+        "orbitalPeriod": 9.93154115146991,
+        "parents": [
+          {
+            "Star": 3
+          },
+          {
+            "Null": 1
+          },
+          {
+            "Null": 0
+          }
+        ],
+        "radius": 2283.02925,
+        "semiMajorAxis": 0.0755018877189234,
+        "subType": "High metal content world",
+        "timestamps": {
+          "distanceToArrival": "2026-11-25T03:24:59Z",
+          "meanAnomaly": "2026-11-25T03:24:59Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 358.670398,
+        "ascendingNode": 159.626087,
+        "axialTilt": -1.620793,
+        "bodyId": 27,
+        "distanceToArrival": 2521.159793,
+        "isLandable": false,
+        "meanAnomaly": 221.594332,
+        "name": "HIP 49987 AB 1",
+        "orbitalEccentricity": 0.000058,
+        "orbitalInclination": -0.389287,
+        "orbitalPeriod": 2372.31467057157,
+        "parents": [
+          {
+            "Null": 1
+          },
+          {
+            "Null": 0
+          }
+        ],
+        "radius": 64487.108,
+        "rings": [
+          {
+            "innerRadius": 100810000.0,
+            "name": "HIP 49987 AB 1 A Ring",
+            "outerRadius": 146110000.0,
+            "type": "Metal Rich"
+          },
+          {
+            "innerRadius": 146210000.0,
+            "name": "HIP 49987 AB 1 B Ring",
+            "outerRadius": 540260000.0,
+            "type": "Rocky"
+          }
+        ],
+        "semiMajorAxis": 4.27476623900512,
+        "subType": "Class IV gas giant",
+        "timestamps": {
+          "distanceToArrival": "2026-11-26T03:18:14Z",
+          "meanAnomaly": "2026-11-26T03:18:14Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 0.254206,
+        "ascendingNode": 133.168174,
+        "axialTilt": -0.252745,
+        "bodyId": 30,
+        "distanceToArrival": 2519.270494,
+        "isLandable": true,
+        "meanAnomaly": 161.459345,
+        "name": "HIP 49987 AB 1 a",
+        "orbitalEccentricity": 0.000033,
+        "orbitalInclination": 0.039333,
+        "orbitalPeriod": 1.33848762898148,
+        "parents": [
+          {
+            "Planet": 27
+          },
+          {
+            "Null": 1
+          },
+          {
+            "Null": 0
+          }
+        ],
+        "radius": 1196.3175,
+        "semiMajorAxis": 0.00532205148794644,
+        "stations": [
+          {
+            "id": 4207592963,
+            "name": "Ashby Vision",
+            "updateTime": "2026-02-10T06:23:05Z"
+          },
+          {
+            "distanceToArrival": 2580.693931,
+            "id": 4262617347,
+            "landingPads": {
+              "large": 2,
+              "medium": 0,
+              "small": 2
+            },
+            "name": "Ponce Tourism Hostel",
+            "type": "Settlement",
+            "updateTime": "2026-08-02T12:26:45Z"
+          }
+        ],
+        "subType": "Rocky body",
+        "timestamps": {
+          "distanceToArrival": "2026-11-26T03:18:14Z",
+          "meanAnomaly": "2026-11-26T03:18:14Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 252.375527,
+        "ascendingNode": 104.068123,
+        "axialTilt": -0.36753,
+        "bodyId": 31,
+        "distanceToArrival": 2518.575498,
+        "isLandable": true,
+        "meanAnomaly": 25.771068,
+        "name": "HIP 49987 AB 1 b",
+        "orbitalEccentricity": 8e-6,
+        "orbitalInclination": -0.002907,
+        "orbitalPeriod": 2.18595191836806,
+        "parents": [
+          {
+            "Planet": 27
+          },
+          {
+            "Null": 1
+          },
+          {
+            "Null": 0
+          }
+        ],
+        "radius": 1233.077625,
+        "semiMajorAxis": 0.00738068326013081,
+        "stations": [
+          {
+            "id": 4261772035,
+            "name": "Wafa Terminal",
+            "updateTime": "2026-05-20T02:45:34Z"
+          }
+        ],
+        "subType": "Rocky body",
+        "timestamps": {
+          "distanceToArrival": "2026-11-26T03:18:14Z",
+          "meanAnomaly": "2026-11-26T03:18:14Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 67.165314,
+        "ascendingNode": 142.471312,
+        "axialTilt": -0.029443,
+        "bodyId": 32,
+        "distanceToArrival": 2516.549562,
+        "isLandable": true,
+        "meanAnomaly": 195.585218,
+        "name": "HIP 49987 AB 1 c",
+        "orbitalEccentricity": 0.000461,
+        "orbitalInclination": 0.000035,
+        "orbitalPeriod": 4.24945740788194,
+        "parents": [
+          {
+            "Planet": 27
+          },
+          {
+            "Null": 1
+          },
+          {
+            "Null": 0
+          }
+        ],
+        "radius": 1193.0275,
+        "semiMajorAxis": 0.0114963106815243,
+        "stations": [
+          {
+            "id": 4261774083,
+            "name": "Cramer Prospect",
+            "updateTime": "2026-01-28T19:04:40Z"
+          }
+        ],
+        "subType": "Rocky body",
+        "timestamps": {
+          "distanceToArrival": "2026-11-26T03:18:14Z",
+          "meanAnomaly": "2026-11-26T03:18:14Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 217.40249,
+        "ascendingNode": -147.223095,
+        "axialTilt": 1.818092,
+        "bodyId": 33,
+        "distanceToArrival": 2527.348415,
+        "isLandable": false,
+        "meanAnomaly": 205.991175,
+        "name": "HIP 49987 AB 1 d",
+        "orbitalEccentricity": 1e-6,
+        "orbitalInclination": -0.000473,
+        "orbitalPeriod": 9.99012720530093,
+        "parents": [
+          {
+            "Planet": 27
+          },
+          {
+            "Null": 1
+          },
+          {
+            "Null": 0
+          }
+        ],
+        "radius": 2101.141,
+        "semiMajorAxis": 0.0203259182157736,
+        "stations": [
+          {
+            "distanceToArrival": 2527.35284,
+            "id": 3930546945,
+            "landingPads": {
+              "large": 2,
+              "medium": 4,
+              "small": 4
+            },
+            "name": "Stronghold Carrier",
+            "type": "Planetary Outpost",
+            "updateTime": "2026-11-26T03:21:02Z"
+          }
+        ],
+        "subType": "Rocky body",
+        "timestamps": {
+          "distanceToArrival": "2026-11-26T03:18:13Z",
+          "meanAnomaly": "2026-11-26T03:18:13Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 158.246676,
+        "ascendingNode": -171.685892,
+        "axialTilt": 0.041647,
+        "bodyId": 34,
+        "distanceToArrival": 2527.344642,
+        "isLandable": false,
+        "meanAnomaly": 125.276352,
+        "name": "HIP 49987 AB 1 d a",
+        "orbitalEccentricity": 0.0,
+        "orbitalInclination": 15.405208,
+        "orbitalPeriod": 0.555790995277778,
+        "parents": [
+          {
+            "Planet": 33
+          },
+          {
+            "Planet": 27
+          },
+          {
+            "Null": 1
+          },
+          {
+            "Null": 0
+          }
+        ],
+        "radius": 862.7910625,
+        "semiMajorAxis": 0.0000591272825890563,
+        "subType": "Rocky body",
+        "timestamps": {
+          "distanceToArrival": "2026-11-26T03:18:13Z",
+          "meanAnomaly": "2026-11-26T03:18:13Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 275.960502,
+        "ascendingNode": 17.035499,
+        "axialTilt": 0.459289,
+        "bodyId": 35,
+        "distanceToArrival": 2505.349902,
+        "isLandable": true,
+        "meanAnomaly": 262.399503,
+        "name": "HIP 49987 AB 1 e",
+        "orbitalEccentricity": 0.010685,
+        "orbitalInclination": 0.452737,
+        "orbitalPeriod": 32.4403784341319,
+        "parents": [
+          {
+            "Planet": 27
+          },
+          {
+            "Null": 1
+          },
+          {
+            "Null": 0
+          }
+        ],
+        "radius": 2049.988625,
+        "semiMajorAxis": 0.0445717980639751,
+        "stations": [
+          {
+            "id": 4266576131,
+            "name": "Lovy Enterprise",
+            "updateTime": "2026-02-10T06:16:59Z"
+          },
+          {
+            "distanceToArrival": 2558.216341,
+            "id": 4276954371,
+            "landingPads": {
+              "large": 8,
+              "medium": 8,
+              "small": 8
+            },
+            "name": "Vit's Totally Legit Truck Stop",
+            "type": "Planetary Port",
+            "updateTime": "2026-10-15T20:20:30Z"
+          }
+        ],
+        "subType": "Rocky body",
+        "timestamps": {
+          "distanceToArrival": "2026-11-26T03:18:25Z",
+          "meanAnomaly": "2026-11-26T03:18:25Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 71.70293,
+        "ascendingNode": 55.453466,
+        "axialTilt": -0.451021,
+        "bodyId": 36,
+        "distanceToArrival": 2511.806731,
+        "isLandable": true,
+        "meanAnomaly": 57.971232,
+        "name": "HIP 49987 AB 1 f",
+        "orbitalEccentricity": 0.000947,
+        "orbitalInclination": 0.220244,
+        "orbitalPeriod": 55.5989560153704,
+        "parents": [
+          {
+            "Planet": 27
+          },
+          {
+            "Null": 1
+          },
+          {
+            "Null": 0
+          }
+        ],
+        "radius": 1974.4945,
+        "semiMajorAxis": 0.0638332956468219,
+        "stations": [
+          {
+            "distanceToArrival": 2495.774753,
+            "id": 4207851523,
+            "landingPads": {
+              "large": 4,
+              "medium": 4,
+              "small": 4
+            },
+            "name": "Ratcliffe Dock",
+            "type": "Planetary Outpost",
+            "updateTime": "2026-11-30T19:35:20Z"
+          },
+          {
+            "id": 4278444803,
+            "name": "Douglas's Folly",
+            "updateTime": "2026-02-17T02:20:05Z"
+          }
+        ],
+        "subType": "Rocky body",
+        "timestamps": {
+          "distanceToArrival": "2026-11-25T03:23:58Z",
+          "meanAnomaly": "2026-11-25T03:23:58Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 262.528426,
+        "ascendingNode": 22.168557,
+        "bodyId": 37,
+        "meanAnomaly": 117.484711,
+        "name": "HIP 49987 barycentre 37",
+        "orbitalEccentricity": 0.009762,
+        "orbitalInclination": -1.326564,
+        "orbitalPeriod": 3905.1281357253,
+        "semiMajorAxis": 5.95965296229642,
+        "timestamps": {
+          "meanAnomaly": "2026-11-25T03:18:08Z"
+        },
+        "type": "Barycentre"
+      },
+      {
+        "argOfPeriapsis": 133.27521,
+        "ascendingNode": -87.736328,
+        "axialTilt": -0.127529,
+        "bodyId": 38,
+        "distanceToArrival": 2520.940604,
+        "isLandable": false,
+        "meanAnomaly": 255.181607,
+        "name": "HIP 49987 AB 2",
+        "orbitalEccentricity": 0.109494,
+        "orbitalInclination": 4.791747,
+        "orbitalPeriod": 291.645168154329,
+        "parents": [
+          {
+            "Null": 37
+          },
+          {
+            "Null": 1
+          },
+          {
+            "Null": 0
+          }
+        ],
+        "radius": 53346.46,
+        "rings": [
+          {
+            "innerRadius": 98780000.0,
+            "name": "HIP 49987 AB 2 A Ring",
+            "outerRadius": 108300000.0,
+            "type": "Metal Rich"
+          },
+          {
+            "innerRadius": 108400000.0,
+            "name": "HIP 49987 AB 2 B Ring",
+            "outerRadius": 152070000.0,
+            "type": "Metal Rich"
+          }
+        ],
+        "semiMajorAxis": 0.0089826446379315,
+        "subType": "Class II gas giant",
+        "timestamps": {
+          "distanceToArrival": "2026-11-25T03:18:26Z",
+          "meanAnomaly": "2026-11-25T03:18:26Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 94.527161,
+        "ascendingNode": -80.837683,
+        "axialTilt": -0.019472,
+        "bodyId": 41,
+        "distanceToArrival": 2520.788805,
+        "isLandable": true,
+        "meanAnomaly": 278.379851,
+        "name": "HIP 49987 AB 2 a",
+        "orbitalEccentricity": 0.000641,
+        "orbitalInclination": 0.678919,
+        "orbitalPeriod": 1.19945951909722,
+        "parents": [
+          {
+            "Planet": 38
+          },
+          {
+            "Null": 37
+          },
+          {
+            "Null": 1
+          },
+          {
+            "Null": 0
+          }
+        ],
+        "radius": 613.720375,
+        "semiMajorAxis": 0.00139236184857157,
+        "stations": [
+          {
+            "id": 4208646915,
+            "name": "Hillenmane's Semiconductors",
+            "updateTime": "2026-02-17T01:10:44Z"
+          },
+          {
+            "id": 4210135555,
+            "name": "Goodman's Folly",
+            "updateTime": "2026-06-01T06:55:49Z"
+          },
+          {
+            "distanceToArrival": 2482.139966,
+            "id": 4279189763,
+            "landingPads": {
+              "large": 1,
+              "medium": 0,
+              "small": 1
+            },
+            "name": "Margrave Astrophysics Expedition",
+            "type": "Settlement",
+            "updateTime": "2026-01-01T05:43:45Z"
+          }
+        ],
+        "subType": "Rocky body",
+        "timestamps": {
+          "distanceToArrival": "2026-11-25T03:18:54Z",
+          "meanAnomaly": "2026-11-25T03:18:54Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 146.431521,
+        "ascendingNode": -9.451619,
+        "axialTilt": 0.353242,
+        "bodyId": 42,
+        "distanceToArrival": 2521.85755,
+        "isLandable": true,
+        "meanAnomaly": 331.599588,
+        "name": "HIP 49987 AB 2 b",
+        "orbitalEccentricity": 0.000342,
+        "orbitalInclination": -0.137476,
+        "orbitalPeriod": 2.35327202136574,
+        "parents": [
+          {
+            "Planet": 38
+          },
+          {
+            "Null": 37
+          },
+          {
+            "Null": 1
+          },
+          {
+            "Null": 0
+          }
+        ],
+        "radius": 539.4521875,
+        "semiMajorAxis": 0.00218210917307662,
+        "stations": [
+          {
+            "id": 4281287683,
+            "name": "Zaschka Reach",
+            "updateTime": "2026-02-17T01:05:38Z"
+          }
+        ],
+        "subType": "Rocky body",
+        "timestamps": {
+          "distanceToArrival": "2026-11-25T03:18:45Z",
+          "meanAnomaly": "2026-11-25T03:18:45Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 313.275205,
+        "ascendingNode": -87.736328,
+        "axialTilt": -2.929152,
+        "bodyId": 43,
+        "distanceToArrival": 2516.695681,
+        "isLandable": false,
+        "meanAnomaly": 255.181346,
+        "name": "HIP 49987 AB 3",
+        "orbitalEccentricity": 0.109494,
+        "orbitalInclination": 4.791747,
+        "orbitalPeriod": 291.645168154329,
+        "parents": [
+          {
+            "Null": 37
+          },
+          {
+            "Null": 1
+          },
+          {
+            "Null": 0
+          }
+        ],
+        "radius": 15279.486,
+        "rings": [
+          {
+            "innerRadius": 30179000.0,
+            "name": "HIP 49987 AB 3 A Ring",
+            "outerRadius": 39062000.0,
+            "type": "Metallic"
+          },
+          {
+            "innerRadius": 39162000.0,
+            "name": "HIP 49987 AB 3 B Ring",
+            "outerRadius": 86725000.0,
+            "type": "Rocky"
+          }
+        ],
+        "semiMajorAxis": 0.0484244058875672,
+        "subType": "High metal content world",
+        "timestamps": {
+          "distanceToArrival": "2026-11-25T03:18:08Z",
+          "meanAnomaly": "2026-11-25T03:18:08Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 347.244259,
+        "ascendingNode": 65.105647,
+        "axialTilt": -1.028592,
+        "bodyId": 46,
+        "distanceToArrival": 52308.684958,
+        "isLandable": true,
+        "meanAnomaly": 43.308017,
+        "name": "HIP 49987 C 1",
+        "orbitalEccentricity": 0.001823,
+        "orbitalInclination": 0.615192,
+        "orbitalPeriod": 4.79598101917824,
+        "parents": [
+          {
+            "Star": 5
+          },
+          {
+            "Null": 4
+          },
+          {
+            "Null": 0
+          }
+        ],
+        "radius": 1013.293125,
+        "semiMajorAxis": 0.0558053879720287,
+        "subType": "Metal-rich body",
+        "timestamps": {
+          "distanceToArrival": "2026-11-25T03:20:49Z",
+          "meanAnomaly": "2026-11-25T03:20:49Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 143.310377,
+        "ascendingNode": -17.373293,
+        "axialTilt": 0.458974,
+        "bodyId": 47,
+        "distanceToArrival": 52308.694725,
+        "isLandable": true,
+        "meanAnomaly": 272.945015,
+        "name": "HIP 49987 C 1 a",
+        "orbitalEccentricity": 0.0,
+        "orbitalInclination": 31.332823,
+        "orbitalPeriod": 0.404620625902778,
+        "parents": [
+          {
+            "Planet": 46
+          },
+          {
+            "Star": 5
+          },
+          {
+            "Null": 4
+          },
+          {
+            "Null": 0
+          }
+        ],
+        "radius": 302.363,
+        "semiMajorAxis": 0.0000297890934943434,
+        "subType": "Metal-rich body",
+        "timestamps": {
+          "distanceToArrival": "2026-11-25T03:20:45Z",
+          "meanAnomaly": "2026-11-25T03:20:45Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 213.037808,
+        "ascendingNode": 100.350878,
+        "axialTilt": 0.287213,
+        "bodyId": 48,
+        "distanceToArrival": 52331.825465,
+        "isLandable": true,
+        "meanAnomaly": 175.671517,
+        "name": "HIP 49987 C 2",
+        "orbitalEccentricity": 0.000301,
+        "orbitalInclination": 0.00241,
+        "orbitalPeriod": 7.71184672636574,
+        "parents": [
+          {
+            "Star": 5
+          },
+          {
+            "Null": 4
+          },
+          {
+            "Null": 0
+          }
+        ],
+        "radius": 764.796375,
+        "semiMajorAxis": 0.0765943536129322,
+        "subType": "Metal-rich body",
+        "timestamps": {
+          "distanceToArrival": "2026-11-25T03:20:58Z",
+          "meanAnomaly": "2026-11-25T03:20:58Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 149.668921,
+        "ascendingNode": -179.43729,
+        "axialTilt": -0.14309,
+        "bodyId": 49,
+        "distanceToArrival": 52296.228103,
+        "isLandable": true,
+        "meanAnomaly": 331.502413,
+        "name": "HIP 49987 C 3",
+        "orbitalEccentricity": 0.00076,
+        "orbitalInclination": -3.562542,
+        "orbitalPeriod": 11.9418699156366,
+        "parents": [
+          {
+            "Star": 5
+          },
+          {
+            "Null": 4
+          },
+          {
+            "Null": 0
+          }
+        ],
+        "radius": 1785.065875,
+        "semiMajorAxis": 0.102519400288303,
+        "subType": "High metal content world",
+        "timestamps": {
+          "distanceToArrival": "2026-11-25T03:20:34Z",
+          "meanAnomaly": "2026-11-25T03:20:34Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 128.976245,
+        "ascendingNode": 44.074746,
+        "axialTilt": -0.242628,
+        "bodyId": 50,
+        "distanceToArrival": 52386.299466,
+        "isLandable": true,
+        "meanAnomaly": 340.176517,
+        "name": "HIP 49987 C 4",
+        "orbitalEccentricity": 0.001345,
+        "orbitalInclination": 0.066836,
+        "orbitalPeriod": 17.6797420890278,
+        "parents": [
+          {
+            "Star": 5
+          },
+          {
+            "Null": 4
+          },
+          {
+            "Null": 0
+          }
+        ],
+        "radius": 1853.94925,
+        "semiMajorAxis": 0.133170624687276,
+        "subType": "High metal content world",
+        "timestamps": {
+          "distanceToArrival": "2026-11-25T03:21:12Z",
+          "meanAnomaly": "2026-11-25T03:21:12Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 78.738031,
+        "ascendingNode": 106.555199,
+        "axialTilt": -0.97954,
+        "bodyId": 55,
+        "distanceToArrival": 52574.32666,
+        "isLandable": true,
+        "meanAnomaly": 295.532136,
+        "name": "HIP 49987 D 1",
+        "orbitalEccentricity": 0.001534,
+        "orbitalInclination": 0.010169,
+        "orbitalPeriod": 2.14011911993056,
+        "parents": [
+          {
+            "Star": 6
+          },
+          {
+            "Null": 4
+          },
+          {
+            "Null": 0
+          }
+        ],
+        "radius": 1264.266625,
+        "semiMajorAxis": 0.0250364148337989,
+        "subType": "Metal-rich body",
+        "timestamps": {
+          "distanceToArrival": "2026-11-25T03:22:07Z",
+          "meanAnomaly": "2026-11-25T03:22:07Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 212.58652,
+        "ascendingNode": 30.945654,
+        "axialTilt": 0.141029,
+        "bodyId": 56,
+        "distanceToArrival": 52566.999904,
+        "isLandable": true,
+        "meanAnomaly": 12.572798,
+        "name": "HIP 49987 D 2",
+        "orbitalEccentricity": 0.000238,
+        "orbitalInclination": 1.101472,
+        "orbitalPeriod": 3.95305240871528,
+        "parents": [
+          {
+            "Star": 6
+          },
+          {
+            "Null": 4
+          },
+          {
+            "Null": 0
+          }
+        ],
+        "radius": 2153.868,
+        "semiMajorAxis": 0.0376907925138601,
+        "subType": "High metal content world",
+        "timestamps": {
+          "distanceToArrival": "2026-11-25T03:21:51Z",
+          "meanAnomaly": "2026-11-25T03:21:51Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 4.958205,
+        "ascendingNode": 61.471078,
+        "axialTilt": 2.941691,
+        "bodyId": 57,
+        "distanceToArrival": 52609.712149,
+        "isLandable": true,
+        "meanAnomaly": 34.477404,
+        "name": "HIP 49987 D 3",
+        "orbitalEccentricity": 0.001127,
+        "orbitalInclination": 0.09332,
+        "orbitalPeriod": 5.96465142788194,
+        "parents": [
+          {
+            "Star": 6
+          },
+          {
+            "Null": 4
+          },
+          {
+            "Null": 0
+          }
+        ],
+        "radius": 2561.00875,
+        "semiMajorAxis": 0.0495834669750442,
+        "subType": "High metal content world",
+        "timestamps": {
+          "distanceToArrival": "2026-11-25T03:22:15Z",
+          "meanAnomaly": "2026-11-25T03:22:15Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 310.20258,
+        "ascendingNode": -140.890434,
+        "axialTilt": 0.087386,
+        "bodyId": 58,
+        "distanceToArrival": 52609.683471,
+        "isLandable": true,
+        "meanAnomaly": 311.410496,
+        "name": "HIP 49987 D 3 a",
+        "orbitalEccentricity": 0.0,
+        "orbitalInclination": -8.192259,
+        "orbitalPeriod": 0.381123957534722,
+        "parents": [
+          {
+            "Planet": 57
+          },
+          {
+            "Star": 6
+          },
+          {
+            "Null": 4
+          },
+          {
+            "Null": 0
+          }
+        ],
+        "radius": 561.84325,
+        "semiMajorAxis": 0.0000591033925798985,
+        "subType": "Rocky body",
+        "timestamps": {
+          "distanceToArrival": "2026-11-25T03:22:21Z",
+          "meanAnomaly": "2026-11-25T03:22:21Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 63.617564,
+        "ascendingNode": -124.856104,
+        "axialTilt": -0.366621,
+        "bodyId": 59,
+        "distanceToArrival": 52577.161692,
+        "isLandable": true,
+        "meanAnomaly": 147.810437,
+        "name": "HIP 49987 D 4",
+        "orbitalEccentricity": 0.004063,
+        "orbitalInclination": 0.031689,
+        "orbitalPeriod": 9.33013877106482,
+        "parents": [
+          {
+            "Star": 6
+          },
+          {
+            "Null": 4
+          },
+          {
+            "Null": 0
+          }
+        ],
+        "radius": 3219.13125,
+        "semiMajorAxis": 0.0668147337274287,
+        "subType": "High metal content world",
+        "timestamps": {
+          "distanceToArrival": "2026-11-25T03:21:39Z",
+          "meanAnomaly": "2026-11-25T03:21:39Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 148.38965,
+        "ascendingNode": -34.731191,
+        "axialTilt": -0.2922,
+        "bodyId": 60,
+        "distanceToArrival": 52579.95773,
+        "isLandable": false,
+        "meanAnomaly": 166.524865,
+        "name": "HIP 49987 CD 1",
+        "orbitalEccentricity": 0.000516,
+        "orbitalInclination": -0.596391,
+        "orbitalPeriod": 889.924334155185,
+        "parents": [
+          {
+            "Null": 4
+          },
+          {
+            "Null": 0
+          }
+        ],
+        "radius": 7604.0785,
+        "semiMajorAxis": 2.05654677522117,
+        "subType": "Water world",
+        "timestamps": {
+          "distanceToArrival": "2026-11-25T03:33:38Z",
+          "meanAnomaly": "2026-11-25T03:33:38Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 107.912235,
+        "ascendingNode": -154.745609,
+        "axialTilt": -0.363318,
+        "bodyId": 61,
+        "distanceToArrival": 51099.358568,
+        "isLandable": false,
+        "meanAnomaly": 260.585668,
+        "name": "HIP 49987 CD 2",
+        "orbitalEccentricity": 0.000529,
+        "orbitalInclination": -0.784868,
+        "orbitalPeriod": 1297.48273778845,
+        "parents": [
+          {
+            "Null": 4
+          },
+          {
+            "Null": 0
+          }
+        ],
+        "radius": 6831.3655,
+        "semiMajorAxis": 2.64426064317668,
+        "subType": "High metal content world",
+        "timestamps": {
+          "distanceToArrival": "2026-11-25T03:21:23Z",
+          "meanAnomaly": "2026-11-25T03:21:23Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 246.797138,
+        "ascendingNode": -9.904891,
+        "axialTilt": 0.251513,
+        "bodyId": 62,
+        "distanceToArrival": 54215.233858,
+        "isLandable": false,
+        "meanAnomaly": 346.527396,
+        "name": "HIP 49987 CD 3",
+        "orbitalEccentricity": 0.002472,
+        "orbitalInclination": 2.684261,
+        "orbitalPeriod": 2385.42238043414,
+        "parents": [
+          {
+            "Null": 4
+          },
+          {
+            "Null": 0
+          }
+        ],
+        "radius": 7694.709,
+        "semiMajorAxis": 3.96838173245594,
+        "subType": "High metal content world",
+        "timestamps": {
+          "distanceToArrival": "2026-11-25T03:19:56Z",
+          "meanAnomaly": "2026-11-25T03:19:56Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 215.293204,
+        "ascendingNode": 25.767968,
+        "bodyId": 63,
+        "meanAnomaly": 212.266139,
+        "name": "HIP 49987 barycentre 63",
+        "orbitalEccentricity": 0.00008,
+        "orbitalInclination": -0.628628,
+        "orbitalPeriod": 5566.51102723898,
+        "semiMajorAxis": 6.98165835019824,
+        "timestamps": {
+          "meanAnomaly": "2026-11-25T03:19:42Z"
+        },
+        "type": "Barycentre"
+      },
+      {
+        "argOfPeriapsis": 319.657293,
+        "ascendingNode": -135.838666,
+        "axialTilt": 0.349507,
+        "bodyId": 64,
+        "distanceToArrival": 49088.550103,
+        "isLandable": true,
+        "meanAnomaly": 5.635908,
+        "name": "HIP 49987 CD 4",
+        "orbitalEccentricity": 0.060705,
+        "orbitalInclination": 7.472979,
+        "orbitalPeriod": 344.645583795174,
+        "parents": [
+          {
+            "Null": 63
+          },
+          {
+            "Null": 4
+          },
+          {
+            "Null": 0
+          }
+        ],
+        "radius": 12563.489,
+        "rings": [
+          {
+            "innerRadius": 22639000.0,
+            "name": "HIP 49987 CD 4 A Ring",
+            "outerRadius": 60531000.0,
+            "type": "Icy"
+          }
+        ],
+        "semiMajorAxis": 0.013235795399056,
+        "stations": [
+          {
+            "id": 4279253507,
+            "name": "Cardoso Genetics Enterprise",
+            "updateTime": "2025-12-25T23:35:50Z"
+          },
+          {
+            "distanceToArrival": 48944.861542,
+            "id": 4280941827,
+            "landingPads": {
+              "large": 1,
+              "medium": 0,
+              "small": 0
+            },
+            "name": "Banmeke Synthetics Plant",
+            "type": "Settlement",
+            "updateTime": "2026-08-02T17:22:52Z"
+          },
+          {
+            "id": 4286210307,
+            "name": "Blodgett Reach",
+            "updateTime": "2026-01-04T01:47:06Z"
+          },
+          {
+            "id": 4286210563,
+            "name": "Townsend Enterprise",
+            "updateTime": "2025-10-16T23:09:58Z"
+          },
+          {
+            "distanceToArrival": 48944.869105,
+            "id": 4315938307,
+            "landingPads": {
+              "large": 1,
+              "medium": 0,
+              "small": 0
+            },
+            "name": "Wiggins Mining Base",
+            "type": "Settlement",
+            "updateTime": "2026-06-03T17:25:11Z"
+          }
+        ],
+        "subType": "Icy body",
+        "timestamps": {
+          "distanceToArrival": "2026-11-25T03:20:11Z",
+          "meanAnomaly": "2026-11-25T03:20:11Z"
+        },
+        "type": "Planet"
+      },
+      {
+        "argOfPeriapsis": 139.657298,
+        "ascendingNode": -135.838666,
+        "axialTilt": -0.283118,
+        "bodyId": 66,
+        "distanceToArrival": 49101.697018,
+        "isLandable": false,
+        "meanAnomaly": 5.635558,
+        "name": "HIP 49987 CD 5",
+        "orbitalEccentricity": 0.060705,
+        "orbitalInclination": 7.472979,
+        "orbitalPeriod": 344.645583795174,
+        "parents": [
+          {
+            "Null": 63
+          },
+          {
+            "Null": 4
+          },
+          {
+            "Null": 0
+          }
+        ],
+        "radius": 11566.57,
+        "rings": [
+          {
+            "innerRadius": 19085000.0,
+            "name": "HIP 49987 CD 5 A Ring",
+            "outerRadius": 57831000.0,
+            "type": "Icy"
+          }
+        ],
+        "semiMajorAxis": 0.0155497702907327,
+        "subType": "Icy body",
+        "timestamps": {
+          "distanceToArrival": "2026-11-25T03:19:42Z",
+          "meanAnomaly": "2026-11-25T03:19:42Z"
+        },
+        "type": "Planet"
+      }
+    ],
+    "date": "2026-11-30T19:29:34Z",
+    "id64": 869521148275,
+    "name": "HIP 49987",
+    "stations": [
+      {
+        "distanceToArrival": 12578.703935,
+        "id": 3706940416,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "GZL-8KN",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-02-06T17:28:50Z"
+      },
+      {
+        "distanceToArrival": 2574.027774,
+        "id": 3708003584,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "H4T-97Z",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-09-02T01:24:31Z"
+      },
+      {
+        "distanceToArrival": 8.69108,
+        "id": 3709896448,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "H4T-97Z",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2025-11-22T02:02:14Z"
+      },
+      {
+        "distanceToArrival": 2564.695926,
+        "id": 3710847232,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "T3V-T8G",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-10-28T01:12:57Z"
+      },
+      {
+        "distanceToArrival": 2602.896696,
+        "id": 3712082944,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "HHM-83F",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-03-02T02:26:47Z"
+      },
+      {
+        "distanceToArrival": 1026.920299,
+        "id": 3712299008,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "WHG-3QM",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-06-10T05:49:43Z"
+      },
+      {
+        "distanceToArrival": 2592.800784,
+        "id": 3713195264,
+        "landingPads": {
+          "large": 16,
+          "medium": 8,
+          "small": 8
+        },
+        "name": "RDTR",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-02-20T05:26:21Z"
+      },
+      {
+        "distanceToArrival": 2587.590125,
+        "id": 3713754368,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "B5V-WQT",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-06-27T02:24:06Z"
+      },
+      {
+        "distanceToArrival": 1022.917464,
+        "id": 3714992640,
+        "landingPads": {
+          "large": 8,
+          "medium": 4,
+          "small": 4
+        },
+        "name": "WZH-W4G",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-08-25T18:25:38Z"
+      },
+      {
+        "distanceToArrival": 2522.881238,
+        "id": 3715972096,
+        "landingPads": {
+          "large": 16,
+          "medium": 8,
+          "small": 8
+        },
+        "name": "VLBG",
+        "type": "Drake-Class Carrier",
+        "updateTime": "2026-11-21T18:52:07Z"
+      },
+      {
+        "distanceToArrival": 2554.849643,
+        "id": 3953792514,
+        "landingPads": {
+          "large": 0,
+          "medium": 11,
+          "small": 3
+        },
+        "name": "Orbital Construction Site: Melbourne Enterprise",
+        "type": "Space Construction Depot",
+        "updateTime": "2026-01-01T11:44:44Z"
+      },
+      {
+        "distanceToArrival": 2493.525689,
+        "id": 3957197314,
+        "landingPads": {
+          "large": 0,
+          "medium": 11,
+          "small": 3
+        },
+        "name": "Orbital Construction Site: Chun Vision",
+        "type": "Space Construction Depot",
+        "updateTime": "2025-11-19T03:51:30Z"
+      },
+      {
+        "distanceToArrival": 48991.705498,
+        "id": 3960696066,
+        "landingPads": {
+          "large": 0,
+          "medium": 11,
+          "small": 3
+        },
+        "name": "Orbital Construction Site: Huss Relay",
+        "type": "Space Construction Depot",
+        "updateTime": "2025-11-21T22:24:16Z"
+      },
+      {
+        "distanceToArrival": 2586.93544,
+        "id": 3962643714,
+        "landingPads": {
+          "large": 0,
+          "medium": 11,
+          "small": 3
+        },
+        "name": "Orbital Construction Site: Hydracor's Garage",
+        "type": "Space Construction Depot",
+        "updateTime": "2026-01-29T19:56:41Z"
+      },
+      {
+        "distanceToArrival": 52565.339243,
+        "id": 3963563266,
+        "landingPads": {
+          "large": 0,
+          "medium": 11,
+          "small": 3
+        },
+        "name": "Orbital Construction Site: Fourier Prospect",
+        "type": "Space Construction Depot",
+        "updateTime": "2025-08-26T03:39:49Z"
+      },
+      {
+        "distanceToArrival": 52600.751478,
+        "id": 3966594306,
+        "landingPads": {
+          "large": 0,
+          "medium": 11,
+          "small": 3
+        },
+        "name": "Orbital Construction Site: Brongniart Point",
+        "type": "Space Construction Depot",
+        "updateTime": "2025-09-04T15:07:01Z"
+      },
+      {
+        "distanceToArrival": 52601.199846,
+        "id": 3967143938,
+        "landingPads": {
+          "large": 0,
+          "medium": 11,
+          "small": 3
+        },
+        "name": "Orbital Construction Site: Aurelius Hub",
+        "type": "Space Construction Depot",
+        "updateTime": "2025-09-04T14:47:58Z"
+      },
+      {
+        "distanceToArrival": 49179.267186,
+        "id": 3967377922,
+        "landingPads": {
+          "large": 0,
+          "medium": 11,
+          "small": 3
+        },
+        "name": "Orbital Construction Site: Shimizu Reach",
+        "type": "Space Construction Depot",
+        "updateTime": "2025-09-05T08:17:21Z"
+      },
+      {
+        "distanceToArrival": 49174.424627,
+        "id": 3967378178,
+        "landingPads": {
+          "large": 0,
+          "medium": 11,
+          "small": 3
+        },
+        "name": "Orbital Construction Site: Brosnatch Vista",
+        "type": "Space Construction Depot",
+        "updateTime": "2025-09-06T22:15:10Z"
+      },
+      {
+        "distanceToArrival": 52176.481179,
+        "id": 4254972931,
+        "landingPads": {
+          "large": 9,
+          "medium": 18,
+          "small": 17
+        },
+        "name": "Lucy Isabelle Berger",
+        "type": "Ocellus Starport",
+        "updateTime": "2026-10-06T16:30:46Z"
+      },
+      {
+        "distanceToArrival": 2560.317388,
+        "id": 4262524675,
+        "landingPads": {
+          "large": 0,
+          "medium": 1,
+          "small": 3
+        },
+        "name": "Cori Enterprise",
+        "type": "Outpost",
+        "updateTime": "2026-09-15T04:30:41Z"
+      },
+      {
+        "distanceToArrival": 2556.781467,
+        "id": 4264072195,
+        "landingPads": {
+          "large": 0,
+          "medium": 1,
+          "small": 3
+        },
+        "name": "Bari Enterprise",
+        "type": "Outpost",
+        "updateTime": "2026-09-15T04:33:48Z"
+      },
+      {
+        "distanceToArrival": 2546.913198,
+        "id": 4266999811,
+        "landingPads": {
+          "large": 5,
+          "medium": 13,
+          "small": 9
+        },
+        "name": "Sellsword Sanctuary",
+        "type": "Ocellus Starport",
+        "updateTime": "2026-11-09T00:46:29Z"
+      },
+      {
+        "distanceToArrival": 2516.982013,
+        "id": 4286176771,
+        "landingPads": {
+          "large": 6,
+          "medium": 11,
+          "small": 11
+        },
+        "name": "Cryptopolis",
+        "type": "Ocellus Starport",
+        "updateTime": "2026-11-19T22:45:35Z"
+      },
+      {
+        "distanceToArrival": 2441.893037,
+        "id": 4286204419,
+        "landingPads": {
+          "large": 0,
+          "medium": 1,
+          "small": 2
+        },
+        "name": "Amos Enterprise",
+        "type": "Outpost",
+        "updateTime": "2026-03-06T06:23:13Z"
+      },
+      {
+        "distanceToArrival": 2586.863624,
+        "id": 4289007363,
+        "landingPads": {
+          "large": 7,
+          "medium": 12,
+          "small": 11
+        },
+        "name": "Gunboat Gambit",
+        "type": "Orbis Starport",
+        "updateTime": "2026-09-17T11:04:35Z"
+      },
+      {
+        "distanceToArrival": 2568.377652,
+        "id": 4308155651,
+        "landingPads": {
+          "large": 0,
+          "medium": 1,
+          "small": 2
+        },
+        "name": "Kingsbury Enterprise",
+        "type": "Outpost",
+        "updateTime": "2026-09-15T04:45:25Z"
+      },
+      {
+        "distanceToArrival": 2483.196203,
+        "id": 4316190723,
+        "landingPads": {
+          "large": 6,
+          "medium": 8,
+          "small": 4
+        },
+        "name": "Tycho Station",
+        "type": "Asteroid base",
+        "updateTime": "2026-10-06T22:21:20Z"
+      },
+      {
+        "distanceToArrival": 2435.005251,
+        "id": 4316213507,
+        "landingPads": {
+          "large": 0,
+          "medium": 1,
+          "small": 3
+        },
+        "name": "Fowler Platform",
+        "type": "Outpost",
+        "updateTime": "2026-06-18T03:48:33Z"
+      },
+      {
+        "distanceToArrival": 2498.073279,
+        "id": 4316299011,
+        "landingPads": {
+          "large": 0,
+          "medium": 1,
+          "small": 3
+        },
+        "name": "Tokarev City",
+        "type": "Outpost",
+        "updateTime": "2025-12-12T06:19:57Z"
+      },
+      {
+        "distanceToArrival": 2448.267324,
+        "id": 4316379651,
+        "landingPads": {
+          "large": 0,
+          "medium": 1,
+          "small": 3
+        },
+        "name": "Davenport Hub",
+        "type": "Outpost",
+        "updateTime": "2026-07-31T09:18:16Z"
+      },
+      {
+        "distanceToArrival": 2438.925452,
+        "id": 4316579075,
+        "landingPads": {
+          "large": 0,
+          "medium": 1,
+          "small": 3
+        },
+        "name": "Dickens Prospect",
+        "type": "Outpost",
+        "updateTime": "2026-07-03T13:45:37Z"
+      },
+      {
+        "distanceToArrival": 2470.067146,
+        "id": 4316639235,
+        "landingPads": {
+          "large": 0,
+          "medium": 1,
+          "small": 3
+        },
+        "name": "Hell Sanctuary",
+        "type": "Outpost",
+        "updateTime": "2026-09-15T04:52:57Z"
+      },
+      {
+        "distanceToArrival": 2497.964098,
+        "id": 4317021955,
+        "landingPads": {
+          "large": 0,
+          "medium": 1,
+          "small": 3
+        },
+        "name": "Seamans Enterprise",
+        "type": "Outpost",
+        "updateTime": "2025-12-12T06:15:38Z"
+      },
+      {
+        "distanceToArrival": 2568.397993,
+        "id": 4334996995,
+        "landingPads": {
+          "large": 0,
+          "medium": 1,
+          "small": 3
+        },
+        "name": "Hydracor's Garage",
+        "type": "Outpost",
+        "updateTime": "2026-09-15T04:42:44Z"
+      }
+    ]
+  }
+}
