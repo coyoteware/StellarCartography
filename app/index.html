@@ -113,7 +113,7 @@
       <section>
         <h2>Download and build</h2>
         <p class="muted">
-          Streams the latest dump (about 3.4 GB, not kept) and builds about 10 GB of data. Takes 10–15 minutes.
+          Streams the latest dump (about 3.4 GB, not kept) and builds about 7 GB of data, which Windows then compresses to about 3.5 GB. Takes 10–15 minutes, plus several for the compression.
         </p>
         <div class="path-row"><code id="setup-dir"></code><button id="setup-change" type="button">Change…</button></div>
         <p id="setup-space" class="muted small" hidden></p>
@@ -130,9 +130,11 @@
       <h1 id="build-title">Building the galaxy catalogue</h1>
       <ol id="build-steps">
         <li>Download and read the EDSM dump</li>
-        <li>Build star tiles</li>
         <li>Draw density maps</li>
-        <li>Index names for search</li>
+        <li>Sort names for search</li>
+        <li>Build star tiles</li>
+        <li>Index system addresses</li>
+        <li>Compress the files</li>
       </ol>
       <div class="bar"><div id="build-bar"></div></div>
       <div id="build-detail" class="muted"></div>
@@ -160,8 +162,9 @@
         </div>
         <div id="set-rebuild-confirm" class="confirm" hidden>
           <p>
-            Downloads the latest dump (about 3.4 GB) and rebuilds the catalogue, which takes 10–15 minutes. The map
-            stays usable meanwhile. The new copy needs about 10 GB of free space until it replaces the old one.
+            Downloads the latest dump (about 3.4 GB) and rebuilds the catalogue, which takes 10–15 minutes, plus
+            several while Windows compresses it. The map stays usable meanwhile. The build needs about 10 GB of free
+            space until it replaces the old copy.
           </p>
           <div class="buttons">
             <button id="set-rebuild-go" type="button" class="primary">Rebuild</button>

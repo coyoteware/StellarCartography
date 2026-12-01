@@ -92,7 +92,7 @@ export interface DiskSpace {
   problem: string | null;
 }
 
-export type BuildPhase = "reading" | "octree" | "densityMaps" | "indexing";
+export type BuildPhase = "reading" | "densityMaps" | "sorting" | "octree" | "indexing" | "compressing";
 
 export interface BuildProgress {
   phase: BuildPhase;
