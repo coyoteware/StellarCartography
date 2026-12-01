@@ -1178,6 +1178,8 @@ ul.faction-results {
 /* --- Read-outs drawn straight on the map ------------------------------------ */
 
 #hud {
+  /* Both read over the system map's sky as well as the galaxy. */
+  text-shadow: var(--halo);
   position: fixed;
   left: var(--space-3);
   bottom: var(--space-3);
@@ -1188,6 +1190,7 @@ ul.faction-results {
 }
 
 #help {
+  text-shadow: var(--halo);
   position: fixed;
   right: var(--space-3);
   bottom: var(--space-3);

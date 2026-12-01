@@ -19,6 +19,8 @@ import { srgb } from "./poi";
 
 /** Cube face size: the glow is smooth, so this is plenty. */
 const FACE_SIZE = 256;
+/** Ray-march steps per glow pixel. */
+const GLOW_STEPS = 200;
 /** Bands' skies kept at once. */
 const MAX_CACHED = 2;
 const MODEL_CORE = new THREE.Vector3(-1, 0, 0);
@@ -35,16 +37,20 @@ const glowVertex = /* glsl */ `
 // and bulge, absorbed by the dust in front of it.
 const glowFragment = /* glsl */ `
   uniform vec3 uObserver;
+  // A uniform, not a constant: Windows' shader compiler (FXC, under ANGLE)
+  // unrolls constant-bound loops, and 200 steps of this takes it seconds.
+  uniform int uSteps;
   varying vec3 vDir;
-  const int STEPS = 200;
   const float REACH = 140.0;
+  // Glow never brighter than this per channel: a backdrop, even at the core.
+  const float CAP = 0.16;
   void main() {
     vec3 d = normalize(vDir);
     vec3 col = vec3(0.0);
     float T = 1.0;
     float prev = 0.0;
-    for (int i = 1; i <= STEPS; i++) {
-      float s = float(i) / float(STEPS);
+    for (int i = 1; i <= uSteps; i++) {
+      float s = float(i) / float(uSteps);
       float t = REACH * s * s;
       float dt = t - prev;
       prev = t;
@@ -60,7 +66,8 @@ const glowFragment = /* glsl */ `
       col += T * (vec3(0.72, 0.80, 1.0) * disc + vec3(1.0, 0.74, 0.46) * bulge) * dt;
       T *= exp(-dust * dt);
     }
-    gl_FragColor = vec4((1.0 - exp(-col * 0.5)) * 0.55, 1.0);
+    // The mockup's curve (slope 0.275) for faint light, easing to CAP.
+    gl_FragColor = vec4(CAP * (1.0 - exp(-col * (0.275 / CAP))), 1.0);
   }
 `;
 
@@ -80,7 +87,10 @@ const skyFragment = /* glsl */ `
   uniform float uReady;
   uniform float uRadius;
   uniform vec3 uFloor;
+  /** Radians per drawing-buffer pixel, so stars are the same few pixels at any density. */
+  uniform float uPixel;
   varying vec3 vDir;
+  const float CELLS = 520.0;
   float hash(vec3 p) {
     p = fract(p * 0.3183099 + 0.1);
     p *= 17.0;
@@ -89,12 +99,31 @@ const skyFragment = /* glsl */ `
   void main() {
     vec3 d = normalize(vDir);
     vec3 col = uReady > 0.5 ? textureCube(uGlow, d).rgb : vec3(0.0);
-    // Point stars: more of them toward the core and where the glow is bright.
-    vec3 cell = floor(d * 520.0);
-    float dens = clamp(0.0025 + 0.03 * exp(-uRadius / 14.0) + 0.02 * (col.r + col.g + col.b), 0.0, 0.08);
-    if (uReady > 0.5 && hash(cell) > 1.0 - dens) {
-      float b = pow(hash(cell + 7.0), 6.0);
-      col += vec3(0.8, 0.85, 1.0) * (0.18 + 0.9 * b);
+    if (uReady > 0.5) {
+      // Point stars: more of them toward the core and in the glow, fewer
+      // and fainter where the glow is bright, so they stay a backdrop.
+      float glow = col.r + col.g + col.b;
+      float dens = clamp(0.0025 + 0.012 * exp(-uRadius / 14.0) + 0.01 * glow, 0.0, 0.03);
+      float dim = 1.0 - 0.6 * smoothstep(0.1, 0.45, glow);
+      // Each star is a soft point at a spot in its cell, drawn from the
+      // neighbouring cells too so none is cut off at a cell edge.
+      vec3 g = d * CELLS;
+      vec3 base = floor(g);
+      vec3 stars = vec3(0.0);
+      for (int i = -1; i <= 1; i++) {
+        for (int j = -1; j <= 1; j++) {
+          for (int k = -1; k <= 1; k++) {
+            vec3 cell = base + vec3(float(i), float(j), float(k));
+            if (hash(cell) <= 1.0 - dens) continue;
+            vec3 spot = vec3(hash(cell + 3.1), hash(cell + 5.7), hash(cell + 9.3));
+            vec3 at = normalize((cell + 0.2 + 0.6 * spot) / CELLS);
+            float px = length(d - at) / uPixel;
+            float b = pow(hash(cell + 7.0), 6.0);
+            stars += vec3(0.8, 0.85, 1.0) * (0.18 + 0.9 * b) * exp(-px * px / 0.72);
+          }
+        }
+      }
+      col += stars * dim;
     }
     gl_FragColor = vec4(col + uFloor, 1.0);
   }
@@ -126,7 +155,7 @@ export class SystemSky {
     this.glowMaterial = new THREE.ShaderMaterial({
       vertexShader: glowVertex,
       fragmentShader: glowFragment,
-      uniforms: { uObserver: { value: new THREE.Vector3() } },
+      uniforms: { uObserver: { value: new THREE.Vector3() }, uSteps: { value: GLOW_STEPS } },
       side: THREE.BackSide,
       depthTest: false,
       depthWrite: false,
@@ -143,6 +172,7 @@ export class SystemSky {
         uReady: { value: 0 },
         uRadius: { value: BAND_RADII_KLY[3] },
         uFloor: { value: srgb("#03040a") },
+        uPixel: { value: 0.001 },
       },
       side: THREE.BackSide,
       depthTest: false,
@@ -221,6 +251,25 @@ export class SystemSky {
     entry.faces++;
     if (entry.faces >= 6) this.material.uniforms.uReady.value = 1;
     return true;
+  }
+
+  /** The size of a drawing-buffer pixel, from the camera's field and the canvas height. */
+  setPixel(camera: THREE.PerspectiveCamera, heightPx: number): void {
+    this.material.uniforms.uPixel.value = (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2)) / Math.max(heightPx, 1);
+  }
+
+  /** Both programs compiled ahead of first use (true once done). */
+  warmedUp = false;
+
+  /** Compiles the glow and sky programs without blocking, so opening the map first time doesn't wait on them. */
+  async warmUp(camera: THREE.Camera): Promise<void> {
+    const visible = this.object.visible;
+    // compile() only looks at visible objects.
+    this.object.visible = true;
+    const sky = this.renderer.compileAsync(this.object, camera);
+    this.object.visible = visible;
+    await Promise.all([sky, this.renderer.compileAsync(this.glowScene, this.cubeCamera.children[0] as THREE.Camera)]);
+    this.warmedUp = true;
   }
 
   get ready(): boolean {

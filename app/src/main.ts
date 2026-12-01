@@ -155,6 +155,8 @@ const systemLayer = new SystemLayer($("poi-labels"));
 view.system.add(systemLayer.object);
 const systemSky = new SystemSky(view.renderer, view.hdr);
 view.system.add(systemSky.object);
+// Off the critical path: the first system map shouldn't wait on these.
+void systemSky.warmUp(view.camera).catch((e) => console.warn("sky shaders:", e));
 const systemList = new SystemList(document.createElement("div"), {
   onAnchor: (key) => systemMapUi.setAnchor(key),
   onFly: (key) => systemMapUi.flyTo(key),

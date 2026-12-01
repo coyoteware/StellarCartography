@@ -180,6 +180,7 @@ export class SystemMapUi {
   frame(): void {
     const { view, layer } = this.deps;
     if (this.deps.sky.step()) view.wake();
+    this.deps.sky.setPixel(view.camera, view.renderer.domElement.height);
     // Far from the scene's origin, float precision on the GPU runs out:
     // re-centre on what the camera is looking at, moving the camera with it.
     const target = view.controls.target;
