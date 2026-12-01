@@ -54,6 +54,7 @@ import { PlacesUi, describePoi } from "./ui/places";
 import { Reminders } from "./ui/reminders";
 import { RouteUi } from "./ui/route";
 import { SystemLayer } from "./renderer/system";
+import { SystemSky } from "./renderer/system-sky";
 import { SystemList } from "./ui/system-list";
 import { SystemMapUi } from "./ui/system-map";
 import { setupSearch } from "./ui/search";
@@ -152,6 +153,8 @@ const systemPanel = new SystemPanel($("info-panel"), {
 
 const systemLayer = new SystemLayer($("poi-labels"));
 view.system.add(systemLayer.object);
+const systemSky = new SystemSky(view.renderer, view.hdr);
+view.system.add(systemSky.object);
 const systemList = new SystemList(document.createElement("div"), {
   onAnchor: (key) => systemMapUi.setAnchor(key),
   onFly: (key) => systemMapUi.flyTo(key),
@@ -999,6 +1002,7 @@ canvas.addEventListener("webglcontextlost", (e) => {
 
 view.onFrame((now, dt) => {
   if (view.mode === "system") {
+    if (systemSky.step()) view.wake();
     systemMapUi.frame();
     hud.updateLines(now, dt, view.idle, systemMapUi.hudLines());
     return;
@@ -1060,6 +1064,7 @@ if (import.meta.env.DEV) {
       systemPanel,
       systemMapUi,
       systemLayer,
+      systemSky,
       keyboard,
       keysCard,
       get cloud() {
