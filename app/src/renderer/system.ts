@@ -43,7 +43,7 @@ const SHAPE = { dot: 0, square: 1, diamond: 2, ring: 3 } as const;
 
 const PLANET_COLOUR = "#8a92a6";
 const OTHER_STAR_COLOUR = "#c9ccd4";
-const STATION_COLOUR = "#f2ead8";
+export const STATION_COLOUR = "#f2ead8";
 const ACCENT = "#ff9a2e";
 const ICE = "#8fb8ff";
 const OUTLINE = srgb("#03040a");
@@ -125,7 +125,7 @@ interface Item {
   offset: [number, number];
 }
 
-function bodyColour(b: MapBody): string {
+export function bodyColour(b: MapBody): string {
   if (b.kind !== "star") return PLANET_COLOUR;
   return STAR_COLOURS.get(starClass(b.subtype ?? "")) ?? OTHER_STAR_COLOUR;
 }

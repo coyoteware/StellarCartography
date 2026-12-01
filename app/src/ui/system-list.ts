@@ -1,0 +1,225 @@
+// The system map's Bodies tab: every body and station with its distance
+// from the anchor, in orbit order (a tree) or by distance. Clicking a row
+// measures from it, double-clicking flies there, hovering draws the line.
+
+import type { MapBody, MapStation, SystemMap } from "../api";
+import { STATION_COLOUR, bodyColour, type MapKey } from "../renderer/system";
+import { h } from "./dom";
+import { distance, formatDistance, kindLabel, positionOf, stationPlace } from "./system-format";
+
+export type ListOrder = "orbit" | "distance";
+
+export interface SystemListDeps {
+  onAnchor: (key: MapKey) => void;
+  onFly: (key: MapKey) => void;
+  onHover: (key: MapKey | null) => void;
+}
+
+interface Row {
+  /** What the row is (its own key). */
+  key: MapKey;
+  /** What hovering and clicking act on: a settlement's body, since settlements aren't on the map. */
+  target: MapKey;
+  depth: number;
+  glyph: HTMLElement;
+  name: string;
+  title: string;
+  kind: string;
+  /** Light-seconds from the anchor. */
+  dist: number;
+  approx: boolean;
+  /** Distance order: what it orbits or stands on. */
+  where: string;
+}
+
+function glyph(shape: "dot" | "square" | "diamond" | "ring", colour: string): HTMLElement {
+  const g = h("span", `glyph g-${shape}`);
+  g.style.setProperty("--c", colour);
+  return g;
+}
+
+export class SystemList {
+  private order: ListOrder = "orbit";
+  private map: SystemMap | null = null;
+  private anchor: MapKey | null = null;
+  private carriers = false;
+  /** Bodies whose settlements are unfolded. */
+  private readonly open = new Set<number>();
+  private highlighted: MapKey | null = null;
+
+  constructor(
+    readonly root: HTMLElement,
+    private readonly deps: SystemListDeps,
+  ) {
+    root.className = "system-list";
+  }
+
+  /** A message instead of the list (loading, errors), with an optional retry. */
+  message(text: string, retry?: () => void): void {
+    this.map = null;
+    const parts: (Node | string)[] = [h("p", "muted", text)];
+    if (retry) {
+      const b = h("button", undefined, "Try again");
+      b.type = "button";
+      b.addEventListener("click", retry);
+      parts.push(b);
+    }
+    this.root.replaceChildren(...parts);
+  }
+
+  render(map: SystemMap, anchor: MapKey | null, carriers: boolean, note?: string): void {
+    this.map = map;
+    this.anchor = anchor;
+    this.carriers = carriers;
+    const tools = h(
+      "div",
+      "list-tools",
+      h("span", "muted small", `${map.bodies.length} bodies · ${map.stations.filter((s) => carriers || !s.carrier).length} stations`),
+      this.orderButtons(),
+    );
+    const list = h("ul", "system-rows");
+    for (const row of this.order === "orbit" ? this.orbitRows(map) : this.distanceRows(map)) list.append(this.rowElement(row));
+    const parts: HTMLElement[] = note ? [h("p", "map-note small", note)] : [];
+    this.root.replaceChildren(...parts, tools, list);
+    if (this.highlighted) this.highlight(this.highlighted, false);
+  }
+
+  /** Marks a row (from the map's hover) and, when asked, scrolls it into view. */
+  highlight(key: MapKey | null, scroll: boolean): void {
+    this.highlighted = key;
+    for (const el of this.root.querySelectorAll<HTMLElement>(".srow.hl")) el.classList.remove("hl");
+    if (!key) return;
+    const el = this.root.querySelector<HTMLElement>(`.srow[data-key="${key}"]`);
+    if (!el) return;
+    el.classList.add("hl");
+    if (scroll) el.scrollIntoView({ block: "nearest" });
+  }
+
+  private orderButtons(): HTMLElement {
+    const segs = h("div", "segs order");
+    for (const [order, label] of [
+      ["orbit", "Orbit"],
+      ["distance", "Distance"],
+    ] as const) {
+      const b = h("button", undefined, label);
+      b.type = "button";
+      b.setAttribute("aria-pressed", String(this.order === order));
+      b.addEventListener("click", () => {
+        this.order = order;
+        if (this.map) this.render(this.map, this.anchor, this.carriers);
+      });
+      segs.append(b);
+    }
+    return segs;
+  }
+
+  private from(map: SystemMap) {
+    return this.anchor ? positionOf(map, this.anchor) : undefined;
+  }
+
+  private bodyRow(map: SystemMap, b: MapBody): Row {
+    const from = this.from(map);
+    const parent = b.listParent !== null ? map.bodies.find((x) => x.bodyId === b.listParent) : undefined;
+    return {
+      key: `b${b.bodyId}`,
+      target: `b${b.bodyId}`,
+      depth: b.depth,
+      glyph: glyph(b.positionKnown ? "dot" : "ring", bodyColour(b)),
+      name: b.shortName,
+      title: b.name,
+      kind: kindLabel(b),
+      dist: from ? distance(from, b.position) : 0,
+      approx: map.approximate || !b.positionKnown || (!!this.anchor && this.anchor.startsWith("s")),
+      where: parent ? parent.shortName : "",
+    };
+  }
+
+  private stationRow(map: SystemMap, s: MapStation, i: number, depth: number): Row {
+    const from = this.from(map);
+    const settlement = s.kind === "Settlement";
+    return {
+      key: `s${i}`,
+      target: settlement && s.body !== null ? `b${s.body}` : `s${i}`,
+      depth,
+      glyph: glyph(s.link === "unknown" ? "ring" : s.carrier ? "diamond" : "square", STATION_COLOUR),
+      name: s.name,
+      title: `${s.name} · ${stationPlace(map, s)}`,
+      kind: kindLabel(s),
+      dist: from ? distance(from, s.position) : 0,
+      approx: true,
+      where: stationPlace(map, s),
+    };
+  }
+
+  private shownStations(map: SystemMap): [MapStation, number][] {
+    return map.stations.map((s, i) => [s, i] as [MapStation, number]).filter(([s]) => this.carriers || !s.carrier);
+  }
+
+  /** The tree: bodies in orbit order, each followed by its stations and its folded settlements. */
+  private orbitRows(map: SystemMap): (Row | HTMLElement)[] {
+    const stations = this.shownStations(map);
+    const rows: (Row | HTMLElement)[] = [];
+    const byDistance = (a: Row, b: Row) => a.dist - b.dist;
+    for (const b of map.bodies) {
+      rows.push(this.bodyRow(map, b));
+      const own = stations.filter(([s]) => s.body === b.bodyId);
+      rows.push(
+        ...own
+          .filter(([s]) => s.kind !== "Settlement")
+          .map(([s, i]) => this.stationRow(map, s, i, b.depth + 1))
+          .sort(byDistance),
+      );
+      const settlements = own.filter(([s]) => s.kind === "Settlement");
+      if (settlements.length) {
+        const opened = this.open.has(b.bodyId);
+        const fold = h("button", "srow fold", `${opened ? "▾" : "▸"} Settlements (${settlements.length})`);
+        fold.type = "button";
+        fold.style.setProperty("--depth", String(b.depth + 1));
+        fold.addEventListener("click", () => {
+          if (opened) this.open.delete(b.bodyId);
+          else this.open.add(b.bodyId);
+          this.render(map, this.anchor, this.carriers);
+        });
+        rows.push(fold);
+        if (opened) rows.push(...settlements.map(([s, i]) => this.stationRow(map, s, i, b.depth + 2)));
+      }
+    }
+    // Stations with no body to go under (nothing to place them by).
+    rows.push(...stations.filter(([s]) => s.body === null).map(([s, i]) => this.stationRow(map, s, i, 0)));
+    return rows;
+  }
+
+  /** Everything, nearest to the anchor first. */
+  private distanceRows(map: SystemMap): Row[] {
+    const rows = [
+      ...map.bodies.map((b) => this.bodyRow(map, b)),
+      ...this.shownStations(map).map(([s, i]) => this.stationRow(map, s, i, 0)),
+    ];
+    for (const r of rows) r.depth = 0;
+    return rows.sort((a, b) => a.dist - b.dist);
+  }
+
+  private rowElement(row: Row | HTMLElement): HTMLElement {
+    if (row instanceof HTMLElement) return h("li", undefined, row);
+    const isAnchor = row.key === this.anchor;
+    const where = this.order === "distance" && row.where ? h("span", "muted small where", row.where) : null;
+    const value = h("span", "value", isAnchor ? "anchor" : formatDistance(row.dist, row.approx));
+    const el = h(
+      "li",
+      `srow${isAnchor ? " anchor" : ""}`,
+      row.glyph,
+      h("span", "name", row.name),
+      h("span", "muted small kind", row.kind),
+      where,
+      value,
+    );
+    el.dataset.key = row.key;
+    el.title = row.title;
+    el.style.setProperty("--depth", String(row.depth));
+    el.addEventListener("click", () => this.deps.onAnchor(row.target));
+    el.addEventListener("dblclick", () => this.deps.onFly(row.target));
+    el.addEventListener("mouseenter", () => this.deps.onHover(row.target));
+    el.addEventListener("mouseleave", () => this.deps.onHover(null));
+    return el;
+  }
+}

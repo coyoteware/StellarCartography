@@ -38,4 +38,12 @@ export class Hud {
     if (region) lines.push(`region  ${region}`);
     this.el.textContent = lines.join("\n");
   }
+
+  /** The readout with lines of the caller's (the system map's). */
+  updateLines(now: number, dt: number, idle: boolean, extra: string[]): void {
+    if (dt > 0) this.fps = this.fps * 0.9 + (1 / dt) * 0.1;
+    if (now - this.lastText < 0.25) return;
+    this.lastText = now;
+    this.el.textContent = [idle ? "idle (nothing moving)" : `${this.fps.toFixed(0)} fps`, ...extra].join("\n");
+  }
 }

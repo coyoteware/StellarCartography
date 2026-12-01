@@ -53,6 +53,7 @@ export const ACTIONS = [
   { id: "search", group: "Panels", label: "Search", keys: ["Slash", "Ctrl+KeyF"] },
   { id: "places", group: "Panels", label: "Places open/closed", keys: ["KeyP", ""] },
   { id: "route", group: "Panels", label: "Route planner open/closed", keys: ["KeyO", ""] },
+  { id: "systemMap", group: "Panels", label: "System map / galaxy map", keys: ["KeyM", ""] },
   { id: "settings", group: "Panels", label: "Settings", anywhere: true, keys: ["Ctrl+Comma", ""] },
   { id: "keys", group: "Panels", label: "This list of keys", anywhere: true, keys: ["F1", "Shift+Slash"] },
 ] as const satisfies readonly ActionDef[];

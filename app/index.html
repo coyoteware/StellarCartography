@@ -45,6 +45,11 @@
     <div id="right-column">
       <div class="panel" id="layers-panel">
         <header class="panel-head"><h2>Layers</h2></header>
+        <!-- The system map's own layers, shown instead of the galaxy's while it's open. -->
+        <div id="layers-system" hidden>
+          <label><input type="checkbox" id="layer-carriers" /> Fleet carriers</label>
+        </div>
+        <div id="layers-galaxy">
         <label><input type="checkbox" id="layer-glow" checked /> Galaxy glow</label>
         <label><input type="checkbox" id="layer-stars" checked /> Known systems</label>
         <label><input type="checkbox" id="layer-route" checked /> Travel history</label>
@@ -64,6 +69,7 @@
         <div id="commander" hidden>
           <select id="commander-select"></select>
           <div id="commander-location"></div>
+        </div>
         </div>
       </div>
 
@@ -93,6 +99,7 @@
 
     <div id="hud"></div>
     <div id="help">Drag to rotate · right-drag to pan · scroll to zoom · click a star or marker for details</div>
+    <div id="map-message" hidden></div>
     <div id="hover-label" hidden></div>
     <div id="toasts"></div>
 

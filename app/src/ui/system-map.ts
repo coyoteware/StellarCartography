@@ -1,0 +1,246 @@
+// The system map mode: switches the view to one system's orrery, keeps the
+// map and the Bodies list in step (anchor, hover, distances), refreshes
+// positions every minute, and hands the galaxy back exactly as it was.
+
+import * as THREE from "three";
+import { systemMap, type SystemInfo, type SystemMap } from "../api";
+import type { SystemLayer, MapKey } from "../renderer/system";
+import type { View } from "../renderer/view";
+import type { SystemPanel } from "./details";
+import type { SystemList } from "./system-list";
+import { distance, formatDistance, hoverText, nameOf } from "./system-format";
+import { errorText } from "./toast";
+
+/** How often positions are brought up to date (moons move noticeably in minutes). */
+const UPDATE_MS = 60_000;
+/** The camera looks down at the system from this far above the plane. */
+const ELEVATION = THREE.MathUtils.degToRad(55);
+
+export interface SystemMapDeps {
+  view: View;
+  layer: SystemLayer;
+  list: SystemList;
+  panel: SystemPanel;
+  hoverLabel: HTMLElement;
+  /** A line of text over the map (loading, errors, empty systems). */
+  message: HTMLElement;
+  carriers: () => boolean;
+  /** The map was opened or closed: layers panel, help line, galaxy labels. */
+  onModeChange: (on: boolean) => void;
+}
+
+export class SystemMapUi {
+  private system: SystemInfo | null = null;
+  private map: SystemMap | null = null;
+  private seq = 0;
+  private timer = 0;
+  private hovered: MapKey | null = null;
+
+  constructor(private readonly deps: SystemMapDeps) {}
+
+  get active(): boolean {
+    return this.system !== null;
+  }
+
+  /** Opens `system`'s map (closing any other). */
+  enter(system: SystemInfo): void {
+    const { view, layer, panel, list } = this.deps;
+    if (this.active) this.leave();
+    this.system = system;
+    this.map = null;
+    view.enterSystem();
+    layer.clear();
+    this.deps.onModeChange(true);
+    panel.setMapMode(true, list.root);
+    list.message("Loading bodies…");
+    this.say("Loading bodies…");
+    void this.load(false, true);
+    this.timer = window.setInterval(() => void this.load(false, false), UPDATE_MS);
+  }
+
+  /** Back to the galaxy. */
+  leave(): void {
+    if (!this.active) return;
+    const { view, layer, panel } = this.deps;
+    window.clearInterval(this.timer);
+    this.seq++;
+    this.system = null;
+    this.map = null;
+    this.setHover(null);
+    layer.clear();
+    view.leaveSystem();
+    panel.setMapMode(false, null);
+    this.say(null);
+    this.deps.onModeChange(false);
+  }
+
+  /** Asks the sites again (the pane's ↻). */
+  refresh(): void {
+    if (this.active) void this.load(true, false);
+  }
+
+  setCarriers(on: boolean): void {
+    this.deps.layer.setCarriers(on);
+    if (this.hovered && !this.deps.layer.isShown(this.hovered)) this.setHover(null);
+    this.renderList();
+    this.deps.view.wake();
+  }
+
+  /** Map hover at (x, y), CSS pixels from the canvas's top left. */
+  hover(x: number, y: number): void {
+    const key = this.pick(x, y, 5);
+    this.setHover(key);
+    const label = this.deps.hoverLabel;
+    if (key && this.map) {
+      label.textContent = hoverText(this.map, key, this.deps.layer.anchorKey);
+      label.style.left = `${x}px`;
+      label.style.top = `${y}px`;
+      label.hidden = false;
+    }
+    this.deps.view.renderer.domElement.style.cursor = key ? "pointer" : "";
+  }
+
+  /** The list's hover: the line and highlight, no label (the row has the distance). */
+  listHover(key: MapKey | null): void {
+    this.setHover(key, false);
+  }
+
+  /** Clicking something measures from it. */
+  click(x: number, y: number): void {
+    const key = this.pick(x, y, 6);
+    if (key) this.setAnchor(key);
+  }
+
+  dblclick(x: number, y: number): void {
+    const key = this.pick(x, y, 6);
+    if (key) this.flyTo(key);
+  }
+
+  setAnchor(key: MapKey): void {
+    this.deps.layer.setAnchor(key);
+    this.renderList();
+    this.deps.list.highlight(key, false);
+    if (this.map && this.hovered) this.deps.hoverLabel.textContent = hoverText(this.map, this.hovered, key);
+    this.deps.view.wake();
+  }
+
+  /** Centres the view on a body or station, close enough to see its neighbourhood. */
+  flyTo(key: MapKey): void {
+    const { layer, view } = this.deps;
+    if (!this.map) return;
+    const here = layer.positionOf(key);
+    // Re-base on it first, so it's sharp up close; move the camera with it.
+    const delta = layer.setOrigin(here);
+    view.camera.position.add(delta);
+    view.controls.target.add(delta);
+    const body = layer.bodyOf(key) ?? this.map.bodies.find((b) => b.bodyId === layer.stationOf(key)?.body);
+    let range = body?.radiusLs ? body.radiusLs * 40 : 0;
+    if (!range) {
+      const others = this.map.bodies.map((b) => distance(b.position, here)).filter((d) => d > 1e-6);
+      range = others.length ? Math.min(...others) / 10 : 10;
+    }
+    view.flyTo(new THREE.Vector3(), Math.max(range, 0.5));
+  }
+
+  /** Per frame, from the view's loop. */
+  frame(): void {
+    const { view, layer } = this.deps;
+    const canvas = view.renderer.domElement;
+    layer.update(view.camera, canvas.clientWidth, canvas.clientHeight, view.pixelRatio);
+  }
+
+  /** The bottom-left readout's lines. */
+  hudLines(): string[] {
+    const { view, layer } = this.deps;
+    const anchor = layer.anchorKey;
+    const lines = [
+      `system  ${this.system?.name ?? ""}`,
+      `range   ${formatDistance(view.camera.position.distanceTo(view.controls.target))}`,
+    ];
+    if (this.map && anchor) lines.push(`anchor  ${nameOf(this.map, anchor)}`);
+    if (this.map) lines.push(`as of   ${new Date(this.map.at).toLocaleTimeString()}${this.map.approximate ? " (approximate)" : ""}`);
+    return lines;
+  }
+
+  private pick(x: number, y: number, radius: number): MapKey | null {
+    const { view, layer } = this.deps;
+    if (!this.map) return null;
+    const canvas = view.renderer.domElement;
+    return layer.pick(view.camera, canvas.clientWidth, canvas.clientHeight, x, y, radius);
+  }
+
+  private setHover(key: MapKey | null, fromMap = true): void {
+    this.hovered = key;
+    this.deps.layer.setHover(key);
+    this.deps.list.highlight(key, fromMap && !!key);
+    if (!key || !fromMap) this.deps.hoverLabel.hidden = true;
+    this.deps.view.wake();
+  }
+
+  private say(text: string | null): void {
+    this.deps.message.textContent = text ?? "";
+    this.deps.message.hidden = !text;
+  }
+
+  private renderList(note?: string): void {
+    if (this.map && this.map.bodies.length) {
+      this.deps.list.render(this.map, this.deps.layer.anchorKey, this.deps.carriers(), note ?? this.note());
+    }
+  }
+
+  private note(): string | undefined {
+    return this.map?.approximate ? "Positions approximate: EDSM has no orbital positions." : undefined;
+  }
+
+  private async load(refresh: boolean, first: boolean): Promise<void> {
+    const system = this.system;
+    if (!system) return;
+    const mine = ++this.seq;
+    let map: SystemMap;
+    try {
+      map = await systemMap(system.id64, system.name, refresh);
+    } catch (e) {
+      if (mine !== this.seq) return;
+      // A failed minute's update leaves the map as it was.
+      if (this.map) return;
+      const text = `Couldn't load the bodies: ${errorText(e)}`;
+      this.deps.list.message(text, () => void this.load(true, true));
+      this.say(text);
+      return;
+    }
+    if (mine !== this.seq || this.system !== system) return;
+    this.apply(map, first);
+  }
+
+  private apply(map: SystemMap, first: boolean): void {
+    const { view, layer, list } = this.deps;
+    if (map.bodies.length === 0) {
+      // Keep what's drawn when an update comes back empty-handed.
+      if (this.map) return;
+      const failed = map.remote.filter((r) => !r.ok && !r.missing);
+      const text =
+        map.remote.length === 0
+          ? "Online lookups are off (Settings → System details), so there's nothing to draw."
+          : failed.length === map.remote.length
+            ? `Couldn't load the bodies: ${failed.map((r) => r.error ?? "unknown error").join("; ")}`
+            : "No bodies recorded for this system.";
+      list.message(text, failed.length ? () => void this.load(true, true) : undefined);
+      this.say(text);
+      return;
+    }
+    const wasEmpty = !this.map;
+    this.map = map;
+    layer.set(map, this.deps.carriers());
+    view.systemExtent = layer.extent;
+    if (first || wasEmpty) {
+      const main = map.bodies.find((b) => b.mainStar) ?? map.bodies[0];
+      layer.setOrigin(main.position);
+      const range = Math.max(layer.extent * 2.2, 10);
+      view.lookAt(new THREE.Vector3(), range, new THREE.Vector3(0, Math.sin(ELEVATION), Math.cos(ELEVATION)));
+    }
+    this.say(map.bodies.length === 1 ? "No other bodies recorded." : null);
+    this.renderList();
+    if (this.hovered && !layer.isShown(this.hovered)) this.setHover(null);
+    view.wake();
+  }
+}

@@ -97,7 +97,15 @@ export interface PanelDeps {
   places: (id64: string | null, name: string) => Poi[];
   onClose: () => void;
   onError: (message: string) => void;
+  /** The System map / Galaxy map button. */
+  onMapToggle: () => void;
+  /** Whether the system map is shown. */
+  mapShown: () => boolean;
+  /** ↻ was pressed: the system map refreshes too. */
+  onRefresh: () => void;
 }
+
+type RenderState = { loading?: boolean; details?: SystemDetails; error?: string };
 
 export class SystemPanel {
   private system: SystemInfo | null = null;
@@ -105,6 +113,10 @@ export class SystemPanel {
   /** A load is in flight; a quiet reload asked for meanwhile waits for it. */
   private loading = false;
   private reloadAfter = false;
+  /** The system map's list, while the map is shown; it's the Bodies tab. */
+  private mapList: HTMLElement | null = null;
+  private tab: "bodies" | "details" = "bodies";
+  private last: RenderState = {};
 
   constructor(
     private readonly root: HTMLElement,
@@ -119,6 +131,13 @@ export class SystemPanel {
 
   get shown(): SystemInfo | null {
     return this.system;
+  }
+
+  /** Puts the panel in system map mode (Bodies and Details tabs) or back. */
+  setMapMode(on: boolean, list: HTMLElement | null): void {
+    this.mapList = on ? list : null;
+    this.tab = "bodies";
+    if (this.system) this.render(this.system, this.last);
   }
 
   show(system: SystemInfo): void {
@@ -168,15 +187,24 @@ export class SystemPanel {
     }
   }
 
-  private render(system: SystemInfo, state: { loading?: boolean; details?: SystemDetails; error?: string }): void {
+  private render(system: SystemInfo, state: RenderState): void {
+    this.last = state;
     const d = state.details;
     const o = d?.overview;
 
+    const mapShown = this.deps.mapShown();
+    const map = h("button", "map-toggle", mapShown ? "Galaxy map" : "System map");
+    map.type = "button";
+    map.title = mapShown ? "Back to the galaxy map" : "This system's bodies and stations, to scale";
+    map.addEventListener("click", () => this.deps.onMapToggle());
     const refresh = h("button", "icon", "↻");
     refresh.type = "button";
     refresh.title = "Refresh from the online sources";
     refresh.disabled = !!state.loading;
-    refresh.addEventListener("click", () => void this.load(true));
+    refresh.addEventListener("click", () => {
+      void this.load(true);
+      this.deps.onRefresh();
+    });
     const close = h("button", "icon close", "×");
     close.type = "button";
     close.setAttribute("aria-label", "Close");
@@ -191,10 +219,32 @@ export class SystemPanel {
       "header",
       undefined,
       h("div", "title", h("h2", undefined, system.name), tagline && h("div", "tagline", tagline)),
-      h("div", "head-buttons", refresh, close),
+      h("div", "head-buttons", map, refresh, close),
     );
 
-    const parts: Child[] = [head, this.places(system), this.overview(system, d)];
+    let tabs: HTMLElement | null = null;
+    if (this.mapList) {
+      tabs = h("div", "segs map-tabs");
+      for (const [tab, label] of [
+        ["bodies", "Bodies"],
+        ["details", "Details"],
+      ] as const) {
+        const b = h("button", undefined, label);
+        b.type = "button";
+        b.setAttribute("aria-pressed", String(this.tab === tab));
+        b.addEventListener("click", () => {
+          this.tab = tab;
+          this.render(system, this.last);
+        });
+        tabs.append(b);
+      }
+      if (this.tab === "bodies") {
+        this.root.replaceChildren(head, tabs, this.mapList);
+        return;
+      }
+    }
+
+    const parts: Child[] = [head, tabs, this.places(system), this.overview(system, d)];
     if (state.error) {
       const retry = h("button", undefined, "Try again");
       retry.type = "button";

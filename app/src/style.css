@@ -614,20 +614,31 @@ ul.friends-list {
   gap: var(--space-1);
 }
 
-#layers-panel > label {
+#layers-galaxy > label,
+#layers-system > label {
   display: flex;
   align-items: center;
   gap: var(--space-2);
   cursor: pointer;
 }
 
-#layers-panel > label:has(input:not(:checked)) {
+#layers-galaxy > label:has(input:not(:checked)),
+#layers-system > label:has(input:not(:checked)) {
   color: var(--text-muted);
 }
 
 /* An option of the layer above it, shown while that layer is on. */
-#layers-panel > label.sub-layer {
+#layers-galaxy > label.sub-layer {
   padding-left: var(--space-6);
+}
+
+/* The galaxy's layers, or the system map's while it's open. */
+#layers-galaxy,
+#layers-system {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
 }
 
 /* --- Overlay layers: picker and legend ------------------------------------ */
@@ -1769,4 +1780,143 @@ ol.route-list {
 .route-badge.dest {
   border-color: var(--tone);
   color: var(--tone);
+}
+
+/* --- System map ------------------------------------------------------------- */
+
+/* The galaxy's labels and pins stay put while the system map is shown. */
+body.system-mode #poi-labels > :not(.system-label) {
+  display: none !important;
+}
+
+#map-message {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  max-width: 420px;
+  transform: translate(-50%, -50%);
+  color: var(--text-muted);
+  text-align: center;
+  pointer-events: none;
+}
+
+#info-panel .map-toggle {
+  height: 24px;
+  margin-right: var(--space-1);
+}
+
+#info-panel .map-tabs {
+  display: flex;
+  margin-top: var(--space-3);
+}
+
+.map-tabs button[aria-pressed="true"],
+.system-list .order button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--text-on-block);
+}
+
+.system-list {
+  margin-top: var(--space-3);
+}
+
+.system-list .list-tools {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+}
+
+.system-list .map-note {
+  margin: 0 0 var(--space-2);
+  color: var(--lcars-peach);
+}
+
+#info-panel ul.system-rows li + li {
+  margin-top: 0;
+}
+
+/* One body or station: glyph, name, kind, distance; indented by orbit depth. */
+.srow {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  padding: var(--space-hair) var(--space-1);
+  padding-left: calc(var(--space-1) + var(--depth, 0) * 14px);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.srow:hover,
+.srow.hl {
+  background: var(--accent-wash);
+}
+
+.srow.anchor .name,
+.srow.anchor .value {
+  color: var(--accent);
+}
+
+.srow .name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.srow .kind,
+.srow .where {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 40%;
+}
+
+.srow .value {
+  flex: none;
+  font: 400 12px/16px var(--font-mono);
+}
+
+/* "Settlements (n)": a row that unfolds, not an action. */
+button.srow.fold {
+  width: 100%;
+  height: auto;
+  justify-content: flex-start;
+  border: 0;
+  background: none;
+  color: var(--text-muted);
+  font: 400 12px/16px var(--font-sans);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* The map's marker shapes, in the list. */
+.glyph {
+  flex: none;
+  align-self: center;
+  width: 8px;
+  height: 8px;
+}
+
+.g-dot {
+  border-radius: 50%;
+  background: var(--c);
+}
+
+.g-square {
+  background: var(--c);
+}
+
+.g-diamond {
+  background: var(--c);
+  transform: rotate(45deg) scale(0.8);
+}
+
+.g-ring {
+  border: 2px solid var(--c);
+  border-radius: 50%;
 }
