@@ -8,7 +8,7 @@ There are five inputs, and only the first three are built into stored datasets:
 
 | Input | Source | Built into | Refreshed |
 | --- | --- | --- | --- |
-| Galaxy catalogue | EDSM dump, 3.4 GB | `galaxy.sqlite`, `tiles/`, density maps | weekly reminder, or Settings → Rebuild from EDSM |
+| Galaxy catalogue | EDSM dump, 3.4 GB | `galaxy.sqlite`, `tiles/`, density maps, LZX-compressed on Windows | weekly reminder, or Settings → Rebuild from EDSM |
 | Populated systems | Spansh dump, 4.7 GB | `populated.bin` | weekly reminder, or Settings → Update from Spansh |
 | Points of interest | four EDAstro files, about 900 MB | `poi.json` | weekly reminder, or Settings → Update from EDAstro |
 | System details | Spansh and EDSM APIs, per click | `details-cache.sqlite` (raw answers) | automatically, hourly |
@@ -19,7 +19,10 @@ There are five inputs, and only the first three are built into stored datasets:
 Every known system, drawn as the star field. Code:
 [`crates/ingest/src/lib.rs`](../crates/ingest/src/lib.rs),
 [`octree.rs`](../crates/galaxy-core/src/octree.rs),
-[`density.rs`](../crates/ingest/src/density.rs).
+[`density.rs`](../crates/ingest/src/density.rs),
+[`rows.rs`](../crates/ingest/src/rows.rs),
+[`catalogue.rs`](../crates/ingest/src/catalogue.rs),
+[`compress.rs`](../crates/ingest/src/compress.rs).
 
 ### Ingest
 
@@ -33,11 +36,18 @@ Every known system, drawn as the star field. Code:
 One pass over the stream feeds three outputs.
 
 **`galaxy.sqlite`**
-- A separate thread inserts rows in batches of 10,000.
 - Table `systems (id INTEGER PRIMARY KEY, id64, name COLLATE NOCASE, x32, y32, z32)`.
 - Coordinates are integers in 1/32 ly, the game's own precision.
-- After the load, it builds indexes on `name` and `id64`. That step is parallelised with `PRAGMA threads`, and its sort runs spill to disk on purpose; see the [feasibility report](feasibility-report.md#measurements).
-- A `meta` table holds the source URL, the dump's Last-Modified date, the system count and when the build finished (`built_at`).
+- **Rows are stored in name order**, so the table itself serves name search and there's no name index. That index was a third of the file (29 of 92 bytes a system).
+  - A separate thread gathers the rows into chunks of 2M. It sorts each chunk by name, then dump order, and writes it to a run file in `.building/runs/`: about 45 bytes a system.
+  - The name order is byte order with ASCII letters folded to lower case, the same comparison as SQLite's NOCASE.
+  - Once the dump is read, the runs are merged into the table as rows 1, 2, 3… and deleted.
+  - The merge also gives each row's new number. The star tiles are written with those numbers, so a tile's row ids point at the right rows.
+- **Search** bisects the row ids for the first name not before the query (about 27 row reads), then reads on while names start with it. Exact matches come first by themselves, since a name sorts before longer ones that start with it.
+  - On 4M systems that takes 0.16 ms against 1.5 ms through the old index, with the same answers to 3,009 test queries.
+  - Builds from before this change, with rows in dump order and a name index, are still searched through their index.
+- After the merge, it builds an index on `id64`, for the visited-stars cache and carriers. That step is parallelised with `PRAGMA threads`, and its sort runs spill to disk on purpose; see the [feasibility report](feasibility-report.md#measurements).
+- A `meta` table holds the source URL, the dump's Last-Modified date, the system count, when the build finished (`built_at`), and `row_order = name`.
 
 **Star tiles (`tiles/`)**
 - Every point is held in memory: its position plus one `u32` holding the row id (low 29 bits) and mass code (top 3). That's 16 bytes per star, 1.5 GiB for the full dump.
@@ -66,30 +76,45 @@ One pass over the stream feeds three outputs.
 ### Storage
 
 - Everything is built in `<data>/.building/`.
+- **Compression (Windows):** before the swap, `galaxy.sqlite` and the tiles are compressed with Windows' own LZX compression (`compact /c /exe:lzx`, the Windows Overlay Filter).
+  - Each file is stored compressed and read back transparently, a chunk at a time, so nothing that reads the files changes.
+  - The catalogue is only read after a build. Writing to a file would undo its compression, which never happens.
+  - It needs NTFS. If `compact` fails, the build keeps its files uncompressed, and `compression` in `ingest-stats.json` says why.
+  - Explorer's "Size on disk" shows the result. The CLI's `--no-compress` skips it.
 - When the build finishes, the current outputs are moved to `.replaced/`, the new ones are moved in, and `.replaced/` is deleted.
 - Any failure along the way puts the old outputs back, so a failed or cancelled build leaves existing data untouched.
 - Build figures are written to `ingest-stats.json`.
 
-| Output | Size |
-| --- | --- |
-| `galaxy.sqlite` | 8.7 GiB |
-| `tiles/` (8,607 files) | 1.0 GiB |
-| `density.png` + `coverage.png` | 3.5 MB |
+The sizes are from a full build (December 2026). Together the outputs take
+about 3.5 GiB on disk after LZX, against 9.7 GiB before the name order and
+compression.
+
+| Output | Size | On disk after LZX |
+| --- | --- | --- |
+| `galaxy.sqlite` | 6.0 GiB (6,427,017,216 bytes; it was 8.7 GiB with the name index) | 2.6 GiB (2.3 to 1) |
+| `tiles/` (8,607 files) | 1.0 GiB | 0.85 GiB (1.2 to 1) |
+| `density.png` + `coverage.png` | 3.5 MB | not compressed |
+
+The figures below haven't been measured on a full build since the name
+order. Those marked as estimates are scaled up from a build of the dump's
+first 4M systems.
 
 | Figure | Value |
 | --- | --- |
-| Time | 3.9 minutes: 2.5 downloading and parsing, 0.2 for tiles and density maps, 1.4 indexing |
-| Peak memory | 2.1 GiB (it was 3.0 GiB before points and boxels were packed) |
-| Peak disk use | 11.1 GiB: 9.7 GiB of new outputs, plus 1.4 GiB of SQLite sort files in the system temp folder |
+| Time | 3.9 minutes before the name order: 2.5 downloading and parsing, 0.2 for tiles and density maps, 1.4 indexing. The merge into name order (3 s per 4M systems here) replaces the name index. LZX compression then adds several minutes. |
+| Peak memory | about 2.6 GiB, estimated: the 2.1 GiB measured before, plus each row's new number (0.4 GiB) and a chunk of rows being sorted (about 0.2 GiB) |
+| Peak disk use | about 8.6 GiB, estimated, in the data folder while the runs are merged into the table (93 bytes a system on 4M systems), plus SQLite's sort files for the id64 index in the system temp folder. It was 11.1 GiB. |
 
 ### Checks before a build
 
 A build checks free space before it writes anything, and refuses with a
 message naming the drive, how much it needs and how much is free
 ([`space.rs`](../crates/ingest/src/space.rs)).
-- **New outputs:** the previous build's size plus 10%. Without a previous build, the dump size × 2.9, plus a 10% margin.
-- **SQLite sort files:** a quarter of the outputs, in the system temp folder. When that's on the same drive as the data folder, the drive needs room for both.
-- **Result:** for a full build on one drive, the check asks for about 13.5 GiB, against the 11.1 GiB measured.
+- **Data folder:** 95 bytes per system, the peak while the runs are merged, plus a 10% margin.
+  - The system count is the previous build's plus 5%.
+  - Without a previous build, it comes from the dump's size.
+- **SQLite sort files:** 16 bytes per system, about the id64 index's own size, in the system temp folder. When that's on the same drive as the data folder, the drive needs room for both.
+- **Result:** for a full build on one drive, the check asks for about 11.5 GiB.
 - **Where it runs:**
   - when a build or download is started, so the app can refuse straight away;
   - again inside the build, once the dump's size is known;
@@ -301,5 +326,5 @@ opened read-only for search and lookups.
 
 ## Limits
 
-- **Build memory:** 2.1 GiB at peak, almost all of it the 16-byte points (1.5 GiB) and the boxel table (0.6 GiB). Going lower means building the octree out of core: spilling points to disk and shuffling them there. That isn't done.
+- **Build memory:** about 2.6 GiB at peak, most of it the 16-byte points (1.5 GiB), the boxel table (0.6 GiB) and the rows' new numbers (0.4 GiB). Going lower means building the octree out of core: spilling points to disk and shuffling them there. That isn't done.
 - **Catalogue size:** the packed points allow up to 536M systems. A larger dump stops with an error naming the limit.

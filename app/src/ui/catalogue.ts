@@ -21,7 +21,8 @@ import { errorText, type Toasts } from "./toast";
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 
-const PHASES: BuildPhase[] = ["reading", "octree", "densityMaps", "indexing"];
+/** In the order a build runs them, matching the list in index.html ("compressing" only on Windows). */
+const PHASES: BuildPhase[] = ["reading", "densityMaps", "sorting", "octree", "indexing", "compressing"];
 
 const gb = (bytes: number) => (bytes / 2 ** 30).toFixed(2) + " GB";
 const millions = (n: number) => (n / 1e6).toFixed(1) + "M";
@@ -159,6 +160,9 @@ export class CatalogueUi {
       ];
       if (f > 0.02) parts.push(`about ${Math.max(1, Math.round((p.seconds * (1 - f)) / f / 60))} min to go`);
       $("build-detail").textContent = parts.join(" · ");
+    } else if (p.phase === "compressing") {
+      this.setBar(1, true);
+      $("build-detail").textContent = `Windows is compressing the files, which takes several minutes · ${clock(p.seconds)} elapsed`;
     } else {
       this.setBar(1, true);
       $("build-detail").textContent = `${millions(p.records)} systems read · ${clock(p.seconds)} elapsed`;

@@ -9,8 +9,9 @@ A desktop app (Tauri 2 + three.js) that renders every system in the EDSM
 catalogue as a level-of-detail point cloud over a generated galaxy glow, set
 against intergalactic space, with your commander's travel history read live
 from the game's journal files.
-It keeps its own copy of the catalogue (about 10 GB), built from EDSM's nightly
-dump on first run and rebuilt from Settings whenever you like.
+It keeps its own copy of the catalogue, built from EDSM's nightly dump on first
+run and rebuilt from Settings whenever you like. That's about 7 GB, which
+Windows then compresses to about 3.5 GB on an NTFS drive.
 
 ## Layout
 
@@ -50,8 +51,9 @@ Picard picked at random. It lifts once the opening view is drawn and the quote
 has had time to be read; a click or a key press lifts it sooner.
 
 On first run the app offers to **download and build** the catalogue (streams
-about 3.4 GB from EDSM, nothing kept but the result; about 10 GB of data;
-10–15 minutes), or to **use an existing build** folder. Later, Settings →
+about 3.4 GB from EDSM, nothing kept but the result; 10–15 minutes, plus
+several minutes while Windows compresses it), or to **use an existing build**
+folder. Later, Settings →
 "Rebuild from EDSM…" refreshes it in the background while the map stays usable.
 Once the catalogue, the map layers or the points of interest are over a week
 old, a reminder offers to update them (Settings → Updates turns it off). Builds check free disk
@@ -294,7 +296,9 @@ cargo run --release -p ingest -- --out data
 
 For a quick development dataset, `--limit 2000000` stops after the first 2M
 records. `--sphere x,y,z,radius` keeps only systems inside a sphere, and
-`--input file.json.gz` reads a local copy instead of downloading.
+`--input file.json.gz` reads a local copy instead of downloading. On Windows
+the finished catalogue is compressed with LZX (NTFS only); `--no-compress`
+skips that.
 
 `--populated` builds `populated.bin` for the map layers from Spansh instead
 (`--input` and `--limit` work there too):

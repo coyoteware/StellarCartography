@@ -233,38 +233,17 @@ fn row_to_system(r: &rusqlite::Row) -> rusqlite::Result<SystemInfo> {
 
 const SYSTEM_COLUMNS: &str = "id, id64, name, x32, y32, z32";
 
-/// Case-insensitive prefix search; an exact match is listed first.
+/// Case-insensitive prefix search; exact matches are listed first.
 #[tauri::command]
 fn search_systems(state: State<AppState>, query: String) -> CmdResult<Vec<SystemInfo>> {
-    // `%` and `_` are LIKE wildcards; system names don't use them.
-    let q: String = query.trim().chars().filter(|c| *c != '%' && *c != '_').collect();
+    let q = query.trim();
     if q.is_empty() {
         return Ok(Vec::new());
     }
     with_db(&state, Vec::new(), |db| {
-        let mut exact = db
-            .prepare_cached(&format!("SELECT {SYSTEM_COLUMNS} FROM systems WHERE name = ?1 LIMIT 5"))
-            .map_err(err)?
-            .query_map([&q], row_to_system)
-            .map_err(err)?
-            .collect::<Result<Vec<_>, _>>()
-            .map_err(err)?;
-        let prefix = db
-            .prepare_cached(&format!("SELECT {SYSTEM_COLUMNS} FROM systems WHERE name LIKE ?1 ORDER BY name LIMIT 20"))
-            .map_err(err)?
-            .query_map([format!("{q}%")], row_to_system)
-            .map_err(err)?
-            .collect::<Result<Vec<_>, _>>()
-            .map_err(err)?;
-        for s in prefix {
-            if exact.len() >= 20 {
-                break;
-            }
-            if !exact.iter().any(|e| e.rowid == s.rowid) {
-                exact.push(s);
-            }
-        }
-        Ok(exact)
+        let ids = ingest::catalogue::search(db, q, 20).map_err(err)?;
+        let mut stmt = db.prepare_cached(&format!("SELECT {SYSTEM_COLUMNS} FROM systems WHERE id = ?1")).map_err(err)?;
+        ids.into_iter().map(|id| stmt.query_row([id], row_to_system).map_err(err)).collect()
     })
 }
 

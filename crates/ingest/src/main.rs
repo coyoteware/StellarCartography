@@ -57,6 +57,10 @@ struct Args {
     /// Stop after reading this many records from the dump.
     #[arg(long)]
     limit: Option<u64>,
+    /// Leave the catalogue uncompressed. Otherwise, on Windows, it's
+    /// compressed with LZX once built (NTFS only; adds several minutes).
+    #[arg(long, conflicts_with_all = ["populated", "poi", "maps"])]
+    no_compress: bool,
 }
 
 fn main() -> Result<()> {
@@ -84,6 +88,7 @@ fn main() -> Result<()> {
         out: args.out,
         sphere: args.sphere.as_deref().map(ingest::parse_sphere).transpose()?,
         limit: args.limit,
+        compress: !args.no_compress,
     };
 
     let mut last_print = Instant::now();
@@ -109,9 +114,16 @@ fn main() -> Result<()> {
     )?;
     let stats = built.install()?;
     eprintln!(
-        "done in {:.0}s: {} systems ({} malformed, {} outside the octree), {} octree nodes, indexes {:.0}s",
-        stats.seconds_total, stats.systems_stored, stats.malformed, stats.outside_octree, stats.octree_nodes, stats.seconds_indexes
+        "done in {:.0}s: {} systems ({} malformed, {} outside the octree), {} octree nodes, name sort {:.0}s, id64 index {:.0}s",
+        stats.seconds_total,
+        stats.systems_stored,
+        stats.malformed,
+        stats.outside_octree,
+        stats.octree_nodes,
+        stats.seconds_sort,
+        stats.seconds_indexes
     );
+    eprintln!("compression: {} ({:.0}s)", stats.compression, stats.seconds_compress);
     eprintln!(
         "sqlite {}, tiles {}, density maps {}",
         human_bytes(stats.sqlite_bytes),

@@ -9,10 +9,17 @@
 //! to be kept on disk. Everything is written to a staging folder inside the
 //! output folder first; [`Built::install`] swaps it in once the whole build
 //! has succeeded, so a failed or cancelled build leaves the old data alone.
+//!
+//! The `systems` table is stored in name order ([`rows`]), so name search
+//! needs no index ([`catalogue`]), and on Windows the finished files are
+//! compressed with LZX ([`compress`]).
 
+pub mod catalogue;
+pub mod compress;
 mod density;
 pub mod poi;
 pub mod populated;
+mod rows;
 mod source;
 pub mod space;
 
@@ -24,6 +31,7 @@ use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
 use anyhow::{bail, Context, Result};
 use galaxy_core::octree::{self, BuildParams, Point};
+use rows::Row;
 use serde::{Deserialize, Serialize};
 
 pub const EDSM_URL: &str = "https://www.edsm.net/dump/systemsWithCoordinates.json.gz";
@@ -32,6 +40,8 @@ pub const USER_AGENT: &str = concat!("EDCD-StellarCartography-", env!("CARGO_PKG
 /// Files and folders a build produces, all swapped in together.
 const OUTPUTS: [&str; 4] = ["galaxy.sqlite", "tiles", "density.png", "coverage.png"];
 const STAGING: &str = ".building";
+/// Inside the staging folder: the sorted runs of rows, deleted once merged.
+const RUNS: &str = "runs";
 /// Where the previous build's outputs wait while a new build is swapped in.
 const REPLACED: &str = ".replaced";
 
@@ -50,24 +60,31 @@ pub struct Options {
     pub sphere: Option<([f32; 3], f32)>,
     /// Stop after reading this many records.
     pub limit: Option<u64>,
+    /// Compress the finished files with Windows' LZX compression (Windows only).
+    pub compress: bool,
 }
 
 impl Options {
     /// Stream the latest EDSM dump into `out`.
     pub fn edsm(out: impl Into<PathBuf>) -> Self {
-        Self { input: Input::Url(EDSM_URL.into()), tee: None, out: out.into(), sphere: None, limit: None }
+        Self { input: Input::Url(EDSM_URL.into()), tee: None, out: out.into(), sphere: None, limit: None, compress: true }
     }
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub enum Phase {
-    /// Downloading, decompressing and parsing the dump; rows go to SQLite as they arrive.
+    /// Downloading, decompressing and parsing the dump; rows are sorted by
+    /// name in chunks as they arrive.
     Reading,
-    Octree,
     DensityMaps,
-    /// Building the SQLite name and id64 indexes (no finer progress available).
+    /// Merging the sorted chunks into SQLite in name order.
+    Sorting,
+    Octree,
+    /// Building the SQLite id64 index (no finer progress available).
     Indexing,
+    /// Windows compressing the finished files (no finer progress available).
+    Compressing,
 }
 
 #[derive(Debug, Clone, Serialize)]
@@ -95,7 +112,12 @@ pub struct Stats {
     pub distinct_boxels: u64,
     pub octree_nodes: usize,
     pub seconds_stream: f64,
+    /// Merging the rows into name order.
+    pub seconds_sort: f64,
     pub seconds_indexes: f64,
+    pub seconds_compress: f64,
+    /// How the files were compressed: "LZX", or why they weren't.
+    pub compression: String,
     pub seconds_octree: f64,
     pub seconds_density: f64,
     pub seconds_total: f64,
@@ -171,14 +193,6 @@ struct Coords {
     z: f64,
 }
 
-struct Row {
-    rowid: u32,
-    id64: Option<u64>,
-    name: String,
-    /// Coordinates in 1/32 ly, the game's own precision.
-    pos32: [i64; 3],
-}
-
 const PROGRESS_EVERY: Duration = Duration::from_millis(250);
 
 /// Compressed bytes per record in EDSM's dump: 3,694,367,811 bytes for
@@ -189,7 +203,7 @@ const DUMP_BYTES_PER_RECORD: f64 = 37.2;
 /// for a denser dump), capped by `limit`. Sizing the points from the start,
 /// rather than letting the Vec double, keeps a 2 GB array from briefly
 /// needing 6 GB once the catalogue passes a power of two.
-fn expected_records(compressed: Option<u64>, limit: Option<u64>) -> usize {
+pub(crate) fn expected_records(compressed: Option<u64>, limit: Option<u64>) -> usize {
     let from_size = compressed.map(|b| (b as f64 / DUMP_BYTES_PER_RECORD * 1.03) as u64);
     let n = match (from_size, limit) {
         (Some(s), Some(l)) => s.min(l),
@@ -282,10 +296,11 @@ fn build_into(opts: &Options, staging: &Path, progress: &mut dyn FnMut(&Progress
 
     let sqlite = staging.join("galaxy.sqlite");
     let (tx, rx) = mpsc::sync_channel::<Vec<Row>>(16);
+    let (remap_tx, remap_rx) = mpsc::channel::<Vec<u32>>();
     let writer = {
-        let path = sqlite.clone();
+        let (path, runs) = (sqlite.clone(), staging.join(RUNS));
         let cancel = cancel.clone();
-        std::thread::spawn(move || write_sqlite(&path, rx, cancel))
+        std::thread::spawn(move || write_sqlite(&path, &runs, rx, remap_tx, cancel))
     };
 
     let expected = expected_records(info.total, opts.limit);
@@ -315,6 +330,14 @@ fn build_into(opts: &Options, staging: &Path, progress: &mut dyn FnMut(&Progress
                 continue;
             }
         };
+        let (Some(x32), Some(y32), Some(z32)) = (to32(rec.coords.x), to32(rec.coords.y), to32(rec.coords.z)) else {
+            stats.malformed += 1;
+            continue;
+        };
+        if rec.name.len() > usize::from(u16::MAX) {
+            stats.malformed += 1;
+            continue;
+        }
         let pos = [rec.coords.x as f32, rec.coords.y as f32, rec.coords.z as f32];
         if let Some((c, r)) = opts.sphere {
             let d2: f32 = (0..3).map(|i| (pos[i] - c[i]).powi(2)).sum();
@@ -339,15 +362,11 @@ fn build_into(opts: &Options, staging: &Path, progress: &mut dyn FnMut(&Progress
         } else {
             stats.outside_octree += 1;
         }
-        batch.push(Row {
-            rowid,
-            id64: rec.id64,
-            name: rec.name.into_owned(),
-            pos32: [to32(rec.coords.x), to32(rec.coords.y), to32(rec.coords.z)],
-        });
-        if batch.len() == batch.capacity() {
-            tx.send(std::mem::replace(&mut batch, Vec::with_capacity(10_000)))
-                .map_err(|_| anyhow::anyhow!("sqlite writer stopped"))?;
+        batch.push(Row { rowid, id64: rec.id64, name: rec.name.into_owned(), pos32: [x32, y32, z32] });
+        if batch.len() == batch.capacity() && tx.send(std::mem::replace(&mut batch, Vec::with_capacity(10_000))).is_err() {
+            // The writer stopped: its error says why.
+            drop(tx);
+            return Err(join_writer(writer).err().unwrap_or_else(|| anyhow::anyhow!("sqlite writer stopped")));
         }
         if last_report.elapsed() > PROGRESS_EVERY {
             last_report = Instant::now();
@@ -375,14 +394,7 @@ fn build_into(opts: &Options, staging: &Path, progress: &mut dyn FnMut(&Progress
         bail!("no systems read");
     }
 
-    // The SQLite thread builds its indexes while the octree is built here.
-    report(Phase::Octree, stats.records_read);
-    let t = Instant::now();
-    let index = octree::build(&mut points, &staging.join("tiles"), BuildParams::default())?;
-    stats.octree_nodes = index.nodes.len();
-    stats.seconds_octree = t.elapsed().as_secs_f64();
-    drop(points);
-
+    // The SQLite thread merges the rows into name order meanwhile.
     report(Phase::DensityMaps, stats.records_read);
     let t = Instant::now();
     stats.distinct_boxels = density.boxels() as u64;
@@ -390,8 +402,26 @@ fn build_into(opts: &Options, staging: &Path, progress: &mut dyn FnMut(&Progress
     stats.seconds_density = t.elapsed().as_secs_f64();
     drop(density);
 
+    // The tiles name each star by its row, so they wait for the new numbering.
+    report(Phase::Sorting, stats.records_read);
+    let Ok(remap) = remap_rx.recv() else {
+        return Err(join_writer(writer).err().unwrap_or_else(|| anyhow::anyhow!("sqlite writer stopped")));
+    };
+    for p in &mut points {
+        *p = Point::new(p.pos, remap[p.rowid() as usize], p.mass_code());
+    }
+    drop(remap);
+
+    // The SQLite thread builds the id64 index while the octree is built here.
+    report(Phase::Octree, stats.records_read);
+    let t = Instant::now();
+    let index = octree::build(&mut points, &staging.join("tiles"), BuildParams::default())?;
+    stats.octree_nodes = index.nodes.len();
+    stats.seconds_octree = t.elapsed().as_secs_f64();
+    drop(points);
+
     report(Phase::Indexing, stats.records_read);
-    stats.seconds_indexes = writer.join().map_err(|_| anyhow::anyhow!("sqlite writer panicked"))??;
+    (stats.seconds_sort, stats.seconds_indexes) = join_writer(writer)?;
     stats.built_at = unix_now();
     finish_sqlite(&sqlite, &stats)?;
 
@@ -402,16 +432,33 @@ fn build_into(opts: &Options, staging: &Path, progress: &mut dyn FnMut(&Progress
         .filter_map(|f| std::fs::metadata(staging.join(f)).ok())
         .map(|m| m.len())
         .sum();
+
+    stats.compression = if opts.compress {
+        report(Phase::Compressing, stats.records_read);
+        let t = Instant::now();
+        let outcome = compress::compress(staging, &cancel)?;
+        stats.seconds_compress = t.elapsed().as_secs_f64();
+        outcome.describe()
+    } else {
+        compress::Outcome::Skipped("not asked for".into()).describe()
+    };
     stats.seconds_total = started.elapsed().as_secs_f64();
     Ok(stats)
+}
+
+fn join_writer(writer: std::thread::JoinHandle<Result<(f64, f64)>>) -> Result<(f64, f64)> {
+    writer.join().map_err(|_| anyhow::anyhow!("sqlite writer panicked"))?
 }
 
 fn unix_now() -> u64 {
     SystemTime::now().duration_since(UNIX_EPOCH).map_or(0, |d| d.as_secs())
 }
 
-fn to32(v: f64) -> i64 {
-    (v * 32.0).round() as i64
+/// A coordinate in 1/32 ly, or `None` when it's too far out to be real (over
+/// 67 million ly).
+fn to32(v: f64) -> Option<i32> {
+    let v = (v * 32.0).round();
+    (v.is_finite() && v.abs() <= f64::from(i32::MAX)).then_some(v as i32)
 }
 
 pub fn parse_sphere(s: &str) -> Result<([f32; 3], f32)> {
@@ -422,15 +469,34 @@ pub fn parse_sphere(s: &str) -> Result<([f32; 3], f32)> {
     }
 }
 
-/// Runs on its own thread: inserts every batch, then builds the indexes.
-/// Returns the seconds spent building indexes.
-fn write_sqlite(path: &Path, rx: mpsc::Receiver<Vec<Row>>, cancel: Arc<AtomicBool>) -> Result<f64> {
+/// Runs on its own thread: sorts the rows into runs as they arrive, merges
+/// them into the table in name order, hands back the new row numbering, then
+/// builds the id64 index. Returns the seconds spent merging and indexing.
+fn write_sqlite(
+    path: &Path,
+    runs_dir: &Path,
+    rx: mpsc::Receiver<Vec<Row>>,
+    remap_tx: mpsc::Sender<Vec<u32>>,
+    cancel: Arc<AtomicBool>,
+) -> Result<(f64, f64)> {
+    let mut runs = rows::RunWriter::new(runs_dir)?;
+    for batch in rx {
+        for row in batch {
+            runs.push(row)?;
+        }
+    }
+    if cancel.load(Ordering::Relaxed) {
+        bail!("cancelled");
+    }
+    let t = Instant::now();
+    let runs = runs.finish()?;
+
     let mut db = rusqlite::Connection::open(path)?;
-    // Index builds dominate the ingest. `threads` lets SQLite's sorter sort
-    // and merge its runs in parallel. Leave the page cache small (it sets the
-    // run size, and big runs sort on one thread) and keep the sorter's temp
-    // files on disk: on 10M systems this took the indexes from 27 s to 4 s,
-    // and `temp_store = MEMORY` alone made them 4x slower.
+    // The id64 index build dominates what's left. `threads` lets SQLite's
+    // sorter sort and merge its runs in parallel. Leave the page cache small
+    // (it sets the run size, and big runs sort on one thread) and keep the
+    // sorter's temp files on disk: on 10M systems this took the indexes from
+    // 27 s to 4 s, and `temp_store = MEMORY` alone made them 4x slower.
     let threads = std::thread::available_parallelism().map_or(4, |n| n.get().min(8));
     db.execute_batch(&format!(
         "PRAGMA journal_mode = OFF;
@@ -447,29 +513,19 @@ fn write_sqlite(path: &Path, rx: mpsc::Receiver<Vec<Row>>, cancel: Arc<AtomicBoo
          );
          CREATE TABLE meta (key TEXT PRIMARY KEY, value TEXT);"
     ))?;
-    let txn = db.transaction()?;
-    {
-        let mut insert = txn.prepare("INSERT INTO systems (id, id64, name, x32, y32, z32) VALUES (?1, ?2, ?3, ?4, ?5, ?6)")?;
-        for batch in rx {
-            for r in batch {
-                insert.execute(rusqlite::params![r.rowid, r.id64.map(|v| v as i64), r.name, r.pos32[0], r.pos32[1], r.pos32[2]])?;
-            }
-        }
+    let remap = runs.merge_into(&mut db, &cancel)?;
+    let seconds_sort = t.elapsed().as_secs_f64();
+    if remap_tx.send(remap).is_err() {
+        bail!("the build stopped");
     }
-    txn.commit()?;
-    if cancel.load(Ordering::Relaxed) {
-        bail!("cancelled");
-    }
+
     let t = Instant::now();
     // Returning true from the handler interrupts a running statement.
     let interrupt = cancel.clone();
     db.progress_handler(100_000, Some(move || interrupt.load(Ordering::Relaxed)));
-    db.execute_batch(
-        "CREATE INDEX systems_name ON systems (name);
-         CREATE INDEX systems_id64 ON systems (id64);",
-    )
-    .map_err(|e| if cancel.load(Ordering::Relaxed) { anyhow::anyhow!("cancelled") } else { e.into() })?;
-    Ok(t.elapsed().as_secs_f64())
+    db.execute_batch("CREATE INDEX systems_id64 ON systems (id64);")
+        .map_err(|e| if cancel.load(Ordering::Relaxed) { anyhow::anyhow!("cancelled") } else { e.into() })?;
+    Ok((seconds_sort, t.elapsed().as_secs_f64()))
 }
 
 fn finish_sqlite(path: &Path, stats: &Stats) -> Result<()> {
@@ -480,6 +536,7 @@ fn finish_sqlite(path: &Path, stats: &Stats) -> Result<()> {
     put.execute(["systems", &stats.systems_stored.to_string()])?;
     put.execute(["built_at", &stats.built_at.to_string()])?;
     put.execute(["coordinate_scale", "32"])?;
+    put.execute([catalogue::ROW_ORDER_KEY, catalogue::ROW_ORDER_NAME])?;
     Ok(())
 }
 
@@ -518,10 +575,13 @@ mod tests {
         gz.finish().unwrap();
     }
 
-    const SYSTEMS: [(&str, u64, [f64; 3]); 3] = [
+    const SYSTEMS: [(&str, u64, [f64; 3]); 6] = [
         ("Sol", 10477373803, [0.0, 0.0, 0.0]),
         ("Sagittarius A*", 20578934, [25.21875, -20.90625, 25899.96875]),
         ("Colonia", 3238296097059, [-9530.5, -910.28125, 19808.125]),
+        ("4 Sextantis", 663329196387, [87.25, 96.84375, -65.0]),
+        ("Synuefue QA-D a12-1", 22776748329056, [-1701.375, -25.8125, -944.0]),
+        ("Col 359 Sector QV-Q b49-1", 2864073025409, [-441.59375, 258.0625, 1175.3125]),
     ];
 
     #[test]
@@ -534,11 +594,13 @@ mod tests {
         std::fs::write(out.join("tiles").join("stale.bin"), b"old").unwrap();
         std::fs::write(out.join("galaxy.sqlite"), b"old").unwrap();
 
-        let opts = Options { input: Input::File(dump), tee: None, out: out.clone(), sphere: None, limit: None };
+        let opts = Options { input: Input::File(dump), tee: None, out: out.clone(), sphere: None, limit: None, compress: false };
         let mut phases = Vec::new();
         let built = build(&opts, &mut |p| phases.push(p.phase), Arc::new(AtomicBool::new(false))).unwrap();
-        assert_eq!(built.stats.systems_stored, 3);
-        assert!(phases.contains(&Phase::Indexing));
+        assert_eq!(built.stats.systems_stored, 6);
+        assert!(phases.contains(&Phase::Sorting) && phases.contains(&Phase::Indexing));
+        assert!(!phases.contains(&Phase::Compressing));
+        assert!(!out.join(STAGING).join(RUNS).exists(), "runs are deleted once merged");
         // Nothing is replaced until install.
         assert_eq!(std::fs::read(out.join("galaxy.sqlite")).unwrap(), b"old");
         built.install().unwrap();
@@ -553,11 +615,41 @@ mod tests {
         assert_eq!(x32, -9530 * 32 - 16);
         let built_at: String = db.query_row("SELECT value FROM meta WHERE key = 'built_at'", [], |r| r.get(0)).unwrap();
         assert!(built_at.parse::<u64>().unwrap() > 1_700_000_000);
+
+        // Rows are numbered in name order, with no name index.
+        let names: Vec<String> =
+            db.prepare("SELECT name FROM systems ORDER BY id").unwrap().query_map([], |r| r.get(0)).unwrap().map(Result::unwrap).collect();
+        assert_eq!(names, ["4 Sextantis", "Col 359 Sector QV-Q b49-1", "Colonia", "Sagittarius A*", "Sol", "Synuefue QA-D a12-1"]);
+        let indexes: Vec<String> = db
+            .prepare("SELECT name FROM sqlite_schema WHERE type = 'index' AND tbl_name = 'systems'")
+            .unwrap()
+            .query_map([], |r| r.get(0))
+            .unwrap()
+            .map(Result::unwrap)
+            .collect();
+        assert_eq!(indexes, ["systems_id64"]);
+        assert!(catalogue::is_name_ordered(&db).unwrap());
+        let found = catalogue::search(&db, "co", 20).unwrap();
+        assert_eq!(found, [2, 3]);
+
+        // Every star in the tiles names its own row: the tiles were renumbered with the table.
+        let index: octree::OctreeIndex = serde_json::from_slice(&std::fs::read(out.join("tiles").join("index.json")).unwrap()).unwrap();
+        let mut seen = 0;
+        for node in &index.nodes {
+            let tile = octree::read_tile(&out.join("tiles").join(format!("{}.bin", node.key))).unwrap();
+            for p in &tile.points {
+                let (x32, z32): (i64, i64) =
+                    db.query_row("SELECT x32, z32 FROM systems WHERE id = ?1", [p.rowid()], |r| Ok((r.get(0)?, r.get(1)?))).unwrap();
+                assert!((x32 as f32 / 32.0 - p.pos[0]).abs() < 1.0 && (z32 as f32 / 32.0 - p.pos[2]).abs() < 1.0, "row {}", p.rowid());
+                seen += 1;
+            }
+        }
+        assert_eq!(seen, 6);
         drop(db);
 
         // The maps can be drawn again from the database alone.
         std::fs::remove_file(out.join("density.png")).unwrap();
-        assert_eq!(rebuild_maps(&out).unwrap().systems, 3);
+        assert_eq!(rebuild_maps(&out).unwrap().systems, 6);
         assert!(out.join("density.png").is_file());
         assert!(out.join("coverage.png").is_file());
         assert!(!out.join(".maps").exists());
@@ -582,7 +674,7 @@ mod tests {
         std::fs::create_dir_all(&out).unwrap();
         std::fs::write(out.join("galaxy.sqlite"), b"old").unwrap();
 
-        let opts = Options { input: Input::File(dump), tee: None, out: out.clone(), sphere: None, limit: None };
+        let opts = Options { input: Input::File(dump), tee: None, out: out.clone(), sphere: None, limit: None, compress: false };
         let result = build(&opts, &mut |_| {}, Arc::new(AtomicBool::new(true)));
         assert!(result.is_err());
         assert!(!out.join(STAGING).exists());
