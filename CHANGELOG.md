@@ -18,6 +18,10 @@
   system's part of the galaxy: one sky per band of distance from the core
   and of the core's height in the sky, with the core in its real direction.
   Opening the map keeps the galaxy map's heading.
+- **Move the System pane.** Drag the System pane's top bar to put it
+  anywhere on the map; double-click the bar to put it back under the layers.
+  It stays where you left it after a restart, and inside the window when the
+  window is resized.
 
 ### Changed
 - **A smaller catalogue.** Systems are now stored in name order, so name
@@ -29,6 +33,9 @@
   A build also needs less free space (about 11.5 GB, down from 13.5).
   Existing catalogues keep working as they are; rebuild (Settings → Rebuild
   from EDSM) to get the smaller one.
+- **Short windows.** The Layers panel's layers no longer spill out under the
+  System pane when the window is short. The System pane gives up its room
+  first and scrolls, and if that's not enough the Layers panel scrolls too.
 
 ## 0.3.0 (2026-11-15)
 

@@ -73,8 +73,10 @@
         </div>
       </div>
 
-      <!-- The elbow frame hides itself while the panel inside is hidden. -->
+      <!-- The elbow frame hides itself while the panel inside is hidden. Its top
+           bar moves it (ui/movable.ts). -->
       <div id="info-frame">
+        <div id="info-grip" class="elbow-grip" title="Drag to move · double-click to put back"></div>
         <span class="elbow-title">System</span>
         <div class="panel" id="info-panel" tabindex="-1" hidden></div>
       </div>

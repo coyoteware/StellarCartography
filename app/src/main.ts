@@ -49,6 +49,7 @@ import { CatalogueUi } from "./ui/catalogue";
 import { Hud } from "./ui/hud";
 import { SystemPanel } from "./ui/details";
 import { KeysCard } from "./ui/keys";
+import { makeMovable } from "./ui/movable";
 import { OverlayUi } from "./ui/overlay";
 import { PlacesUi, describePoi } from "./ui/places";
 import { Reminders } from "./ui/reminders";
@@ -148,6 +149,7 @@ const systemPanel = new SystemPanel($("info-panel"), {
   mapShown: () => systemMapUi.active,
   onRefresh: () => systemMapUi.refresh(),
 });
+makeMovable($("info-frame"), $("info-grip"), "infoFrame.placement");
 
 // --- System map --------------------------------------------------------------
 

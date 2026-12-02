@@ -604,10 +604,14 @@ ul.friends-list {
   pointer-events: auto;
 }
 
+/* Gives way to the system details below first (see #info-frame), and scrolls
+   rather than spilling under them once the window is too short for it. */
 #layers-panel {
   --tone: var(--lcars-lilac);
   width: 250px;
   min-height: 0;
+  max-height: 100%;
+  overflow-y: auto;
   flex: 0 1 auto;
   display: flex;
   flex-direction: column;
@@ -632,10 +636,12 @@ ul.friends-list {
   padding-left: var(--space-6);
 }
 
-/* The galaxy's layers, or the system map's while it's open. */
+/* The galaxy's layers, or the system map's while it's open. Kept whole when
+   the window is short: #layers-panel scrolls instead, since squeezed they'd
+   lay their parts over each other. */
 #layers-galaxy,
 #layers-system {
-  min-height: 0;
+  flex-shrink: 0;
   display: flex;
   flex-direction: column;
   gap: var(--space-1);
@@ -644,7 +650,6 @@ ul.friends-list {
 /* --- Overlay layers: picker and legend ------------------------------------ */
 
 #overlay {
-  min-height: 0;
   display: flex;
   flex-direction: column;
   margin-top: var(--space-2);
@@ -669,7 +674,6 @@ ul.friends-list {
 }
 
 #overlay-body {
-  min-height: 0;
   max-height: 46vh;
   overflow-y: auto;
   display: flex;
@@ -834,11 +838,12 @@ ul.faction-results {
 
 /* --- System details: the screen's one elbow --------------------------------- */
 
+/* In a short window it shrinks well before the layers do: its content scrolls. */
 #info-frame {
   position: relative;
   width: 360px;
   min-height: 0;
-  flex: 0 1 auto;
+  flex: 0 4 auto;
   display: flex;
   flex-direction: column;
   border-left: var(--space-2) solid var(--accent);
@@ -853,6 +858,28 @@ ul.faction-results {
   display: none;
 }
 
+/* Dragged off the column: ui/movable.ts sets where, and how tall it may be. */
+#info-frame.floating {
+  position: fixed;
+}
+
+/* The top bar, elbow included, is the handle that moves the frame. */
+.elbow-grip {
+  position: absolute;
+  top: calc(-1 * var(--space-4));
+  left: calc(-1 * var(--space-2));
+  right: 0;
+  height: var(--space-4);
+  cursor: grab;
+  touch-action: none;
+}
+
+#info-frame.dragging,
+#info-frame.dragging .elbow-grip {
+  cursor: grabbing;
+  user-select: none;
+}
+
 /* The title sits in a black gap cut out of the bar. */
 .elbow-title {
   position: absolute;
@@ -865,6 +892,8 @@ ul.faction-results {
   letter-spacing: var(--label-tracking);
   text-transform: uppercase;
   color: var(--accent);
+  /* Part of the handle underneath. */
+  pointer-events: none;
 }
 
 #info-panel {

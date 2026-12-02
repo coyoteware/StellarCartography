@@ -220,6 +220,10 @@ in `%LOCALAPPDATA%\io.github.stellarcartography.viewer\details-cache.sqlite`.
 Settings → System details switches the online source, or turns lookups off
 (journal only).
 
+The panel sits under the layers on the right. Drag its top bar to move it
+anywhere on the map, and double-click the bar to put it back. Where you leave
+it is remembered.
+
 ## System map
 
 **System map** in a system's details (or M) swaps the galaxy for an orrery
