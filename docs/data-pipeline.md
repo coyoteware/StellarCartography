@@ -85,24 +85,25 @@ One pass over the stream feeds three outputs.
 - Any failure along the way puts the old outputs back, so a failed or cancelled build leaves existing data untouched.
 - Build figures are written to `ingest-stats.json`.
 
-The sizes below are scaled up from a build of the dump's first 4M systems
-(December 2026), which came to 92 bytes a system in the old layout against 94
-for the full dump. They haven't been measured on a full build yet, except
-LZX's ratio on `galaxy.sqlite`: 2.3 to 1 on a full build (December 2026),
-close to the 2.4 to 1 that LZMA in 32 KB chunks predicted. The tiles' LZX
-figure is still that prediction.
+The sizes are from a full build (December 2026). Together the outputs take
+about 3.5 GiB on disk after LZX, against 9.7 GiB before the name order and
+compression.
 
-| Output | Size |
-| --- | --- |
-| `galaxy.sqlite` | about 6.0 GiB (63 bytes a system; it was 8.7 GiB with the name index); about 2.6 GiB on disk after LZX (2.3 to 1) |
-| `tiles/` (8,607 files) | 1.0 GiB; about 0.9 GiB on disk after LZX |
-| `density.png` + `coverage.png` | 3.5 MB |
+| Output | Size | On disk after LZX |
+| --- | --- | --- |
+| `galaxy.sqlite` | 6.0 GiB (6,427,017,216 bytes; it was 8.7 GiB with the name index) | 2.6 GiB (2.3 to 1) |
+| `tiles/` (8,607 files) | 1.0 GiB | 0.85 GiB (1.2 to 1) |
+| `density.png` + `coverage.png` | 3.5 MB | not compressed |
+
+The figures below haven't been measured on a full build since the name
+order. Those marked as estimates are scaled up from a build of the dump's
+first 4M systems.
 
 | Figure | Value |
 | --- | --- |
 | Time | 3.9 minutes before the name order: 2.5 downloading and parsing, 0.2 for tiles and density maps, 1.4 indexing. The merge into name order (3 s per 4M systems here) replaces the name index. LZX compression then adds several minutes. |
-| Peak memory | about 2.6 GiB: the 2.1 GiB measured before, plus each row's new number (0.4 GiB) and a chunk of rows being sorted (about 0.2 GiB) |
-| Peak disk use | about 8.6 GiB in the data folder while the runs are merged into the table (93 bytes a system measured), plus SQLite's sort files for the id64 index in the system temp folder. It was 11.1 GiB. |
+| Peak memory | about 2.6 GiB, estimated: the 2.1 GiB measured before, plus each row's new number (0.4 GiB) and a chunk of rows being sorted (about 0.2 GiB) |
+| Peak disk use | about 8.6 GiB, estimated, in the data folder while the runs are merged into the table (93 bytes a system on 4M systems), plus SQLite's sort files for the id64 index in the system temp folder. It was 11.1 GiB. |
 
 ### Checks before a build
 

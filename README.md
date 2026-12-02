@@ -11,7 +11,7 @@ against intergalactic space, with your commander's travel history read live
 from the game's journal files.
 It keeps its own copy of the catalogue, built from EDSM's nightly dump on first
 run and rebuilt from Settings whenever you like. That's about 7 GB, which
-Windows then compresses to about 3.5 GB (estimated) on an NTFS drive.
+Windows then compresses to about 3.5 GB on an NTFS drive.
 
 ## Layout
 

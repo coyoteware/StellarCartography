@@ -24,7 +24,7 @@
   search needs no index of its own. That makes `galaxy.sqlite` about a third
   smaller (about 6 GB instead of 8.7) and search faster. On Windows the build
   then compresses the catalogue with Windows' own LZX compression, which
-  should take it to about 3.5 GB on disk. Compression adds several minutes to
+  takes it to about 3.5 GB on disk (it was 9.7). Compression adds several minutes to
   a build and needs an NTFS drive; elsewhere the files stay uncompressed.
   A build also needs less free space (about 11.5 GB, down from 13.5).
   Existing catalogues keep working as they are; rebuild (Settings → Rebuild
