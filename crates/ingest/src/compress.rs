@@ -4,8 +4,8 @@
 //! Windows applies with `compact /exe` (the Windows Overlay Filter): each
 //! file is stored compressed and read back transparently, a chunk at a time,
 //! so SQLite and the tile reader need no changes. LZX, its strongest
-//! algorithm, should take `galaxy.sqlite` to about 40% of its size (LZMA in
-//! 32 KB chunks, standing in for it, did). It is slow to compress, but that
+//! algorithm, took a full build's `galaxy.sqlite` to 43% of its size (2.3 to
+//! 1, December 2026). It is slow to compress, but that
 //! happens once per build, in the staging folder before the swap, so nothing
 //! has the files open. Writing to a file would undo its
 //! compression, which a catalogue never does.

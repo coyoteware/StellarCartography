@@ -87,12 +87,14 @@ One pass over the stream feeds three outputs.
 
 The sizes below are scaled up from a build of the dump's first 4M systems
 (December 2026), which came to 92 bytes a system in the old layout against 94
-for the full dump. They haven't been measured on a full build yet. The LZX
-figures are estimates too: LZMA in 32 KB chunks stood in for LZX.
+for the full dump. They haven't been measured on a full build yet, except
+LZX's ratio on `galaxy.sqlite`: 2.3 to 1 on a full build (December 2026),
+close to the 2.4 to 1 that LZMA in 32 KB chunks predicted. The tiles' LZX
+figure is still that prediction.
 
 | Output | Size |
 | --- | --- |
-| `galaxy.sqlite` | about 6.0 GiB (63 bytes a system; it was 8.7 GiB with the name index); about 2.4 GiB on disk after LZX |
+| `galaxy.sqlite` | about 6.0 GiB (63 bytes a system; it was 8.7 GiB with the name index); about 2.6 GiB on disk after LZX (2.3 to 1) |
 | `tiles/` (8,607 files) | 1.0 GiB; about 0.9 GiB on disk after LZX |
 | `density.png` + `coverage.png` | 3.5 MB |
 
