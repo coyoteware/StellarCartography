@@ -136,6 +136,33 @@ mod imp {
             Err(e) => Ok(Outcome::Failed(format!("can't check galaxy.sqlite: {e}"))),
         }
     }
+
+    #[cfg(test)]
+    mod tests {
+        use super::*;
+
+        #[test]
+        fn compresses_a_build_folder_and_it_reads_back_the_same() {
+            let dir = tempfile::tempdir().unwrap();
+            let text: Vec<u8> = (0..200_000u32).flat_map(|i| format!("Col 285 Sector AA-A a{}-{i}\n", i % 97).into_bytes()).collect();
+            std::fs::write(dir.path().join("galaxy.sqlite"), &text).unwrap();
+            std::fs::create_dir(dir.path().join("tiles")).unwrap();
+            for i in 0..3 {
+                std::fs::write(dir.path().join("tiles").join(format!("r{i}.bin")), &text[..100_000]).unwrap();
+            }
+            let outcome = compress(dir.path(), &AtomicBool::new(false)).unwrap();
+            let attributes = std::fs::metadata(dir.path().join("galaxy.sqlite")).unwrap().file_attributes();
+            let query = Command::new(compact_exe()).args(["/q", "galaxy.sqlite"]).current_dir(dir.path()).output().unwrap();
+            assert_eq!(
+                outcome,
+                Outcome::Compressed,
+                "attributes {attributes:#x}; `compact /q` exited {} and said: {}",
+                query.status,
+                String::from_utf8_lossy(&query.stdout).trim()
+            );
+            assert_eq!(std::fs::read(dir.path().join("galaxy.sqlite")).unwrap(), text);
+        }
+    }
 }
 
 #[cfg(not(windows))]
