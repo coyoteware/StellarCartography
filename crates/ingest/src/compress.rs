@@ -53,7 +53,7 @@ pub fn compress(dir: &Path, cancel: &AtomicBool) -> Result<Outcome> {
 #[cfg(windows)]
 mod imp {
     use std::io::{BufRead, BufReader};
-    use std::os::windows::fs::MetadataExt;
+    use std::os::windows::ffi::OsStrExt;
     use std::os::windows::process::CommandExt;
     use std::path::{Path, PathBuf};
     use std::process::{Command, Stdio};
@@ -66,7 +66,37 @@ mod imp {
 
     /// No console window flashing up behind the app.
     const CREATE_NO_WINDOW: u32 = 0x0800_0000;
-    const FILE_ATTRIBUTE_REPARSE_POINT: u32 = 0x400;
+
+    // wofapi.h
+    const WOF_PROVIDER_FILE: u32 = 2;
+    const FILE_PROVIDER_COMPRESSION_LZX: u32 = 1;
+
+    #[link(name = "wofutil", kind = "raw-dylib")]
+    extern "system" {
+        /// Whether a file is backed by the Windows Overlay Filter, and how.
+        /// For the file provider, `info` starts with FILE_PROVIDER_EXTERNAL_INFO_V1
+        /// (version, algorithm, flags). Returns an HRESULT.
+        fn WofIsExternalFile(path: *const u16, is_external: *mut i32, provider: *mut u32, info: *mut u32, length: *mut u32) -> i32;
+    }
+
+    /// The algorithm Windows compressed `path` with, or `None` if it isn't
+    /// compressed this way. The file's attributes don't say: the filter hides
+    /// the reparse point it keeps the compressed data behind.
+    fn wof_algorithm(path: &Path) -> std::result::Result<Option<u32>, String> {
+        let absolute = std::path::absolute(path).map_err(|e| e.to_string())?;
+        let wide: Vec<u16> = absolute.as_os_str().encode_wide().chain([0]).collect();
+        let (mut external, mut provider) = (0i32, 0u32);
+        // Room for any provider's info (the WIM provider's is 32 bytes).
+        let mut info = [0u32; 16];
+        let mut length = std::mem::size_of_val(&info) as u32;
+        // SAFETY: a NUL-terminated path and out-pointers to locals that outlive
+        // the call, with `length` giving `info`'s size.
+        let hr = unsafe { WofIsExternalFile(wide.as_ptr(), &mut external, &mut provider, info.as_mut_ptr(), &mut length) };
+        if hr < 0 {
+            return Err(format!("error {:#010x}", hr as u32));
+        }
+        Ok((external != 0 && provider == WOF_PROVIDER_FILE).then_some(info[1]))
+    }
 
     /// `compact.exe` from the Windows folder, not whatever is first on PATH.
     fn compact_exe() -> PathBuf {
@@ -127,13 +157,12 @@ mod imp {
                 return Ok(Outcome::Failed(format!("compact.exe on {pattern}: {detail}")));
             }
         }
-        // Don't take the exit code's word for it: a file Windows compresses
-        // this way becomes a reparse point.
-        let db = dir.join(TARGETS[0].1);
-        match std::fs::metadata(&db) {
-            Ok(m) if m.file_attributes() & FILE_ATTRIBUTE_REPARSE_POINT != 0 => Ok(Outcome::Compressed),
-            Ok(_) => Ok(Outcome::Failed("compact.exe finished, but galaxy.sqlite isn't compressed".into())),
-            Err(e) => Ok(Outcome::Failed(format!("can't check galaxy.sqlite: {e}"))),
+        // Don't take the exit code's word for it: ask Windows how the database is stored.
+        match wof_algorithm(&dir.join(TARGETS[0].1)) {
+            Ok(Some(FILE_PROVIDER_COMPRESSION_LZX)) => Ok(Outcome::Compressed),
+            Ok(Some(other)) => Ok(Outcome::Failed(format!("galaxy.sqlite was compressed with algorithm {other}, not LZX"))),
+            Ok(None) => Ok(Outcome::Failed("compact.exe finished, but galaxy.sqlite isn't compressed".into())),
+            Err(e) => Ok(Outcome::Failed(format!("can't check galaxy.sqlite's compression: {e}"))),
         }
     }
 
@@ -150,16 +179,18 @@ mod imp {
             for i in 0..3 {
                 std::fs::write(dir.path().join("tiles").join(format!("r{i}.bin")), &text[..100_000]).unwrap();
             }
+            assert_eq!(wof_algorithm(&dir.path().join("galaxy.sqlite")), Ok(None), "not compressed yet");
             let outcome = compress(dir.path(), &AtomicBool::new(false)).unwrap();
-            let attributes = std::fs::metadata(dir.path().join("galaxy.sqlite")).unwrap().file_attributes();
             let query = Command::new(compact_exe()).args(["/q", "galaxy.sqlite"]).current_dir(dir.path()).output().unwrap();
             assert_eq!(
                 outcome,
                 Outcome::Compressed,
-                "attributes {attributes:#x}; `compact /q` exited {} and said: {}",
+                "`compact /q` exited {} and said: {}",
                 query.status,
                 String::from_utf8_lossy(&query.stdout).trim()
             );
+            let tile = dir.path().join("tiles").join("r0.bin");
+            assert_eq!(wof_algorithm(&tile), Ok(Some(FILE_PROVIDER_COMPRESSION_LZX)), "tiles are compressed too");
             assert_eq!(std::fs::read(dir.path().join("galaxy.sqlite")).unwrap(), text);
         }
     }
