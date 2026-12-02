@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.4.0 (2026-12-01)
 
 ### New
 - **System map.** "System map" in a system's details (or M) swaps the galaxy
