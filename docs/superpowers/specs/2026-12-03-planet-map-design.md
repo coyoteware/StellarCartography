@@ -1,6 +1,6 @@
 # Planet map: design
 
-Date: 2026-12-03. Status: draft, awaiting approval.
+Date: 2026-12-03. Status: approved 2026-12-03.
 
 ## Intent
 
@@ -140,8 +140,10 @@ can reverse it.
 - A new `galaxy_core::status` module parses `Status.json` into
   `SurfacePosition { timestamp, body, latitude, longitude, altitude_m,
   heading, planet_radius_m, state }`, where `state` is `landed`, `srv`,
-  `foot` or `flying`, from the flags. No `HasLatLong`, or no
-  latitude/longitude: no position. Unit-tested on sample files.
+  `foot` or `flying`, from the flags. No `Latitude`, `Longitude` or
+  `BodyName`: no position. The `HasLatLong` flag isn't required: on foot
+  the game may leave the ship's flags clear while still giving
+  coordinates. Unit-tested on sample files.
 - **Whose and where**, decided in Rust so it's tested: `Status.json`
   belongs to whoever is playing, the journal's current commander (the
   reader's latest `Commander` event). The position is given that
