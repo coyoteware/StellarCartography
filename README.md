@@ -90,6 +90,7 @@ every row.
 | Search | / or Ctrl+F |
 | Places open/closed | P |
 | System map / galaxy map | M |
+| Planet map / system map (on the system map) | B |
 | Settings | Ctrl+, |
 | The list of keys | F1 or Shift+/ |
 
@@ -282,6 +283,48 @@ against Spansh's recorded arrival distances across 11 systems and 261
 bodies, the worst was 0.028 ls out; the tests hold five of those systems to
 within 0.05 ls.
 
+## Planet map
+
+From the system map, any planet or moon opens as a globe: **Planet map** in
+the details pane (for the anchor, or the body a surface station stands on),
+the small globe button on a planet or moon's row in the Bodies list, or B.
+**System map**, B or Esc goes back to the system map as you left it; Esc
+again goes on to the galaxy, and M goes straight there.
+
+The globe is plain: the body's colour from the system map, a grid every 30°
+(the equator and the 0° meridian brighter) and N and S at the poles. There's
+no geography yet, no terrain or craters. Surface facilities sit at their
+latitude and longitude, as squares for ports and outposts, smaller squares
+for settlements and an outlined square for construction sites; the label and
+the list name the kind. What's on the far side is hidden and can't be
+picked.
+
+Distances and bearings are measured over the surface from an anchor, as the
+game's compass reads them: 0° north, 90° east. Hover a facility for its
+kind, the great-circle distance and bearing from the anchor and its
+coordinates (as the HUD shows them), with the arc drawn over the surface;
+click one to measure from it; double-click to turn the globe to face it.
+Distances use the body's radius from Spansh or EDSM, or the game's while
+you're on the body; with neither, there are no distances ("radius unknown").
+
+When the game says you're on or over that body (`Status.json` in the journal
+folder), you're on the globe as the commander pin, with an arrow for your
+heading, and the anchor to start with; the list says whether you're landed,
+in the SRV, on foot or flying, and at what height. The position follows you
+live, once a second at most. Once the game has closed, the pin stays where
+you were, "last seen" at that time; after a jump it goes.
+
+The Bodies tab lists the planet: you first, then **Surface** (every
+facility, nearest the anchor first, with distance and bearing; those with no
+known coordinates at the end) and **In orbit** (the stations the system map
+puts round this body, with how they were placed). Stations in orbit are
+listed, not drawn. Layers → **Fleet carriers** governs carriers in that
+list. The same keys work as in the system map's list.
+
+Coordinates come with the system map's answer: Spansh's dump gives them for
+surface ports and settlements, and EDSM's station list fills any gaps. No
+new request is made.
+
 ## Jump buttons
 
 Home and Squadron, under the search box (keys 4 and 5), fly to systems you
@@ -385,6 +428,7 @@ Actions tab with "release" set to the tag.
 - System catalogue: [EDSM](https://www.edsm.net) nightly dump `systemsWithCoordinates.json.gz`.
 - System details: [Spansh](https://spansh.co.uk) and [EDSM](https://www.edsm.net) APIs, looked up per system on demand.
 - System map: Spansh's per-system dump and EDSM's bodies and stations APIs, looked up per system on demand. The orbit conventions follow the research in [sdangit/orrery](https://github.com/sdangit/orrery) (MIT).
+- Planet map: surface facilities' coordinates from Spansh's per-system dump, gaps filled from EDSM's station list; the commander's position from the game's `Status.json`.
 - Map layers: [Spansh](https://spansh.co.uk) dump `galaxy_populated.json.gz`.
 - Points of interest: [EDAstro](https://edastro.com)'s Galactic Exploration
   Catalog, its copy of EDSM's Galactic Mapping Project, its fleet carrier list

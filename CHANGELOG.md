@@ -1,5 +1,21 @@
 # Changelog
 
+## Unreleased
+
+### New
+- **Planet map.** From the system map, "Planet map" (or B, or the globe
+  button on a planet or moon's row) opens that planet or moon as a globe
+  with a 30° grid and its surface ports, outposts, settlements and
+  construction sites where they stand. Hover a facility for the distance
+  and bearing over the surface from an anchor, with the arc drawn; click to
+  measure from it, double-click to turn to it. When you're on or over that
+  body (from the game's `Status.json`), you're on the globe with your
+  heading, and distances start from you; after the game closes you're shown
+  where you were last seen. The Bodies tab lists the surface facilities
+  nearest first and the stations in orbit. Coordinates come from Spansh's
+  per-system dump, with EDSM's station list filling gaps. "System map", B
+  or Esc goes back; M goes straight to the galaxy.
+
 ## 0.4.0 (2026-12-01)
 
 ### New
