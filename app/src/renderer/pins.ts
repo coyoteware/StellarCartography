@@ -150,6 +150,14 @@ export function pinSprite(kind: PinKind, material: THREE.SpriteMaterial = pinMat
   return s;
 }
 
+/** Whether (dx, dy), CSS px from a lone pin's tip, is on its block, or within `radius` of the tip. */
+export function onPin(dx: number, dy: number, radius = 6): boolean {
+  return (dx >= HIT.left && dx <= HIT.right && dy >= HIT.top && dy <= HIT.bottom) || dx * dx + dy * dy <= radius * radius;
+}
+
+/** Where a lone pin's label goes, CSS px from its tip: the top left of a line of text. */
+export const PIN_LABEL_OFFSET = { x: LABEL_DX, y: LABEL_DY - LABEL_FONT_PX * 0.75 } as const;
+
 /** Keeps a pin its size on screen: one drawing unit is one CSS pixel. */
 export function sizePinSprite(sprite: THREE.Sprite, camera: THREE.PerspectiveCamera, height: number): void {
   // With sizeAttenuation off a sprite's scale is in units of the view's

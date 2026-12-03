@@ -1826,6 +1826,13 @@ body.system-mode #poi-labels > :not(.system-label) {
   display: none !important;
 }
 
+/* The planet map's pole letters (renderer/planet.ts); its other labels are the system map's. */
+.planet-pole {
+  font: var(--label);
+  letter-spacing: var(--label-tracking);
+  color: var(--text-muted);
+}
+
 #map-message {
   position: fixed;
   left: 50%;
