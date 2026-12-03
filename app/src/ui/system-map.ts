@@ -3,12 +3,13 @@
 // positions every minute, and hands the galaxy back exactly as it was.
 
 import * as THREE from "three";
-import { systemMap, type SystemInfo, type SystemMap } from "../api";
+import { systemMap, type CommanderSurface, type SystemInfo, type SystemMap } from "../api";
 import type { SystemLayer, MapKey } from "../renderer/system";
 import type { SystemSky } from "../renderer/system-sky";
 import { BAND_NAMES, coreDirection, coreDistanceLy, skyBand, type SkyBand } from "../sky-bands";
-import type { View } from "../renderer/view";
+import type { View, ViewMode } from "../renderer/view";
 import type { SystemPanel } from "./details";
+import type { PlanetMapUi } from "./planet-map";
 import type { SystemList } from "./system-list";
 import { distance, formatDistance, hoverText, lineDistance, nameOf } from "./system-format";
 import { errorText } from "./toast";
@@ -48,8 +49,10 @@ export interface SystemMapDeps {
   /** A line of text over the map (loading, errors, empty systems). */
   message: HTMLElement;
   carriers: () => boolean;
-  /** The map was opened or closed: layers panel, help line, galaxy labels. */
-  onModeChange: (on: boolean) => void;
+  /** The planet map, one level down. */
+  planet: PlanetMapUi;
+  /** The system or planet map was opened or closed: layers panel, help line, galaxy labels. */
+  onModeChange: (mode: ViewMode) => void;
 }
 
 export class SystemMapUi {
@@ -69,6 +72,65 @@ export class SystemMapUi {
     return this.system !== null;
   }
 
+  /** The planet map is open (over the system map). */
+  get planetActive(): boolean {
+    return this.deps.planet.active;
+  }
+
+  /**
+   * The planet or moon a key leads to: a body's own id, or the body a
+   * surface station stands on. Null for stars, barycentres, orbital stations.
+   */
+  planetFor(key: MapKey | null): number | null {
+    if (!key || !this.map) return null;
+    const station = key.startsWith("s") ? this.deps.layer.stationOf(key) : undefined;
+    const id = key.startsWith("b") ? Number(key.slice(1)) : station?.link === "surface" ? station.body : null;
+    if (id === null || id === undefined) return null;
+    return this.map.bodies.some((b) => b.bodyId === id && b.kind === "planet") ? id : null;
+  }
+
+  /** Opens the globe of a planet or moon of this system. */
+  openPlanet(bodyId: number): void {
+    const { planet, panel } = this.deps;
+    if (!this.system || !this.map) return;
+    this.setHover(null);
+    planet.enter(this.system, this.map, bodyId);
+    if (!planet.active) return;
+    this.say(null);
+    panel.setMapMode(true, planet.listRoot);
+    this.deps.onModeChange("planet");
+  }
+
+  /** Back from the globe to the system map. */
+  closePlanet(): void {
+    const { planet, panel, list } = this.deps;
+    if (!planet.active) return;
+    planet.leave();
+    panel.setMapMode(true, list.root);
+    this.renderList();
+    if (this.map) this.say(this.map.bodies.length === 1 ? "No other bodies recorded." : null);
+    this.deps.onModeChange("system");
+    this.deps.view.wake();
+  }
+
+  /** B: closes the globe, or opens the anchor's. */
+  togglePlanet(): void {
+    if (this.planetActive) return this.closePlanet();
+    const id = this.planetFor(this.deps.layer.anchorKey);
+    if (id !== null) this.openPlanet(id);
+  }
+
+  /** Esc: one level back, the planet map to the system map to the galaxy. */
+  back(): void {
+    if (this.planetActive) this.closePlanet();
+    else this.leave();
+  }
+
+  /** The commander's position on a body, for the planet map. */
+  setCommanderSurface(s: CommanderSurface | null): void {
+    this.deps.planet.setCommander(s);
+  }
+
   /** Opens `system`'s map (closing any other). */
   enter(system: SystemInfo): void {
     const { view, layer, panel, list } = this.deps;
@@ -81,7 +143,7 @@ export class SystemMapUi {
     this.deps.sky.set(this.band, coreDirection(system.pos));
     view.enterSystem();
     layer.clear();
-    this.deps.onModeChange(true);
+    this.deps.onModeChange("system");
     panel.setMapMode(true, list.root);
     list.message("Loading bodies…");
     this.say("Loading bodies…");
@@ -94,6 +156,7 @@ export class SystemMapUi {
   leave(): void {
     if (!this.active) return;
     const { view, layer, panel } = this.deps;
+    this.deps.planet.leave();
     window.clearInterval(this.timer);
     this.seq++;
     this.system = null;
@@ -105,7 +168,7 @@ export class SystemMapUi {
     view.leaveSystem();
     panel.setMapMode(false, null);
     this.say(null);
-    this.deps.onModeChange(false);
+    this.deps.onModeChange("galaxy");
   }
 
   /** Asks the sites again (the pane's ↻). */
@@ -117,11 +180,13 @@ export class SystemMapUi {
     this.deps.layer.setCarriers(on);
     if (this.hovered && !this.deps.layer.isShown(this.hovered)) this.setHover(null);
     this.renderList();
+    this.deps.planet.setCarriers();
     this.deps.view.wake();
   }
 
   /** Map hover at (x, y), CSS pixels from the canvas's top left. */
   hover(x: number, y: number): void {
+    if (this.planetActive) return this.deps.planet.hover(x, y);
     const key = this.pick(x, y, 5);
     // Only a change of marker redraws and moves the list; the label just follows.
     if (key !== this.hovered) this.setHover(key);
@@ -137,6 +202,7 @@ export class SystemMapUi {
 
   /** The pointer left the map. */
   clearHover(): void {
+    if (this.planetActive) return this.deps.planet.clearHover();
     if (this.hovered) this.setHover(null);
   }
 
@@ -147,11 +213,13 @@ export class SystemMapUi {
 
   /** Clicking something measures from it. */
   click(x: number, y: number): void {
+    if (this.planetActive) return this.deps.planet.click(x, y);
     const key = this.pick(x, y, 6);
     if (key) this.setAnchor(key);
   }
 
   dblclick(x: number, y: number): void {
+    if (this.planetActive) return this.deps.planet.dblclick(x, y);
     const key = this.pick(x, y, 6);
     if (key) this.flyTo(key);
   }
@@ -162,6 +230,8 @@ export class SystemMapUi {
     this.renderList();
     this.deps.list.highlight(key, false);
     if (this.map && this.hovered) this.deps.hoverLabel.textContent = hoverText(this.map, this.hovered, key);
+    // The Planet map button follows the anchor.
+    this.deps.panel.refreshHeader();
     this.deps.view.wake();
   }
 
@@ -186,6 +256,7 @@ export class SystemMapUi {
 
   /** Per frame, from the view's loop. */
   frame(): void {
+    if (this.planetActive) return this.deps.planet.frame();
     const { view, layer } = this.deps;
     if (this.deps.sky.step()) view.wake();
     this.deps.sky.setPixel(view.camera, view.renderer.domElement.height);
@@ -204,6 +275,7 @@ export class SystemMapUi {
 
   /** The bottom-left readout's lines. */
   hudLines(): string[] {
+    if (this.planetActive) return this.deps.planet.hudLines();
     const { view, layer } = this.deps;
     const anchor = layer.anchorKey;
     const lines = [
@@ -297,9 +369,14 @@ export class SystemMapUi {
       const range = Math.max(layer.extent * 2.2, 10);
       view.lookAt(new THREE.Vector3(), range, entryDirection(this.heading, this.screenUp));
     }
-    this.say(map.bodies.length === 1 ? "No other bodies recorded." : null);
     this.renderList();
     if (this.hovered && !layer.isShown(this.hovered)) this.setHover(null);
+    // The globe redraws from the new answer, or goes if its body has.
+    const { planet } = this.deps;
+    if (planet.active && !planet.update(map)) this.closePlanet();
+    if (!planet.active) this.say(map.bodies.length === 1 ? "No other bodies recorded." : null);
+    // The anchor may have come or gone: the Planet map button follows.
+    this.deps.panel.refreshHeader();
     view.wake();
   }
 }

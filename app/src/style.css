@@ -1826,6 +1826,49 @@ body.system-mode #poi-labels > :not(.system-label) {
   display: none !important;
 }
 
+/* The system map's labels stay put while the planet map is shown. */
+body.planet-mode #poi-labels > .system-label:not(.planet-label) {
+  display: none !important;
+}
+
+/* The globe button on a planet or moon row: opens its planet map (ui/system-list.ts). */
+button.planet-open {
+  flex: none;
+  align-self: center;
+  position: relative;
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+}
+
+/* A meridian and the equator, so it reads as a globe. */
+button.planet-open::before,
+button.planet-open::after {
+  content: "";
+  position: absolute;
+  border: 1px solid var(--line-strong);
+}
+
+button.planet-open::before {
+  inset: -1px 4px;
+  border-radius: 50%;
+}
+
+button.planet-open::after {
+  left: 0;
+  right: 0;
+  top: 50%;
+  border-width: 1px 0 0;
+}
+
+button.planet-open:hover,
+button.planet-open:hover::before,
+button.planet-open:hover::after {
+  border-color: var(--accent);
+}
+
 /* The planet map's pole letters (renderer/planet.ts); its other labels are the system map's. */
 .planet-pole {
   font: var(--label);

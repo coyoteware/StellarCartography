@@ -14,6 +14,8 @@ export interface SystemListDeps {
   onAnchor: (key: MapKey) => void;
   onFly: (key: MapKey) => void;
   onHover: (key: MapKey | null) => void;
+  /** A planet or moon row's globe button: open its planet map. */
+  onPlanet: (bodyId: number) => void;
 }
 
 interface Row {
@@ -31,6 +33,8 @@ interface Row {
   approx: boolean;
   /** Distance order: what it orbits or stands on. */
   where: string;
+  /** A planet or moon's body id: the row gets a globe button. */
+  planet?: number;
 }
 
 function glyph(shape: "dot" | "square" | "diamond" | "ring", colour: string): HTMLElement {
@@ -149,6 +153,7 @@ export class SystemList {
       dist: from ? distance(from, b.position) : 0,
       approx: isApprox(map, `b${b.bodyId}`) || (!!this.anchor && isApprox(map, this.anchor)),
       where: parent ? parent.shortName : "",
+      planet: b.kind === "planet" ? b.bodyId : undefined,
     };
   }
 
@@ -218,6 +223,20 @@ export class SystemList {
     return rows.sort((a, b) => a.dist - b.dist);
   }
 
+  /** Opens the planet map; its clicks and keys don't reach the row. */
+  private planetButton(bodyId: number, name: string): HTMLElement {
+    const b = h("button", "planet-open");
+    b.type = "button";
+    b.title = "Planet map";
+    b.setAttribute("aria-label", `Planet map of ${name}`);
+    b.addEventListener("click", (e) => {
+      e.stopPropagation();
+      this.deps.onPlanet(bodyId);
+    });
+    for (const type of ["dblclick", "keydown"] as const) b.addEventListener(type, (e) => e.stopPropagation());
+    return b;
+  }
+
   private rowElement(row: Row | HTMLElement): HTMLElement {
     if (row instanceof HTMLElement) return h("li", undefined, row);
     const isAnchor = row.key === this.anchor;
@@ -233,6 +252,7 @@ export class SystemList {
       h("span", "muted small kind", row.kind),
       where,
       value,
+      row.planet !== undefined ? this.planetButton(row.planet, row.title) : null,
     );
     el.dataset.key = row.key;
     el.title = row.title;

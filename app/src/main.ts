@@ -7,12 +7,14 @@ import * as THREE from "three";
 import {
   buildStatus,
   commanderHistory,
+  commanderSurface,
   datasetInfo,
   friendPositions,
   getSettings,
   getSystem,
   onCommanderCarrier,
   onCommanderJump,
+  onCommanderSurface,
   saveKeys,
   saveViewSettings,
   searchSystems,
@@ -38,6 +40,7 @@ import { SGR_A, SOL, edToWorld, worldToEd } from "./renderer/coords";
 import { FriendsLayer, type FriendMarker } from "./renderer/friends";
 import { GalaxyGlow } from "./renderer/glow";
 import { PinSet, stackPins, type PinItem } from "./renderer/pins";
+import { PlanetLayer } from "./renderer/planet";
 import { PointCloud } from "./renderer/pointcloud";
 import type { PoiLayer } from "./renderer/poi";
 import { RegionLayer } from "./renderer/regions";
@@ -51,6 +54,8 @@ import { SystemPanel } from "./ui/details";
 import { KeysCard } from "./ui/keys";
 import { makeMovable } from "./ui/movable";
 import { OverlayUi } from "./ui/overlay";
+import { PlanetList } from "./ui/planet-list";
+import { PlanetMapUi } from "./ui/planet-map";
 import { PlacesUi, describePoi } from "./ui/places";
 import { Reminders } from "./ui/reminders";
 import { RouteUi } from "./ui/route";
@@ -146,7 +151,10 @@ const systemPanel = new SystemPanel($("info-panel"), {
   },
   onError: (message) => toasts.error(message, { timeout: 8 }),
   onMapToggle: () => toggleSystemMap(),
-  mapShown: () => systemMapUi.active,
+  mapMode: () => view.mode,
+  onPlanetToggle: () => systemMapUi.togglePlanet(),
+  planetAvailable: () => systemMapUi.planetFor(systemLayer.anchorKey) !== null,
+  planetTitle: () => planetMapUi.title(),
   onRefresh: () => systemMapUi.refresh(),
 });
 makeMovable($("info-frame"), $("info-grip"), "infoFrame.placement");
@@ -163,7 +171,26 @@ const systemList = new SystemList(document.createElement("div"), {
   onAnchor: (key) => systemMapUi.setAnchor(key),
   onFly: (key) => systemMapUi.flyTo(key),
   onHover: (key) => systemMapUi.listHover(key),
+  onPlanet: (bodyId) => systemMapUi.openPlanet(bodyId),
 });
+
+// --- Planet map --------------------------------------------------------------
+
+const planetLayer = new PlanetLayer($("poi-labels"));
+view.planet.add(planetLayer.object);
+const planetList = new PlanetList(document.createElement("div"), {
+  onAnchor: (key) => planetMapUi.setAnchor(key),
+  onFace: (key) => planetMapUi.face(key),
+  onHover: (key) => planetMapUi.listHover(key),
+});
+const planetMapUi = new PlanetMapUi({
+  view,
+  layer: planetLayer,
+  list: planetList,
+  hoverLabel: $("hover-label"),
+  carriers: () => viewSettings.carriers,
+});
+
 const systemMapUi = new SystemMapUi({
   view,
   layer: systemLayer,
@@ -173,8 +200,11 @@ const systemMapUi = new SystemMapUi({
   hoverLabel: $("hover-label"),
   message: $("map-message"),
   carriers: () => viewSettings.carriers,
-  onModeChange: (on) => {
+  planet: planetMapUi,
+  onModeChange: (mode) => {
+    const on = mode !== "galaxy";
     document.body.classList.toggle("system-mode", on);
+    document.body.classList.toggle("planet-mode", mode === "planet");
     $("layers-galaxy").hidden = on;
     $("layers-system").hidden = !on;
     hideHover();
@@ -550,6 +580,9 @@ async function loadCommander(): Promise<void> {
     track.carrier = carrier;
     if (fid === selectedFid) showCarrier();
   });
+  // Where the commander is on a body (Status.json), for the planet map.
+  await onCommanderSurface((s) => systemMapUi.setCommanderSurface(s));
+  systemMapUi.setCommanderSurface(await commanderSurface().catch(() => null));
 }
 
 // --- Your carrier ----------------------------------------------------------------
@@ -714,10 +747,11 @@ for (const layer of ["glow", "stars", "route", "plot", "poi", "friends", "sky", 
 
 const HELP = "Drag to rotate · right-drag to pan · scroll to zoom · click a star or marker for details";
 const MAP_HELP = "Drag to rotate · right-drag to pan · scroll to zoom · click to measure from · double-click to fly to";
+const PLANET_HELP = "Drag to turn the planet · scroll to zoom · click to measure from · double-click to face";
 
 /** The hint in the corner names the key for the key list, whatever it is now. */
 function updateHelp(): void {
-  const help = systemMapUi.active ? MAP_HELP : HELP;
+  const help = systemMapUi.planetActive ? PLANET_HELP : systemMapUi.active ? MAP_HELP : HELP;
   const key = keyboard.bindings.get("keys").find(Boolean);
   $("help").textContent = key ? `${help} · ${chordLabel(key)} for keys` : help;
 }
@@ -745,9 +779,13 @@ keyboard.on("search", () => {
 });
 keyboard.on("places", () => places.toggleOpen());
 keyboard.on("systemMap", toggleSystemMap);
-// Esc leaves the system map before it closes the details (whose own Escape
-// handler skips events already handled), unless a card is open or the key is
-// for a text box.
+// B does nothing outside the system map.
+keyboard.on("planetMap", () => {
+  if (systemMapUi.active) systemMapUi.togglePlanet();
+});
+// Esc steps back one map (planet, system) before it closes the details
+// (whose own Escape handler skips events already handled), unless a card is
+// open or the key is for a text box.
 window.addEventListener(
   "keydown",
   (e) => {
@@ -755,7 +793,7 @@ window.addEventListener(
     if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
     if (document.querySelector("#settings:not([hidden]), #keys:not([hidden])")) return;
     e.preventDefault();
-    systemMapUi.leave();
+    systemMapUi.back();
   },
   { capture: true },
 );
@@ -1006,7 +1044,7 @@ canvas.addEventListener("webglcontextlost", (e) => {
 });
 
 view.onFrame((now, dt) => {
-  if (view.mode === "system") {
+  if (view.mode === "system" || view.mode === "planet") {
     systemMapUi.frame();
     hud.updateLines(now, dt, view.idle, systemMapUi.hudLines());
     return;
@@ -1068,6 +1106,8 @@ if (import.meta.env.DEV) {
       systemPanel,
       systemMapUi,
       systemLayer,
+      planetMapUi,
+      planetLayer,
       systemSky,
       keyboard,
       keysCard,

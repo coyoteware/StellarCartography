@@ -21,6 +21,7 @@ import {
 import { glyph, poiShape, type Poi } from "../poi";
 import { regionName } from "../regions";
 import { SOL, distance } from "../renderer/coords";
+import type { ViewMode } from "../renderer/view";
 import { h, type Child } from "./dom";
 import { errorText } from "./toast";
 
@@ -99,8 +100,14 @@ export interface PanelDeps {
   onError: (message: string) => void;
   /** The System map / Galaxy map button. */
   onMapToggle: () => void;
-  /** Whether the system map is shown. */
-  mapShown: () => boolean;
+  /** Which map is shown. */
+  mapMode: () => ViewMode;
+  /** The Planet map / System map button. */
+  onPlanetToggle: () => void;
+  /** Whether the system map's anchor has a planet map (a planet or moon, or a surface station's body). */
+  planetAvailable: () => boolean;
+  /** The planet map's title and tagline, while it's shown. */
+  planetTitle: () => { name: string; tagline: string } | null;
   /** ↻ was pressed: the system map refreshes too. */
   onRefresh: () => void;
 }
@@ -131,6 +138,12 @@ export class SystemPanel {
 
   get shown(): SystemInfo | null {
     return this.system;
+  }
+
+  /** Redraws the header alone (its map buttons follow the system map's anchor). */
+  refreshHeader(): void {
+    const old = this.root.querySelector(":scope > header");
+    if (this.system && old) old.replaceWith(this.header(this.system, this.last));
   }
 
   /** Puts the panel in system map mode (Bodies and Details tabs) or back. */
@@ -187,16 +200,27 @@ export class SystemPanel {
     }
   }
 
-  private render(system: SystemInfo, state: RenderState): void {
-    this.last = state;
-    const d = state.details;
-    const o = d?.overview;
-
-    const mapShown = this.deps.mapShown();
-    const map = h("button", "map-toggle", mapShown ? "Galaxy map" : "System map");
-    map.type = "button";
-    map.title = mapShown ? "Back to the galaxy map" : "This system's bodies and stations, to scale";
-    map.addEventListener("click", () => this.deps.onMapToggle());
+  private header(system: SystemInfo, state: RenderState): HTMLElement {
+    const o = state.details?.overview;
+    const mode = this.deps.mapMode();
+    const button = (text: string, title: string, run: () => void) => {
+      const b = h("button", "map-toggle", text);
+      b.type = "button";
+      b.title = title;
+      b.addEventListener("click", run);
+      return b;
+    };
+    const galaxy = button("Galaxy map", "Back to the galaxy map", () => this.deps.onMapToggle());
+    const maps =
+      mode === "galaxy"
+        ? [button("System map", "This system's bodies and stations, to scale", () => this.deps.onMapToggle())]
+        : mode === "system"
+          ? [button("Planet map", "The anchor's surface: facilities, distances and bearings", () => this.deps.onPlanetToggle()), galaxy]
+          : [button("System map", "Back to the system map", () => this.deps.onPlanetToggle()), galaxy];
+    if (mode === "system") {
+      maps[0].disabled = !this.deps.planetAvailable();
+      if (maps[0].disabled) maps[0].title = "Measure from a planet or moon to open its planet map";
+    }
     const refresh = h("button", "icon", "↻");
     refresh.type = "button";
     refresh.title = "Refresh from the online sources";
@@ -210,17 +234,26 @@ export class SystemPanel {
     close.setAttribute("aria-label", "Close");
     close.addEventListener("click", () => this.close());
 
-    const tagline = o
-      ? [o.allegiance, o.government, o.population ? `${num(o.population)} people` : "Unpopulated"].filter(Boolean).join(" · ")
-      : state.loading
-        ? "Loading details…"
-        : "";
-    const head = h(
+    const planet = mode === "planet" ? this.deps.planetTitle() : null;
+    const tagline = planet
+      ? planet.tagline
+      : o
+        ? [o.allegiance, o.government, o.population ? `${num(o.population)} people` : "Unpopulated"].filter(Boolean).join(" · ")
+        : state.loading
+          ? "Loading details…"
+          : "";
+    return h(
       "header",
       undefined,
-      h("div", "title", h("h2", undefined, system.name), tagline && h("div", "tagline", tagline)),
-      h("div", "head-buttons", map, refresh, close),
+      h("div", "title", h("h2", undefined, planet?.name ?? system.name), tagline && h("div", "tagline", tagline)),
+      h("div", "head-buttons", ...maps, refresh, close),
     );
+  }
+
+  private render(system: SystemInfo, state: RenderState): void {
+    this.last = state;
+    const d = state.details;
+    const head = this.header(system, state);
 
     let tabs: HTMLElement | null = null;
     if (this.mapList) {
