@@ -102,6 +102,18 @@ struct EdsmStation {
 #[derive(Deserialize)]
 struct StationBody {
     name: Option<String>,
+    /// Given for orbital stations too, where they mean nothing usable.
+    latitude: Option<f64>,
+    longitude: Option<f64>,
+}
+
+/// Where EDSM says a surface station stands.
+#[derive(Debug, Clone, PartialEq)]
+pub struct StationCoords {
+    pub name: String,
+    pub market_id: Option<u64>,
+    pub latitude: f64,
+    pub longitude: f64,
 }
 
 #[derive(Deserialize)]
@@ -177,16 +189,19 @@ pub fn parse(bodies: &str, stations: &str) -> Result<SystemBodies> {
         .into_iter()
         .filter_map(|s| {
             let kind = s.kind.as_deref().and_then(station_kind);
+            let at = s.body.as_ref().and_then(|b| b.latitude.zip(b.longitude));
             let edsm_body = s.body.and_then(|b| clean(b.name.as_deref()));
+            let surface_body = if on_surface(s.kind.as_deref(), kind.as_deref()) {
+                edsm_body.as_deref().and_then(by_name)
+            } else {
+                None
+            };
             Some(StationRec {
                 name: clean(s.name.as_deref())?,
                 max_pad: pad_for_kind(kind.as_deref()),
                 carrier: kind.as_deref() == Some("Fleet carrier"),
-                surface_body: if on_surface(s.kind.as_deref(), kind.as_deref()) {
-                    edsm_body.as_deref().and_then(by_name)
-                } else {
-                    None
-                },
+                coords: surface_body.and(at),
+                surface_body,
                 kind,
                 market_id: s.market_id,
                 distance_ls: s.distance_to_arrival,
@@ -212,6 +227,20 @@ pub fn station_bodies(stations: &str) -> Result<Vec<(String, String)>> {
         .stations
         .into_iter()
         .filter_map(|s| Some((clean(s.name.as_deref())?, clean(s.body?.name.as_deref())?)))
+        .collect())
+}
+
+/// Where EDSM puts each surface station it lists coordinates for.
+pub fn station_coords(stations: &str) -> Result<Vec<StationCoords>> {
+    let sta: StationsResponse = object(stations, "stations")?;
+    Ok(sta
+        .stations
+        .into_iter()
+        .filter(|s| on_surface(s.kind.as_deref(), s.kind.as_deref().and_then(station_kind).as_deref()))
+        .filter_map(|s| {
+            let b = s.body?;
+            Some(StationCoords { name: clean(s.name.as_deref())?, market_id: s.market_id, latitude: b.latitude?, longitude: b.longitude? })
+        })
         .collect())
 }
 
@@ -255,6 +284,20 @@ mod tests {
         let s = parse(BODIES, stations).unwrap();
         assert_eq!(s.stations[0].surface_body, Some(30));
         assert_eq!(s.stations[1].surface_body, None);
+    }
+
+    #[test]
+    fn surface_stations_get_edsm_coordinates_orbital_ones_dont() {
+        let stations = r#"{"name":"HIP 49987","stations":[
+            {"name":"Planetary Construction Site: X","type":"Planetary Construction Depot","marketId":1,"body":{"id":137755,"name":"HIP 49987 AB 1 a","latitude":12.5,"longitude":-170.25},"distanceToArrival":2519},
+            {"name":"Orbital Construction Site: Y","type":"Space Construction Depot","marketId":2,"body":{"id":137681,"name":"HIP 49987 AB 1","latitude":-82.8,"longitude":-22.56},"distanceToArrival":2524}]}"#;
+        let s = parse(BODIES, stations).unwrap();
+        assert_eq!(s.stations[0].coords, Some((12.5, -170.25)));
+        assert_eq!(s.stations[1].coords, None);
+        let c = station_coords(stations).unwrap();
+        assert_eq!(c.len(), 1);
+        assert_eq!((c[0].market_id, c[0].latitude, c[0].longitude), (Some(1), 12.5, -170.25));
+        assert!(station_coords(STATIONS).unwrap().is_empty(), "Daedalus is orbital");
     }
 
     #[test]

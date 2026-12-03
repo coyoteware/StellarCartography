@@ -447,6 +447,8 @@
         "stations": [
           {
             "id": 4207592963,
+            "latitude": -74.729713,
+            "longitude": 124.132652,
             "name": "Ashby Vision",
             "updateTime": "2026-02-10T06:23:05Z"
           },
@@ -458,6 +460,8 @@
               "medium": 0,
               "small": 2
             },
+            "latitude": 51.7318,
+            "longitude": 160.385712,
             "name": "Ponce Tourism Hostel",
             "type": "Settlement",
             "updateTime": "2026-08-02T12:26:45Z"
@@ -498,6 +502,8 @@
         "stations": [
           {
             "id": 4261772035,
+            "latitude": 0.2926,
+            "longitude": -100.273094,
             "name": "Wafa Terminal",
             "updateTime": "2026-05-20T02:45:34Z"
           }
@@ -537,6 +543,8 @@
         "stations": [
           {
             "id": 4261774083,
+            "latitude": 48.16465,
+            "longitude": 27.667473,
             "name": "Cramer Prospect",
             "updateTime": "2026-01-28T19:04:40Z"
           }
@@ -657,6 +665,8 @@
         "stations": [
           {
             "id": 4266576131,
+            "latitude": 18.554125,
+            "longitude": 175.395798,
             "name": "Lovy Enterprise",
             "updateTime": "2026-02-10T06:16:59Z"
           },
@@ -668,6 +678,8 @@
               "medium": 8,
               "small": 8
             },
+            "latitude": 43.70364,
+            "longitude": -86.946129,
             "name": "Vit's Totally Legit Truck Stop",
             "type": "Planetary Port",
             "updateTime": "2026-10-15T20:20:30Z"
@@ -714,12 +726,16 @@
               "medium": 4,
               "small": 4
             },
+            "latitude": 29.679386,
+            "longitude": 13.027747,
             "name": "Ratcliffe Dock",
             "type": "Planetary Outpost",
             "updateTime": "2026-11-30T19:35:20Z"
           },
           {
             "id": 4278444803,
+            "latitude": -69.065872,
+            "longitude": 154.597641,
             "name": "Douglas's Folly",
             "updateTime": "2026-02-17T02:20:05Z"
           }
@@ -823,11 +839,15 @@
         "stations": [
           {
             "id": 4208646915,
+            "latitude": 83.713783,
+            "longitude": -42.028786,
             "name": "Hillenmane's Semiconductors",
             "updateTime": "2026-02-17T01:10:44Z"
           },
           {
             "id": 4210135555,
+            "latitude": 66.546356,
+            "longitude": -86.884659,
             "name": "Goodman's Folly",
             "updateTime": "2026-06-01T06:55:49Z"
           },
@@ -839,6 +859,8 @@
               "medium": 0,
               "small": 1
             },
+            "latitude": -69.501617,
+            "longitude": -39.122406,
             "name": "Margrave Astrophysics Expedition",
             "type": "Settlement",
             "updateTime": "2026-01-01T05:43:45Z"
@@ -882,6 +904,8 @@
         "stations": [
           {
             "id": 4281287683,
+            "latitude": -19.308321,
+            "longitude": -158.777039,
             "name": "Zaschka Reach",
             "updateTime": "2026-02-17T01:05:38Z"
           }
@@ -1403,6 +1427,8 @@
         "stations": [
           {
             "id": 4279253507,
+            "latitude": -51.454163,
+            "longitude": 60.479374,
             "name": "Cardoso Genetics Enterprise",
             "updateTime": "2025-12-25T23:35:50Z"
           },
@@ -1414,17 +1440,23 @@
               "medium": 0,
               "small": 0
             },
+            "latitude": -50.047729,
+            "longitude": 60.70026,
             "name": "Banmeke Synthetics Plant",
             "type": "Settlement",
             "updateTime": "2026-08-02T17:22:52Z"
           },
           {
             "id": 4286210307,
+            "latitude": -52.207752,
+            "longitude": 59.425316,
             "name": "Blodgett Reach",
             "updateTime": "2026-01-04T01:47:06Z"
           },
           {
             "id": 4286210563,
+            "latitude": -51.449123,
+            "longitude": 58.099087,
             "name": "Townsend Enterprise",
             "updateTime": "2025-10-16T23:09:58Z"
           },
@@ -1436,6 +1468,8 @@
               "medium": 0,
               "small": 0
             },
+            "latitude": -51.05587,
+            "longitude": 59.118027,
             "name": "Wiggins Mining Base",
             "type": "Settlement",
             "updateTime": "2026-06-03T17:25:11Z"

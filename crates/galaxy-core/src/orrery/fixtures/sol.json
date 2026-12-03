@@ -50,6 +50,8 @@
               "medium": 2,
               "small": 4
             },
+            "latitude": -50.540871,
+            "longitude": -41.765411,
             "name": "Walz Depot",
             "type": "Planetary Outpost",
             "updateTime": "2026-11-25T16:41:09Z"
@@ -62,6 +64,8 @@
               "medium": 8,
               "small": 8
             },
+            "latitude": -53.810902,
+            "longitude": -123.199539,
             "name": "Ehrlich City",
             "type": "Planetary Port",
             "updateTime": "2026-11-27T09:26:10Z"
@@ -74,6 +78,8 @@
               "medium": 2,
               "small": 4
             },
+            "latitude": -7.70397,
+            "longitude": -73.202888,
             "name": "Furukawa Enterprise",
             "type": "Planetary Outpost",
             "updateTime": "2026-11-29T00:50:02Z"
@@ -287,22 +293,30 @@
               "medium": 4,
               "small": 4
             },
+            "latitude": 4.171216,
+            "longitude": 45.113422,
             "name": "Haberlandt Survey",
             "type": "Planetary Outpost",
             "updateTime": "2026-11-28T23:23:22Z"
           },
           {
             "id": 3534390528,
+            "latitude": -31.877224,
+            "longitude": 24.879009,
             "name": "Illy Enterprise",
             "updateTime": "2026-11-21T17:33:48Z"
           },
           {
             "id": 3534392064,
+            "latitude": 39.958427,
+            "longitude": 34.695572,
             "name": "Fung's Claim",
             "updateTime": "2026-10-17T07:29:32Z"
           },
           {
             "id": 3534392832,
+            "latitude": 6.724013,
+            "longitude": 22.004351,
             "name": "Chargaff Reach",
             "updateTime": "2026-10-17T07:22:18Z"
           },
@@ -314,6 +328,8 @@
               "medium": 0,
               "small": 2
             },
+            "latitude": -7.518391,
+            "longitude": -114.565842,
             "name": "Majoro Entertainment Complex",
             "type": "Settlement",
             "updateTime": "2026-11-29T14:29:44Z"
@@ -357,6 +373,8 @@
               "medium": 4,
               "small": 4
             },
+            "latitude": 73.640984,
+            "longitude": -154.807114,
             "name": "Durrance Camp",
             "type": "Planetary Outpost",
             "updateTime": "2026-11-28T22:49:26Z"
@@ -369,6 +387,8 @@
               "medium": 1,
               "small": 0
             },
+            "latitude": -42.315857,
+            "longitude": -75.825195,
             "name": "Kvitka Dredging Enterprise",
             "type": "Settlement",
             "updateTime": "2026-11-14T12:40:58Z"
@@ -381,6 +401,8 @@
               "medium": 0,
               "small": 1
             },
+            "latitude": 42.083714,
+            "longitude": -2.3584,
             "name": "Grebby Prospecting",
             "type": "Settlement",
             "updateTime": "2026-11-25T01:20:36Z"
@@ -393,6 +415,8 @@
               "medium": 1,
               "small": 0
             },
+            "latitude": -40.372177,
+            "longitude": -148.2509,
             "name": "Bruno's Encampment",
             "type": "Settlement",
             "updateTime": "2026-11-28T20:03:28Z"
@@ -405,6 +429,8 @@
               "medium": 1,
               "small": 0
             },
+            "latitude": 32.199829,
+            "longitude": 96.81588,
             "name": "Malins's Camp",
             "type": "Settlement",
             "updateTime": "2026-11-25T06:08:52Z"
@@ -448,12 +474,16 @@
               "medium": 2,
               "small": 4
             },
+            "latitude": 4.912537,
+            "longitude": -132.56044,
             "name": "Schottky Reformatory",
             "type": "Planetary Outpost",
             "updateTime": "2026-11-29T07:19:21Z"
           },
           {
             "id": 3534391552,
+            "latitude": 68.365593,
+            "longitude": -7.599537,
             "name": "Daimler Camp",
             "updateTime": "2026-09-29T04:26:53Z"
           },
@@ -465,6 +495,8 @@
               "medium": 0,
               "small": 2
             },
+            "latitude": -26.762344,
+            "longitude": 40.25034,
             "name": "Hidalgo's Slumber",
             "type": "Settlement",
             "updateTime": "2026-11-18T12:43:20Z"
@@ -477,6 +509,8 @@
               "medium": 0,
               "small": 0
             },
+            "latitude": 55.771774,
+            "longitude": 138.027786,
             "name": "Alasa Industries",
             "type": "Settlement",
             "updateTime": "2026-11-27T16:38:30Z"
@@ -489,6 +523,8 @@
               "medium": 0,
               "small": 0
             },
+            "latitude": 16.720062,
+            "longitude": 58.201881,
             "name": "Fraser Industrial Moulding",
             "type": "Settlement",
             "updateTime": "2026-11-24T23:45:15Z"
@@ -501,6 +537,8 @@
               "medium": 1,
               "small": 0
             },
+            "latitude": -7.064433,
+            "longitude": 124.148499,
             "name": "Bourne Mining Installation",
             "type": "Settlement",
             "updateTime": "2026-11-18T01:59:34Z"
@@ -513,6 +551,8 @@
               "medium": 0,
               "small": 0
             },
+            "latitude": 21.664417,
+            "longitude": 44.65345,
             "name": "Vadamootoo Mining Base",
             "type": "Settlement",
             "updateTime": "2026-11-29T17:24:43Z"
@@ -525,6 +565,8 @@
               "medium": 0,
               "small": 0
             },
+            "latitude": 13.901789,
+            "longitude": -156.882843,
             "name": "Dewsnap Prospecting Station",
             "type": "Settlement",
             "updateTime": "2026-11-29T17:35:07Z"
@@ -602,6 +644,8 @@
               "medium": 0,
               "small": 2
             },
+            "latitude": -0.566916,
+            "longitude": -42.025517,
             "name": "Ikeda Tourist Zone",
             "type": "Settlement",
             "updateTime": "2026-11-29T09:24:05Z"
@@ -645,6 +689,8 @@
               "medium": 0,
               "small": 2
             },
+            "latitude": 15.98103,
+            "longitude": 105.304863,
             "name": "Kvitka's Origin",
             "type": "Settlement",
             "updateTime": "2026-11-22T23:35:20Z"
@@ -688,6 +734,8 @@
               "medium": 1,
               "small": 0
             },
+            "latitude": -4.784005,
+            "longitude": 123.677841,
             "name": "Ndiaye Hospitality Complex",
             "type": "Settlement",
             "updateTime": "2026-11-30T18:38:19Z"
@@ -731,6 +779,8 @@
               "medium": 0,
               "small": 2
             },
+            "latitude": 5.573018,
+            "longitude": -137.177673,
             "name": "Bibeau's Wandering",
             "type": "Settlement",
             "updateTime": "2026-11-26T14:28:50Z"
@@ -803,6 +853,8 @@
               "medium": 3,
               "small": 2
             },
+            "latitude": -23.445454,
+            "longitude": -68.30304,
             "name": "Dekker's Yard",
             "type": "Planetary Outpost",
             "updateTime": "2026-11-30T22:08:05Z"
@@ -815,6 +867,8 @@
               "medium": 1,
               "small": 0
             },
+            "latitude": 15.876635,
+            "longitude": -77.022636,
             "name": "Mendy Excavation Site",
             "type": "Settlement",
             "updateTime": "2026-11-29T17:56:46Z"
@@ -827,6 +881,8 @@
               "medium": 0,
               "small": 0
             },
+            "latitude": 64.294823,
+            "longitude": 43.048553,
             "name": "Mathibeli Excavation Station",
             "type": "Settlement",
             "updateTime": "2026-11-28T14:10:32Z"
@@ -839,6 +895,8 @@
               "medium": 0,
               "small": 2
             },
+            "latitude": -18.407192,
+            "longitude": 98.8358,
             "name": "Aithal Garrison",
             "type": "Settlement",
             "updateTime": "2026-11-25T01:19:11Z"
@@ -851,6 +909,8 @@
               "medium": 0,
               "small": 2
             },
+            "latitude": -14.894776,
+            "longitude": 124.061417,
             "name": "Banyard Command Outpost",
             "type": "Settlement",
             "updateTime": "2026-10-30T23:49:55Z"
@@ -928,6 +988,8 @@
               "medium": 0,
               "small": 1
             },
+            "latitude": 30.285149,
+            "longitude": -53.585114,
             "name": "Lamar's Prospect",
             "type": "Settlement",
             "updateTime": "2026-11-29T18:12:52Z"
@@ -940,6 +1002,8 @@
               "medium": 0,
               "small": 1
             },
+            "latitude": -72.680397,
+            "longitude": 71.592476,
             "name": "Deshpande Mining Exchange",
             "type": "Settlement",
             "updateTime": "2026-11-26T14:43:22Z"
@@ -952,6 +1016,8 @@
               "medium": 0,
               "small": 0
             },
+            "latitude": -9.216118,
+            "longitude": 141.240616,
             "name": "Abimbola Metallurgic Reserve",
             "type": "Settlement",
             "updateTime": "2026-11-18T14:35:50Z"
@@ -964,6 +1030,8 @@
               "medium": 1,
               "small": 0
             },
+            "latitude": -32.973621,
+            "longitude": 53.197197,
             "name": "Hirano Mineralogic Territory",
             "type": "Settlement",
             "updateTime": "2026-11-27T15:35:56Z"
@@ -976,6 +1044,8 @@
               "medium": 0,
               "small": 2
             },
+            "latitude": 11.088879,
+            "longitude": 128.413605,
             "name": "Pavlenko's Reception",
             "type": "Settlement",
             "updateTime": "2026-11-27T20:36:29Z"
@@ -988,6 +1058,8 @@
               "medium": 0,
               "small": 0
             },
+            "latitude": -11.779436,
+            "longitude": 45.013588,
             "name": "Avery Manufacturing Hub",
             "type": "Settlement",
             "updateTime": "2026-11-27T17:18:16Z"
@@ -1031,6 +1103,8 @@
               "medium": 0,
               "small": 2
             },
+            "latitude": 42.110569,
+            "longitude": -165.312408,
             "name": "Correa Entertainment Complex",
             "type": "Settlement",
             "updateTime": "2026-11-30T18:28:45Z"
@@ -1074,6 +1148,8 @@
               "medium": 1,
               "small": 0
             },
+            "latitude": 59.098145,
+            "longitude": -115.86956,
             "name": "Oshpak's House",
             "type": "Settlement",
             "updateTime": "2026-11-24T20:34:41Z"
@@ -1117,6 +1193,8 @@
               "medium": 0,
               "small": 1
             },
+            "latitude": -39.756947,
+            "longitude": 142.565994,
             "name": "Navarrete's Prospect",
             "type": "Settlement",
             "updateTime": "2026-11-24T21:50:37Z"
@@ -1129,6 +1207,8 @@
               "medium": 0,
               "small": 0
             },
+            "latitude": -37.789429,
+            "longitude": -45.179504,
             "name": "Amos Mining Hub",
             "type": "Settlement",
             "updateTime": "2026-11-08T05:44:16Z"
@@ -1141,6 +1221,8 @@
               "medium": 0,
               "small": 1
             },
+            "latitude": -13.721315,
+            "longitude": 127.214546,
             "name": "Shen Extraction Rigs",
             "type": "Settlement",
             "updateTime": "2026-11-27T17:11:48Z"
@@ -1153,6 +1235,8 @@
               "medium": 0,
               "small": 2
             },
+            "latitude": 42.884163,
+            "longitude": 83.284119,
             "name": "Indongo Bay",
             "type": "Settlement",
             "updateTime": "2026-10-26T12:54:53Z"
@@ -1329,6 +1413,8 @@
               "medium": 0,
               "small": 2
             },
+            "latitude": -16.208212,
+            "longitude": -147.485886,
             "name": "Sakurai Tourism Complex",
             "type": "Settlement",
             "updateTime": "2026-09-23T08:36:54Z"
@@ -1341,6 +1427,8 @@
               "medium": 1,
               "small": 0
             },
+            "latitude": 21.003275,
+            "longitude": 100.762245,
             "name": "Tsarenko Prospecting Exchange",
             "type": "Settlement",
             "updateTime": "2026-11-27T01:17:49Z"
@@ -1384,6 +1472,8 @@
               "medium": 0,
               "small": 2
             },
+            "latitude": 45.798698,
+            "longitude": -86.300232,
             "name": "Walachnia's Gate",
             "type": "Settlement",
             "updateTime": "2026-11-27T17:39:11Z"
@@ -1396,6 +1486,8 @@
               "medium": 0,
               "small": 1
             },
+            "latitude": 22.613714,
+            "longitude": 51.243835,
             "name": "Uutoni Extraction Platform",
             "type": "Settlement",
             "updateTime": "2026-11-30T20:15:24Z"
@@ -1436,6 +1528,8 @@
               "medium": 0,
               "small": 2
             },
+            "latitude": -55.076649,
+            "longitude": 155.917053,
             "name": "Beauchene's Horizon",
             "type": "Settlement",
             "updateTime": "2026-11-29T02:05:39Z"
@@ -1476,6 +1570,8 @@
               "medium": 0,
               "small": 2
             },
+            "latitude": 82.488197,
+            "longitude": -74.533958,
             "name": "Ji's Slumber",
             "type": "Settlement",
             "updateTime": "2026-08-11T08:00:44Z"
@@ -1488,6 +1584,8 @@
               "medium": 1,
               "small": 0
             },
+            "latitude": -17.515413,
+            "longitude": -167.744446,
             "name": "Avery Excavation Hub",
             "type": "Settlement",
             "updateTime": "2026-11-16T06:25:57Z"
@@ -1531,6 +1629,8 @@
               "medium": 0,
               "small": 2
             },
+            "latitude": -22.463266,
+            "longitude": -69.616058,
             "name": "Seidel's Globe",
             "type": "Settlement",
             "updateTime": "2026-11-26T14:20:58Z"
@@ -1543,6 +1643,8 @@
               "medium": 1,
               "small": 0
             },
+            "latitude": 32.888855,
+            "longitude": -68.250229,
             "name": "Fincham Drilling Hub",
             "type": "Settlement",
             "updateTime": "2026-11-27T19:50:51Z"
@@ -1555,6 +1657,8 @@
               "medium": 0,
               "small": 1
             },
+            "latitude": -53.291897,
+            "longitude": 152.605118,
             "name": "Yamashita Excavation Territory",
             "type": "Settlement",
             "updateTime": "2026-11-30T00:47:33Z"
@@ -1567,6 +1671,8 @@
               "medium": 0,
               "small": 0
             },
+            "latitude": -29.167067,
+            "longitude": -141.193253,
             "name": "Florianz Mining Prospect",
             "type": "Settlement",
             "updateTime": "2026-11-25T17:09:03Z"
@@ -1579,6 +1685,8 @@
               "medium": 0,
               "small": 1
             },
+            "latitude": -52.387451,
+            "longitude": -16.248707,
             "name": "Awolowo Mineralogic Base",
             "type": "Settlement",
             "updateTime": "2026-11-22T23:45:58Z"
@@ -1619,6 +1727,8 @@
               "medium": 1,
               "small": 0
             },
+            "latitude": -37.348656,
+            "longitude": -109.585075,
             "name": "Hao's Steal",
             "type": "Settlement",
             "updateTime": "2026-09-18T23:59:05Z"
@@ -1688,6 +1798,8 @@
               "medium": 0,
               "small": 1
             },
+            "latitude": -26.919907,
+            "longitude": -131.354279,
             "name": "Ponomarenko's Drilling",
             "type": "Settlement",
             "updateTime": "2026-11-13T17:22:33Z"
@@ -1728,6 +1840,8 @@
               "medium": 0,
               "small": 2
             },
+            "latitude": -68.893768,
+            "longitude": -136.679184,
             "name": "Adebisi Hospitality Zone",
             "type": "Settlement",
             "updateTime": "2026-11-29T10:10:31Z"

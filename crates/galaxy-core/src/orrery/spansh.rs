@@ -133,6 +133,11 @@ struct RawStation {
     landing_pads: Option<Pads>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     update_time: Option<String>,
+    /// Surface ports and settlements only.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    latitude: Option<f64>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    longitude: Option<f64>,
 }
 
 #[derive(Deserialize, Serialize)]
@@ -179,6 +184,7 @@ fn station(s: RawStation, surface_body: Option<u32>) -> Option<StationRec> {
         market_id: s.id,
         distance_ls: s.distance_to_arrival,
         updated_at: unix(s.update_time.as_deref()),
+        coords: surface_body.and(s.latitude.zip(s.longitude)),
         surface_body,
         edsm_body: None,
     })
@@ -284,6 +290,17 @@ mod tests {
         let slim = slim(raw).unwrap();
         assert_eq!(parse(&slim).unwrap(), parse(raw).unwrap());
         assert!(!slim.contains("\"market\""));
+    }
+
+    #[test]
+    fn surface_stations_keep_coordinates_through_slim() {
+        let raw = include_str!("fixtures/sol.json");
+        assert!(slim(raw).unwrap().contains("\"latitude\""));
+        let s = parse(raw).unwrap();
+        assert!(s.stations.iter().filter(|st| st.surface_body.is_some()).all(|st| st.coords.is_some()));
+        assert!(s.stations.iter().filter(|st| st.surface_body.is_none()).all(|st| st.coords.is_none()));
+        let walz = s.stations.iter().find(|st| st.name == "Walz Depot").unwrap();
+        assert_eq!(walz.coords, Some((-50.540871, -41.765411)));
     }
 
     #[test]

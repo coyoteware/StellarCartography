@@ -119,6 +119,8 @@
               "medium": 4,
               "small": 4
             },
+            "latitude": -32.605438,
+            "longitude": -158.197678,
             "name": "Colonia Hub",
             "type": "Planetary Outpost",
             "updateTime": "2026-11-30T23:06:45Z"
@@ -131,6 +133,8 @@
               "medium": 0,
               "small": 2
             },
+            "latitude": -56.772282,
+            "longitude": -161.5224,
             "name": "Fiorentino Hydroponics Estate",
             "type": "Settlement",
             "updateTime": "2026-11-30T18:59:43Z"
@@ -143,6 +147,8 @@
               "medium": 0,
               "small": 2
             },
+            "latitude": 15.46585,
+            "longitude": 178.902344,
             "name": "Shore Cultivation Collection",
             "type": "Settlement",
             "updateTime": "2026-11-28T02:11:26Z"
@@ -155,6 +161,8 @@
               "medium": 0,
               "small": 1
             },
+            "latitude": -12.609496,
+            "longitude": 124.958832,
             "name": "Bevis Agricultural Complex",
             "type": "Settlement",
             "updateTime": "2026-11-29T18:22:28Z"
@@ -167,6 +175,8 @@
               "medium": 0,
               "small": 1
             },
+            "latitude": 56.877911,
+            "longitude": -157.414093,
             "name": "Edwards Foods",
             "type": "Settlement",
             "updateTime": "2026-11-29T21:10:56Z"
@@ -179,6 +189,8 @@
               "medium": 0,
               "small": 1
             },
+            "latitude": -50.268318,
+            "longitude": -63.979019,
             "name": "Akinyemi Horticultural Market",
             "type": "Settlement",
             "updateTime": "2026-11-28T04:56:10Z"
@@ -191,6 +203,8 @@
               "medium": 0,
               "small": 1
             },
+            "latitude": 36.406155,
+            "longitude": 84.530022,
             "name": "Hasegawa Agricultural Garden",
             "type": "Settlement",
             "updateTime": "2026-11-24T19:31:16Z"
@@ -203,6 +217,8 @@
               "medium": 0,
               "small": 0
             },
+            "latitude": -53.304688,
+            "longitude": 60.63084,
             "name": "Otto's Foundry",
             "type": "Settlement",
             "updateTime": "2026-11-28T05:14:08Z"
@@ -451,6 +467,8 @@
               "medium": 0,
               "small": 1
             },
+            "latitude": -3.871246,
+            "longitude": -141.293198,
             "name": "Diawara Biochemical Facility",
             "type": "Settlement",
             "updateTime": "2026-11-29T04:52:13Z"
@@ -500,6 +518,8 @@
               "medium": 0,
               "small": 1
             },
+            "latitude": 51.884029,
+            "longitude": 173.423203,
             "name": "Lavoie Genetics Institution",
             "type": "Settlement",
             "updateTime": "2026-11-30T18:56:20Z"
@@ -512,6 +532,8 @@
               "medium": 0,
               "small": 2
             },
+            "latitude": -6.918193,
+            "longitude": 101.456589,
             "name": "Soria Hydroponics Garden",
             "type": "Settlement",
             "updateTime": "2026-11-29T13:31:22Z"
@@ -524,6 +546,8 @@
               "medium": 0,
               "small": 2
             },
+            "latitude": 44.316097,
+            "longitude": -90.613297,
             "name": "Hahn Hydroponics Collection",
             "type": "Settlement",
             "updateTime": "2026-11-29T17:43:31Z"
@@ -536,6 +560,8 @@
               "medium": 0,
               "small": 0
             },
+            "latitude": -47.808601,
+            "longitude": -160.743118,
             "name": "Qian Synthetics Exchange",
             "type": "Settlement",
             "updateTime": "2026-11-29T13:21:47Z"
@@ -548,6 +574,8 @@
               "medium": 0,
               "small": 0
             },
+            "latitude": -18.436836,
+            "longitude": -48.969982,
             "name": "Romano Drilling Facility",
             "type": "Settlement",
             "updateTime": "2026-11-29T17:39:14Z"
@@ -560,6 +588,8 @@
               "medium": 0,
               "small": 0
             },
+            "latitude": -33.281101,
+            "longitude": -13.084467,
             "name": "Chernenko Dredging Installation",
             "type": "Settlement",
             "updateTime": "2026-11-30T23:12:25Z"
@@ -606,6 +636,8 @@
               "medium": 0,
               "small": 1
             },
+            "latitude": 10.299821,
+            "longitude": 151.293579,
             "name": "Umburter Research Expedition",
             "type": "Settlement",
             "updateTime": "2026-11-29T18:03:49Z"
@@ -747,6 +779,8 @@
         "stations": [
           {
             "id": 128761388,
+            "latitude": -4.391983,
+            "longitude": 127.350151,
             "name": "Piccard's Horizons",
             "updateTime": "2026-11-28T20:12:29Z"
           },
@@ -758,6 +792,8 @@
               "medium": 0,
               "small": 1
             },
+            "latitude": -12.269425,
+            "longitude": -122.703354,
             "name": "Worster Botanical Farm",
             "type": "Settlement",
             "updateTime": "2026-11-29T14:13:13Z"
@@ -770,6 +806,8 @@
               "medium": 0,
               "small": 2
             },
+            "latitude": -76.90773,
+            "longitude": -156.406143,
             "name": "Rayne Horticultural Nursery",
             "type": "Settlement",
             "updateTime": "2026-11-27T18:23:31Z"
@@ -782,6 +820,8 @@
               "medium": 0,
               "small": 1
             },
+            "latitude": 57.162773,
+            "longitude": 121.888603,
             "name": "Chukwunyelu Mining Platform",
             "type": "Settlement",
             "updateTime": "2026-11-28T22:52:34Z"
@@ -860,6 +900,8 @@
               "medium": 0,
               "small": 0
             },
+            "latitude": -12.606318,
+            "longitude": -149.013672,
             "name": "Konig Synthetics Enterprise",
             "type": "Settlement",
             "updateTime": "2026-11-28T16:43:59Z"
@@ -872,6 +914,8 @@
               "medium": 0,
               "small": 0
             },
+            "latitude": 75.074669,
+            "longitude": 97.913834,
             "name": "Taylor Engineering Foundry",
             "type": "Settlement",
             "updateTime": "2026-11-28T18:43:40Z"
@@ -884,6 +928,8 @@
               "medium": 0,
               "small": 2
             },
+            "latitude": -25.663822,
+            "longitude": 129.606262,
             "name": "Albrecht Hydroponics Hub",
             "type": "Settlement",
             "updateTime": "2026-11-30T19:39:00Z"
@@ -896,6 +942,8 @@
               "medium": 0,
               "small": 2
             },
+            "latitude": 38.510677,
+            "longitude": -112.436668,
             "name": "Busch Horticultural Hub",
             "type": "Settlement",
             "updateTime": "2026-11-29T21:04:04Z"
@@ -908,6 +956,8 @@
               "medium": 0,
               "small": 2
             },
+            "latitude": -25.088684,
+            "longitude": -53.430038,
             "name": "Schneider Agricultural Hub",
             "type": "Settlement",
             "updateTime": "2026-11-30T19:29:36Z"
@@ -920,6 +970,8 @@
               "medium": 0,
               "small": 1
             },
+            "latitude": 63.755638,
+            "longitude": 63.912315,
             "name": "Kotsubinsky Hydroponics Centre",
             "type": "Settlement",
             "updateTime": "2026-11-25T11:38:21Z"
@@ -932,6 +984,8 @@
               "medium": 0,
               "small": 1
             },
+            "latitude": -30.917255,
+            "longitude": 60.471306,
             "name": "Bell Agricultural Complex",
             "type": "Settlement",
             "updateTime": "2026-11-30T10:50:11Z"
@@ -944,6 +998,8 @@
               "medium": 0,
               "small": 1
             },
+            "latitude": 16.415367,
+            "longitude": -78.495903,
             "name": "Mani Biological Site",
             "type": "Settlement",
             "updateTime": "2026-11-29T03:59:12Z"
@@ -990,6 +1046,8 @@
               "medium": 0,
               "small": 0
             },
+            "latitude": -60.741653,
+            "longitude": -121.998245,
             "name": "Bak Industrial Facility",
             "type": "Settlement",
             "updateTime": "2026-11-29T23:58:29Z"
@@ -1002,6 +1060,8 @@
               "medium": 0,
               "small": 2
             },
+            "latitude": 78.631905,
+            "longitude": 157.843918,
             "name": "Nakajima Horticultural Estate",
             "type": "Settlement",
             "updateTime": "2026-11-29T22:51:20Z"
@@ -1014,6 +1074,8 @@
               "medium": 0,
               "small": 1
             },
+            "latitude": -49.753197,
+            "longitude": 124.894928,
             "name": "Hully Horticultural Garden",
             "type": "Settlement",
             "updateTime": "2026-11-27T16:50:42Z"
@@ -1026,6 +1088,8 @@
               "medium": 0,
               "small": 1
             },
+            "latitude": 33.547958,
+            "longitude": -169.201904,
             "name": "Hasegawa Botanical Nursery",
             "type": "Settlement",
             "updateTime": "2026-11-28T22:37:36Z"
@@ -1038,6 +1102,8 @@
               "medium": 0,
               "small": 1
             },
+            "latitude": -38.509098,
+            "longitude": -67.09024,
             "name": "Eesuola Biochemical Exploration",
             "type": "Settlement",
             "updateTime": "2026-11-28T16:51:56Z"
@@ -1084,6 +1150,8 @@
               "medium": 0,
               "small": 0
             },
+            "latitude": -46.486614,
+            "longitude": -154.280869,
             "name": "Barthwal Synthetics Plant",
             "type": "Settlement",
             "updateTime": "2026-11-29T20:26:52Z"
@@ -1096,6 +1164,8 @@
               "medium": 0,
               "small": 0
             },
+            "latitude": 4.509127,
+            "longitude": 113.827118,
             "name": "Arias Industrial Installation",
             "type": "Settlement",
             "updateTime": "2026-11-25T07:54:07Z"
@@ -1108,6 +1178,8 @@
               "medium": 0,
               "small": 2
             },
+            "latitude": -14.189836,
+            "longitude": 91.738754,
             "name": "Bogacki Horticultural Nursery",
             "type": "Settlement",
             "updateTime": "2026-11-21T14:46:29Z"
@@ -1120,6 +1192,8 @@
               "medium": 0,
               "small": 2
             },
+            "latitude": 7.949349,
+            "longitude": -107.636932,
             "name": "Olanrewaju Cultivation Complex",
             "type": "Settlement",
             "updateTime": "2026-11-29T05:06:21Z"
@@ -1132,6 +1206,8 @@
               "medium": 0,
               "small": 1
             },
+            "latitude": -41.064808,
+            "longitude": -46.755054,
             "name": "Soulier Horticultural Complex",
             "type": "Settlement",
             "updateTime": "2026-11-29T02:20:49Z"
@@ -1144,6 +1220,8 @@
               "medium": 0,
               "small": 1
             },
+            "latitude": 57.998184,
+            "longitude": 31.287376,
             "name": "Hidalgo Cultivation Centre",
             "type": "Settlement",
             "updateTime": "2026-11-25T07:40:26Z"
@@ -1156,6 +1234,8 @@
               "medium": 0,
               "small": 1
             },
+            "latitude": -69.982269,
+            "longitude": 42.728825,
             "name": "Frost Cultivation Hub",
             "type": "Settlement",
             "updateTime": "2026-11-29T18:15:20Z"
@@ -1168,6 +1248,8 @@
               "medium": 0,
               "small": 1
             },
+            "latitude": 25.562664,
+            "longitude": -12.494407,
             "name": "Dragomanov Analysis Centre",
             "type": "Settlement",
             "updateTime": "2026-11-30T20:05:47Z"
@@ -1314,6 +1396,8 @@
               "medium": 0,
               "small": 0
             },
+            "latitude": -39.356297,
+            "longitude": -156.437119,
             "name": "Degefa Industrial Enterprise",
             "type": "Settlement",
             "updateTime": "2026-11-29T11:55:02Z"
@@ -1326,6 +1410,8 @@
               "medium": 0,
               "small": 0
             },
+            "latitude": 20.77173,
+            "longitude": 165.764359,
             "name": "Alvarado Synthetics Complex",
             "type": "Settlement",
             "updateTime": "2026-11-28T11:31:15Z"
@@ -1338,6 +1424,8 @@
               "medium": 0,
               "small": 1
             },
+            "latitude": -59.679775,
+            "longitude": 169.813278,
             "name": "Faconti Industrial Productions",
             "type": "Settlement",
             "updateTime": "2026-11-30T20:22:17Z"
@@ -1350,6 +1438,8 @@
               "medium": 0,
               "small": 1
             },
+            "latitude": 12.174897,
+            "longitude": -164.709488,
             "name": "Khmelnytsky Biochemical Complex",
             "type": "Settlement",
             "updateTime": "2026-11-15T04:19:28Z"
@@ -1425,6 +1515,8 @@
               "medium": 0,
               "small": 0
             },
+            "latitude": -8.070137,
+            "longitude": 52.552708,
             "name": "Cartier's Productions",
             "type": "Settlement",
             "updateTime": "2026-11-28T22:44:17Z"
@@ -1437,6 +1529,8 @@
               "medium": 0,
               "small": 0
             },
+            "latitude": -11.830662,
+            "longitude": -60.075005,
             "name": "Vinet Synthetics Hub",
             "type": "Settlement",
             "updateTime": "2026-11-27T15:34:17Z"
@@ -1449,6 +1543,8 @@
               "medium": 0,
               "small": 0
             },
+            "latitude": -47.663219,
+            "longitude": 102.88237,
             "name": "Flores Industrial Moulding",
             "type": "Settlement",
             "updateTime": "2026-11-16T05:43:53Z"
@@ -1461,6 +1557,8 @@
               "medium": 0,
               "small": 1
             },
+            "latitude": 59.473633,
+            "longitude": 87.500298,
             "name": "Hashimoto Genetics Assembly",
             "type": "Settlement",
             "updateTime": "2026-11-23T15:19:37Z"
@@ -1504,6 +1602,8 @@
               "medium": 0,
               "small": 0
             },
+            "latitude": 17.245279,
+            "longitude": -44.745689,
             "name": "Nnadi Engineering Forge",
             "type": "Settlement",
             "updateTime": "2026-11-29T18:30:27Z"
@@ -1516,6 +1616,8 @@
               "medium": 0,
               "small": 0
             },
+            "latitude": 17.401766,
+            "longitude": -107.686966,
             "name": "Anenih Synthetics Moulding",
             "type": "Settlement",
             "updateTime": "2026-11-29T19:05:00Z"
@@ -1528,6 +1630,8 @@
               "medium": 0,
               "small": 0
             },
+            "latitude": -5.408044,
+            "longitude": -128.612106,
             "name": "Flanagan Chemical Installation",
             "type": "Settlement",
             "updateTime": "2026-11-27T17:48:19Z"
@@ -1540,6 +1644,8 @@
               "medium": 0,
               "small": 3
             },
+            "latitude": -11.840318,
+            "longitude": 128.786682,
             "name": "Laflamme Astrophysics Institution",
             "type": "Settlement",
             "updateTime": "2026-11-12T22:40:25Z"
@@ -1583,6 +1689,8 @@
               "medium": 0,
               "small": 1
             },
+            "latitude": -62.220901,
+            "longitude": -164.393646,
             "name": "Knapper Astrophysics Complex",
             "type": "Settlement",
             "updateTime": "2026-11-30T15:48:26Z"
@@ -1626,6 +1734,8 @@
               "medium": 0,
               "small": 3
             },
+            "latitude": -34.963436,
+            "longitude": 96.450562,
             "name": "Hahm's Biochemicals",
             "type": "Settlement",
             "updateTime": "2026-11-30T15:41:05Z"
@@ -1638,6 +1748,8 @@
               "medium": 0,
               "small": 1
             },
+            "latitude": 22.674704,
+            "longitude": -114.826408,
             "name": "Sato Industrial Site",
             "type": "Settlement",
             "updateTime": "2026-11-21T23:40:31Z"
@@ -1681,6 +1793,8 @@
               "medium": 0,
               "small": 1
             },
+            "latitude": 0.329148,
+            "longitude": 87.129036,
             "name": "Etienam Analysis Institution",
             "type": "Settlement",
             "updateTime": "2026-11-23T21:03:47Z"
@@ -1724,6 +1838,8 @@
               "medium": 2,
               "small": 4
             },
+            "latitude": -14.581034,
+            "longitude": 145.431061,
             "name": "Holloway Biology Centre",
             "type": "Planetary Outpost",
             "updateTime": "2026-11-29T17:54:24Z"
@@ -1736,6 +1852,8 @@
               "medium": 0,
               "small": 3
             },
+            "latitude": -15.54923,
+            "longitude": -95.763123,
             "name": "Rossi Biochemical Site",
             "type": "Settlement",
             "updateTime": "2026-11-29T02:42:16Z"
@@ -1748,6 +1866,8 @@
               "medium": 0,
               "small": 0
             },
+            "latitude": 49.250011,
+            "longitude": 98.310837,
             "name": "Schneider Industrial Depot",
             "type": "Settlement",
             "updateTime": "2026-11-19T15:21:46Z"
@@ -1760,6 +1880,8 @@
               "medium": 0,
               "small": 0
             },
+            "latitude": 23.654444,
+            "longitude": -171.614838,
             "name": "Maldonado Chemical Depot",
             "type": "Settlement",
             "updateTime": "2026-11-23T18:56:57Z"
@@ -1772,6 +1894,8 @@
               "medium": 0,
               "small": 0
             },
+            "latitude": 28.12295,
+            "longitude": 96.661171,
             "name": "Loeffler Synthetics Silo",
             "type": "Settlement",
             "updateTime": "2026-11-29T20:16:39Z"
@@ -1784,6 +1908,8 @@
               "medium": 0,
               "small": 2
             },
+            "latitude": -30.016127,
+            "longitude": 171.719055,
             "name": "Davidenko Nutrition Hub",
             "type": "Settlement",
             "updateTime": "2026-11-22T21:02:01Z"
@@ -1796,6 +1922,8 @@
               "medium": 0,
               "small": 1
             },
+            "latitude": -14.288811,
+            "longitude": -13.457255,
             "name": "Kotyschenko Horticultural Biome",
             "type": "Settlement",
             "updateTime": "2026-11-22T22:46:36Z"

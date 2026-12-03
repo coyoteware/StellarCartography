@@ -96,6 +96,9 @@ pub struct StationRec {
     pub updated_at: Option<f64>,
     /// The body a surface port or settlement stands on.
     pub surface_body: Option<u32>,
+    /// Where on that body: (latitude, longitude) in degrees. Surface
+    /// stations only.
+    pub coords: Option<(f64, f64)>,
     /// The body EDSM says the station belongs to, by name.
     pub edsm_body: Option<String>,
     pub carrier: bool,
@@ -169,6 +172,10 @@ pub struct MapStation {
     pub carrier: bool,
     /// Its body's position: no source gives station orbits.
     pub position: V3,
+    /// Where on its body a surface station stands, in degrees (north and
+    /// east positive); null for everything else.
+    pub latitude: Option<f64>,
+    pub longitude: Option<f64>,
 }
 
 /// Everything the system map draws, for one moment.
@@ -211,6 +218,21 @@ pub fn apply_edsm_links(input: &mut SystemBodies, links: &[(String, String)]) {
     for st in &mut input.stations {
         if let Some((_, body)) = links.iter().find(|(name, _)| name.eq_ignore_ascii_case(&st.name)) {
             st.edsm_body = Some(body.clone());
+        }
+    }
+}
+
+/// Fills in where surface stations stand from EDSM's station list, for
+/// those the main answer has no coordinates for. Matched by MarketID when
+/// both have one, else by name; coordinates already there are kept.
+pub fn apply_edsm_coords(input: &mut SystemBodies, coords: &[edsm::StationCoords]) {
+    for st in input.stations.iter_mut().filter(|s| s.surface_body.is_some() && s.coords.is_none()) {
+        let found = coords.iter().find(|c| match (c.market_id, st.market_id) {
+            (Some(a), Some(b)) => a == b,
+            _ => c.name.eq_ignore_ascii_case(&st.name),
+        });
+        if let Some(c) = found {
+            st.coords = Some((c.latitude, c.longitude));
         }
     }
 }
@@ -339,7 +361,10 @@ pub fn build(input: &SystemBodies, at: f64) -> SystemMap {
             } else {
                 (None, StationLink::Unknown)
             };
+            let coords = st.coords.filter(|_| link == StationLink::Surface);
             MapStation {
+                latitude: coords.map(|c| c.0),
+                longitude: coords.map(|c| c.1),
                 name: st.name.clone(),
                 kind: st.kind.clone(),
                 max_pad: st.max_pad.clone(),
@@ -484,6 +509,43 @@ mod tests {
         assert!(!named(&m, "Shinrarta Dezhra AB 1").moon);
         let m = build(&sol(), 1_796_000_000.0);
         assert!(named(&m, "Moon").moon && !named(&m, "Earth").moon && !named(&m, "Sol").moon);
+    }
+
+    #[test]
+    fn surface_stations_carry_coordinates() {
+        let m = build(&sol(), 1_796_000_000.0);
+        let walz = m.stations.iter().find(|s| s.name == "Walz Depot").unwrap();
+        assert_eq!((walz.latitude, walz.longitude), (Some(-50.540871), Some(-41.765411)));
+        let surface: Vec<_> = m.stations.iter().filter(|s| s.link == StationLink::Surface).collect();
+        assert!(!surface.is_empty() && surface.iter().all(|s| s.latitude.is_some() && s.longitude.is_some()));
+        assert!(m.stations.iter().filter(|s| s.link != StationLink::Surface).all(|s| s.latitude.is_none() && s.longitude.is_none()));
+        let json = serde_json::to_value(&m).unwrap();
+        let daedalus = json["stations"].as_array().unwrap().iter().find(|s| s["name"] == "Daedalus").unwrap();
+        assert!(daedalus["latitude"].is_null(), "serialised as null, not left out");
+        assert!(daedalus.as_object().unwrap().contains_key("latitude"));
+    }
+
+    #[test]
+    fn edsm_fills_missing_surface_coordinates_only() {
+        let mut s = sol();
+        let station = |s: &SystemBodies, n: &str| s.stations.iter().find(|x| x.name == n).unwrap().clone();
+        let (ehrlich, furukawa, daedalus) = (station(&s, "Ehrlich City"), station(&s, "Furukawa Enterprise"), station(&s, "Daedalus"));
+        for st in s.stations.iter_mut().filter(|x| x.name == "Walz Depot" || x.name == "Furukawa Enterprise") {
+            st.coords = None;
+        }
+        apply_edsm_coords(
+            &mut s,
+            &[
+                edsm::StationCoords { name: "WALZ DEPOT".into(), market_id: None, latitude: 1.0, longitude: 2.0 },
+                edsm::StationCoords { name: "renamed".into(), market_id: furukawa.market_id, latitude: 3.0, longitude: 4.0 },
+                edsm::StationCoords { name: "Ehrlich City".into(), market_id: ehrlich.market_id, latitude: 9.0, longitude: 9.0 },
+                edsm::StationCoords { name: "Daedalus".into(), market_id: daedalus.market_id, latitude: 5.0, longitude: 6.0 },
+            ],
+        );
+        assert_eq!(station(&s, "Walz Depot").coords, Some((1.0, 2.0)), "by name");
+        assert_eq!(station(&s, "Furukawa Enterprise").coords, Some((3.0, 4.0)), "by MarketID");
+        assert_eq!(station(&s, "Ehrlich City").coords, ehrlich.coords, "never overwritten");
+        assert_eq!(station(&s, "Daedalus").coords, None, "orbital stations get none");
     }
 
     #[test]

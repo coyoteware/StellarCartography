@@ -91,27 +91,37 @@
               "medium": 3,
               "small": 2
             },
+            "latitude": 27.468969,
+            "longitude": -18.490265,
             "name": "Jameson Base",
             "type": "Planetary Outpost",
             "updateTime": "2026-11-30T22:07:34Z"
           },
           {
             "id": 3534249216,
+            "latitude": 3.481123,
+            "longitude": -167.943146,
             "name": "Nixon Enterprise",
             "updateTime": "2026-11-28T04:36:33Z"
           },
           {
             "id": 3534249728,
+            "latitude": 49.042622,
+            "longitude": 101.441811,
             "name": "Burke Beacon",
             "updateTime": "2026-11-21T04:28:08Z"
           },
           {
             "id": 3534250240,
+            "latitude": 6.969735,
+            "longitude": -146.188202,
             "name": "Wandrei Base",
             "updateTime": "2026-11-20T19:15:24Z"
           },
           {
             "id": 3534250496,
+            "latitude": -35.015862,
+            "longitude": -66.871422,
             "name": "Wolfe Reach",
             "updateTime": "2026-11-27T05:25:43Z"
           },
@@ -123,6 +133,8 @@
               "medium": 0,
               "small": 2
             },
+            "latitude": -76.023865,
+            "longitude": -78.037476,
             "name": "Hardy Tourism Resort",
             "type": "Settlement",
             "updateTime": "2026-11-24T18:36:54Z"
@@ -135,6 +147,8 @@
               "medium": 0,
               "small": 0
             },
+            "latitude": 52.840977,
+            "longitude": -37.084858,
             "name": "Oyekan Chemical Base",
             "type": "Settlement",
             "updateTime": "2026-11-29T22:20:02Z"
@@ -178,6 +192,8 @@
               "medium": 4,
               "small": 4
             },
+            "latitude": -42.632648,
+            "longitude": 89.035202,
             "name": "Maler Works",
             "type": "Planetary Outpost",
             "updateTime": "2026-11-30T16:58:53Z"
@@ -190,6 +206,8 @@
               "medium": 0,
               "small": 2
             },
+            "latitude": 5.690282,
+            "longitude": -177.864899,
             "name": "Henry Botanical Holdings",
             "type": "Settlement",
             "updateTime": "2026-11-29T22:02:17Z"
@@ -202,6 +220,8 @@
               "medium": 0,
               "small": 2
             },
+            "latitude": 59.842068,
+            "longitude": 113.775345,
             "name": "Sirko Horticultural Garden",
             "type": "Settlement",
             "updateTime": "2026-11-30T14:55:08Z"
@@ -214,6 +234,8 @@
               "medium": 0,
               "small": 1
             },
+            "latitude": -9.401943,
+            "longitude": -109.094177,
             "name": "Polischuk Agricultural Biosphere",
             "type": "Settlement",
             "updateTime": "2026-11-29T03:30:39Z"
@@ -226,6 +248,8 @@
               "medium": 0,
               "small": 1
             },
+            "latitude": 27.321957,
+            "longitude": -124.035675,
             "name": "Qi Cultivation Biome",
             "type": "Settlement",
             "updateTime": "2026-11-26T00:16:46Z"
@@ -356,12 +380,16 @@
               "medium": 4,
               "small": 4
             },
+            "latitude": -5.72749,
+            "longitude": -48.943024,
             "name": "Gallun's Inheritance",
             "type": "Planetary Outpost",
             "updateTime": "2026-11-27T21:32:20Z"
           },
           {
             "id": 3534247680,
+            "latitude": -36.736481,
+            "longitude": -59.198536,
             "name": "Grothendieck's Folly",
             "updateTime": "2026-11-18T06:47:07Z"
           },
@@ -373,6 +401,8 @@
               "medium": 0,
               "small": 2
             },
+            "latitude": -19.555193,
+            "longitude": 48.71096,
             "name": "Stupka Foods",
             "type": "Settlement",
             "updateTime": "2026-11-28T02:17:06Z"
@@ -479,6 +509,8 @@
               "medium": 0,
               "small": 2
             },
+            "latitude": -4.377524,
+            "longitude": -145.470123,
             "name": "Syrylak's Leisure",
             "type": "Settlement",
             "updateTime": "2026-11-13T19:19:47Z"
@@ -899,6 +931,8 @@
               "medium": 4,
               "small": 4
             },
+            "latitude": 5.034313,
+            "longitude": 81.645264,
             "name": "Furrer Depot",
             "type": "Planetary Outpost",
             "updateTime": "2026-11-28T12:19:57Z"
@@ -911,6 +945,8 @@
               "medium": 1,
               "small": 0
             },
+            "latitude": -23.575766,
+            "longitude": -159.301224,
             "name": "Linnett Visitor Complex",
             "type": "Settlement",
             "updateTime": "2026-11-29T00:58:21Z"
@@ -923,6 +959,8 @@
               "medium": 0,
               "small": 1
             },
+            "latitude": -34.204796,
+            "longitude": 178.47142,
             "name": "Temitope Chemical Facility",
             "type": "Settlement",
             "updateTime": "2026-11-27T19:58:31Z"
@@ -935,6 +973,8 @@
               "medium": 0,
               "small": 0
             },
+            "latitude": 39.099277,
+            "longitude": 0.410794,
             "name": "Guzman Engineering",
             "type": "Settlement",
             "updateTime": "2026-11-28T18:02:50Z"
@@ -947,6 +987,8 @@
               "medium": 0,
               "small": 1
             },
+            "latitude": 45.02301,
+            "longitude": 167.719345,
             "name": "Wilkins Synthetics Enterprise",
             "type": "Settlement",
             "updateTime": "2026-11-28T09:42:18Z"
@@ -993,6 +1035,8 @@
               "medium": 0,
               "small": 1
             },
+            "latitude": 14.141933,
+            "longitude": 38.856281,
             "name": "Zoungrana's Origin",
             "type": "Settlement",
             "updateTime": "2026-11-22T01:56:06Z"
@@ -1036,6 +1080,8 @@
               "medium": 4,
               "small": 4
             },
+            "latitude": 46.294601,
+            "longitude": 62.159946,
             "name": "Ostwald Lab",
             "type": "Planetary Outpost",
             "updateTime": "2026-11-19T21:43:09Z"
@@ -1048,6 +1094,8 @@
               "medium": 0,
               "small": 2
             },
+            "latitude": -36.863876,
+            "longitude": -90.696404,
             "name": "Oliveira's Prize",
             "type": "Settlement",
             "updateTime": "2026-11-22T02:07:26Z"
@@ -1060,6 +1108,8 @@
               "medium": 0,
               "small": 0
             },
+            "latitude": 18.922398,
+            "longitude": 92.043678,
             "name": "Harada Synthetics Exchange",
             "type": "Settlement",
             "updateTime": "2026-11-26T19:25:50Z"
@@ -1072,6 +1122,8 @@
               "medium": 0,
               "small": 1
             },
+            "latitude": 21.492092,
+            "longitude": -97.089989,
             "name": "Pasichnyk Manufacturing Forge",
             "type": "Settlement",
             "updateTime": "2026-11-28T19:44:40Z"
@@ -1115,6 +1167,8 @@
               "medium": 4,
               "small": 4
             },
+            "latitude": 2.228904,
+            "longitude": 130.365219,
             "name": "Neumann Camp",
             "type": "Planetary Outpost",
             "updateTime": "2026-11-27T19:37:32Z"
@@ -1127,6 +1181,8 @@
               "medium": 0,
               "small": 1
             },
+            "latitude": -16.340935,
+            "longitude": -167.052063,
             "name": "Skovoroda Hospitality Site",
             "type": "Settlement",
             "updateTime": "2026-11-29T21:08:57Z"
@@ -1139,6 +1195,8 @@
               "medium": 0,
               "small": 0
             },
+            "latitude": 19.863373,
+            "longitude": 113.384972,
             "name": "Zhong Synthetics Workshop",
             "type": "Settlement",
             "updateTime": "2026-11-28T04:16:00Z"
@@ -1151,6 +1209,8 @@
               "medium": 0,
               "small": 0
             },
+            "latitude": -4.19283,
+            "longitude": 173.766266,
             "name": "Dovbush Industrial Silo",
             "type": "Settlement",
             "updateTime": "2026-11-30T17:03:06Z"
@@ -1163,6 +1223,8 @@
               "medium": 0,
               "small": 1
             },
+            "latitude": 55.052948,
+            "longitude": -172.156555,
             "name": "Giuliani Construction",
             "type": "Settlement",
             "updateTime": "2026-11-30T02:39:29Z"
@@ -1200,11 +1262,15 @@
         "stations": [
           {
             "id": 3534248960,
+            "latitude": -29.462893,
+            "longitude": 169.109756,
             "name": "Dunyach Horizons",
             "updateTime": "2026-11-12T05:21:42Z"
           },
           {
             "id": 3534249472,
+            "latitude": 49.150085,
+            "longitude": 154.522369,
             "name": "Hyecho Stop",
             "updateTime": "2026-08-24T01:56:37Z"
           },
@@ -1216,6 +1282,8 @@
               "medium": 0,
               "small": 2
             },
+            "latitude": -71.643677,
+            "longitude": -121.972755,
             "name": "Zoungrana Bay",
             "type": "Settlement",
             "updateTime": "2026-11-28T14:53:46Z"
@@ -1228,6 +1296,8 @@
               "medium": 0,
               "small": 0
             },
+            "latitude": 32.068211,
+            "longitude": 131.10553,
             "name": "Matsumoto Chemical Holdings",
             "type": "Settlement",
             "updateTime": "2026-11-25T20:01:29Z"
@@ -1240,6 +1310,8 @@
               "medium": 0,
               "small": 0
             },
+            "latitude": -9.201027,
+            "longitude": 112.220566,
             "name": "Inoue's Forge",
             "type": "Settlement",
             "updateTime": "2026-11-29T21:47:02Z"
@@ -1252,6 +1324,8 @@
               "medium": 0,
               "small": 0
             },
+            "latitude": 17.386364,
+            "longitude": 151.306412,
             "name": "Werner Synthetics Enterprise",
             "type": "Settlement",
             "updateTime": "2026-11-28T20:10:11Z"
@@ -1303,12 +1377,16 @@
               "medium": 4,
               "small": 4
             },
+            "latitude": 39.01915,
+            "longitude": 175.826263,
             "name": "Puleston Arsenal",
             "type": "Planetary Outpost",
             "updateTime": "2026-11-28T06:09:46Z"
           },
           {
             "id": 3534248192,
+            "latitude": 64.077362,
+            "longitude": 64.316055,
             "name": "Tsunenaga Terminal",
             "updateTime": "2026-11-16T04:49:37Z"
           },
@@ -1320,6 +1398,8 @@
               "medium": 0,
               "small": 0
             },
+            "latitude": -28.651701,
+            "longitude": -124.068314,
             "name": "Wagner Industrial Foundry",
             "type": "Settlement",
             "updateTime": "2026-11-28T20:21:21Z"
@@ -1332,6 +1412,8 @@
               "medium": 0,
               "small": 1
             },
+            "latitude": 24.660805,
+            "longitude": 174.835052,
             "name": "Vinet's Constructions",
             "type": "Settlement",
             "updateTime": "2026-11-26T19:50:50Z"
@@ -1344,6 +1426,8 @@
               "medium": 0,
               "small": 1
             },
+            "latitude": -3.670067,
+            "longitude": 170.897095,
             "name": "Skoropadsky Boarding Site",
             "type": "Settlement",
             "updateTime": "2026-11-28T19:23:05Z"
@@ -1421,6 +1505,8 @@
               "medium": 0,
               "small": 2
             },
+            "latitude": 59.157555,
+            "longitude": 109.107292,
             "name": "Kulkarni Sanctuary",
             "type": "Settlement",
             "updateTime": "2026-11-29T21:27:11Z"
@@ -1482,6 +1568,8 @@
               "medium": 1,
               "small": 0
             },
+            "latitude": -9.00639,
+            "longitude": -133.369873,
             "name": "Denisenko's Venue",
             "type": "Settlement",
             "updateTime": "2026-11-29T23:13:18Z"
@@ -1528,6 +1616,8 @@
               "medium": 0,
               "small": 1
             },
+            "latitude": -15.106125,
+            "longitude": 171.337845,
             "name": "Mohanty's Joy",
             "type": "Settlement",
             "updateTime": "2026-11-29T15:37:56Z"
@@ -1571,6 +1661,8 @@
               "medium": 0,
               "small": 1
             },
+            "latitude": 10.519047,
+            "longitude": 100.775978,
             "name": "Burrows's Club",
             "type": "Settlement",
             "updateTime": "2026-11-21T03:24:15Z"
@@ -1614,6 +1706,8 @@
               "medium": 0,
               "small": 2
             },
+            "latitude": 27.001469,
+            "longitude": 125.060806,
             "name": "Bichard Tourism Resort",
             "type": "Settlement",
             "updateTime": "2026-10-20T00:22:00Z"
@@ -1657,6 +1751,8 @@
               "medium": 0,
               "small": 1
             },
+            "latitude": -18.833801,
+            "longitude": -106.609238,
             "name": "Orakpo's Transit",
             "type": "Settlement",
             "updateTime": "2026-11-20T12:47:28Z"
@@ -1700,6 +1796,8 @@
               "medium": 0,
               "small": 2
             },
+            "latitude": -8.503516,
+            "longitude": -112.803452,
             "name": "Yanez Tourist Zone",
             "type": "Settlement",
             "updateTime": "2026-11-27T17:59:20Z"
@@ -1743,6 +1841,8 @@
               "medium": 0,
               "small": 2
             },
+            "latitude": 42.370007,
+            "longitude": -24.099075,
             "name": "Izdryk's Spa",
             "type": "Settlement",
             "updateTime": "2026-11-29T15:17:03Z"
@@ -1786,6 +1886,8 @@
               "medium": 0,
               "small": 1
             },
+            "latitude": -16.578445,
+            "longitude": -175.329132,
             "name": "Basu's Shelter",
             "type": "Settlement",
             "updateTime": "2026-11-26T20:19:09Z"

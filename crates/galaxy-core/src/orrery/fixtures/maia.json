@@ -151,6 +151,8 @@
               "medium": 4,
               "small": 4
             },
+            "latitude": 21.571051,
+            "longitude": 16.588352,
             "name": "Darnielle's Progress",
             "type": "Planetary Outpost",
             "updateTime": "2026-11-30T23:16:37Z"
@@ -197,6 +199,8 @@
               "medium": 4,
               "small": 4
             },
+            "latitude": 28.367617,
+            "longitude": 26.833506,
             "name": "Maia Point",
             "type": "Planetary Outpost",
             "updateTime": "2026-11-24T17:33:06Z"
@@ -292,6 +296,8 @@
               "medium": 3,
               "small": 2
             },
+            "latitude": 39.141949,
+            "longitude": 171.2314,
             "name": "Palin Research Centre",
             "type": "Planetary Outpost",
             "updateTime": "2026-10-29T12:54:52Z"
@@ -560,6 +566,8 @@
               "medium": 0,
               "small": 1
             },
+            "latitude": -5.297895,
+            "longitude": -170.117905,
             "name": "Soria Biological Installation",
             "type": "Settlement",
             "updateTime": "2026-10-21T17:19:37Z"
@@ -634,6 +642,8 @@
               "medium": 0,
               "small": 1
             },
+            "latitude": 36.840458,
+            "longitude": 169.41333,
             "name": "Aoki Metallurgic Hub",
             "type": "Settlement",
             "updateTime": "2026-09-29T16:22:21Z"
@@ -646,6 +656,8 @@
               "medium": 0,
               "small": 1
             },
+            "latitude": -31.513441,
+            "longitude": -176.455017,
             "name": "Bogacki Mining Enterprise",
             "type": "Settlement",
             "updateTime": "2026-07-29T15:24:02Z"
@@ -658,6 +670,8 @@
               "medium": 1,
               "small": 0
             },
+            "latitude": 10.908664,
+            "longitude": 105.570282,
             "name": "Villalba Extraction Hub",
             "type": "Settlement",
             "updateTime": "2026-11-27T18:19:53Z"
@@ -670,6 +684,8 @@
               "medium": 1,
               "small": 0
             },
+            "latitude": 26.273211,
+            "longitude": -98.112366,
             "name": "Bedi's Pearl",
             "type": "Settlement",
             "updateTime": "2026-11-14T23:10:35Z"
@@ -682,6 +698,8 @@
               "medium": 0,
               "small": 1
             },
+            "latitude": -44.005325,
+            "longitude": 129.806793,
             "name": "Joo Engineering",
             "type": "Settlement",
             "updateTime": "2026-01-02T20:28:54Z"
@@ -731,6 +749,8 @@
               "medium": 0,
               "small": 1
             },
+            "latitude": 18.646873,
+            "longitude": 177.777939,
             "name": "Joshi Astrophysics Lab",
             "type": "Settlement",
             "updateTime": "2026-10-20T04:07:17Z"
@@ -743,6 +763,8 @@
               "medium": 0,
               "small": 1
             },
+            "latitude": -21.521885,
+            "longitude": 171.593521,
             "name": "Matsumoto Dredging Complex",
             "type": "Settlement",
             "updateTime": "2026-09-27T18:12:24Z"
@@ -755,6 +777,8 @@
               "medium": 0,
               "small": 1
             },
+            "latitude": -15.403414,
+            "longitude": -50.541996,
             "name": "Clifford Deposits",
             "type": "Settlement",
             "updateTime": "2026-11-17T23:03:10Z"
@@ -767,6 +791,8 @@
               "medium": 1,
               "small": 1
             },
+            "latitude": -42.387539,
+            "longitude": -145.2034,
             "name": "Bassett Arms Stockade",
             "type": "Settlement",
             "updateTime": "2026-09-27T18:28:10Z"
@@ -779,6 +805,8 @@
               "medium": 1,
               "small": 1
             },
+            "latitude": 4.47243,
+            "longitude": 0.428206,
             "name": "Beauchamp Resolve",
             "type": "Settlement",
             "updateTime": "2026-10-10T17:19:23Z"
@@ -825,6 +853,8 @@
               "medium": 1,
               "small": 0
             },
+            "latitude": 18.64712,
+            "longitude": 109.216591,
             "name": "Close Prospecting Facility",
             "type": "Settlement",
             "updateTime": "2026-08-01T06:02:20Z"
@@ -837,6 +867,8 @@
               "medium": 1,
               "small": 0
             },
+            "latitude": -14.573571,
+            "longitude": -165.789505,
             "name": "Navarrete Boarding Complex",
             "type": "Settlement",
             "updateTime": "2026-10-11T16:08:42Z"
@@ -849,6 +881,8 @@
               "medium": 0,
               "small": 0
             },
+            "latitude": -38.419201,
+            "longitude": 104.355881,
             "name": "Horsman Synthetics Plant",
             "type": "Settlement",
             "updateTime": "2026-11-05T23:49:48Z"
@@ -898,6 +932,8 @@
               "medium": 1,
               "small": 0
             },
+            "latitude": -54.210491,
+            "longitude": -140.752502,
             "name": "Fernandes Tourist District",
             "type": "Settlement",
             "updateTime": "2026-01-10T15:34:26Z"
@@ -910,6 +946,8 @@
               "medium": 0,
               "small": 1
             },
+            "latitude": 52.263893,
+            "longitude": 171.256332,
             "name": "Gunther Research Lab",
             "type": "Settlement",
             "updateTime": "2026-06-27T17:19:01Z"
@@ -922,6 +960,8 @@
               "medium": 0,
               "small": 1
             },
+            "latitude": -49.742802,
+            "longitude": 165.273956,
             "name": "Anosike Mining Hub",
             "type": "Settlement",
             "updateTime": "2026-10-17T12:26:33Z"
@@ -934,6 +974,8 @@
               "medium": 1,
               "small": 0
             },
+            "latitude": 29.460815,
+            "longitude": -94.554932,
             "name": "Ma Drilling Platform",
             "type": "Settlement",
             "updateTime": "2025-12-30T20:51:33Z"
@@ -998,6 +1040,8 @@
               "medium": 0,
               "small": 1
             },
+            "latitude": -54.770237,
+            "longitude": 42.204231,
             "name": "Xie Analytics Site",
             "type": "Settlement",
             "updateTime": "2025-11-05T18:18:19Z"
@@ -1041,6 +1085,8 @@
         "stations": [
           {
             "id": 3500000256,
+            "latitude": -45.148212,
+            "longitude": -104.917061,
             "name": "Pavlou Keep",
             "updateTime": "2026-11-13T18:11:03Z"
           },
@@ -1052,6 +1098,8 @@
               "medium": 0,
               "small": 1
             },
+            "latitude": -34.650772,
+            "longitude": -117.125107,
             "name": "Owusu Biochemical Lab",
             "type": "Settlement",
             "updateTime": "2026-11-14T23:24:10Z"
@@ -1098,6 +1146,8 @@
               "medium": 0,
               "small": 1
             },
+            "latitude": -33.81115,
+            "longitude": -100.854759,
             "name": "Hayashi Astrophysics Installation",
             "type": "Settlement",
             "updateTime": "2026-10-04T16:24:58Z"
@@ -1162,6 +1212,8 @@
               "medium": 0,
               "small": 1
             },
+            "latitude": -39.230061,
+            "longitude": -151.219742,
             "name": "Sung Biological Laboratory",
             "type": "Settlement",
             "updateTime": "2026-10-04T19:20:00Z"
@@ -1211,6 +1263,8 @@
               "medium": 0,
               "small": 2
             },
+            "latitude": 33.805317,
+            "longitude": 127.000786,
             "name": "Miura's Horizon",
             "type": "Settlement",
             "updateTime": "2026-07-30T22:08:17Z"
@@ -1223,6 +1277,8 @@
               "medium": 0,
               "small": 1
             },
+            "latitude": -0.290167,
+            "longitude": -168.942078,
             "name": "Shimizu Biological Centre",
             "type": "Settlement",
             "updateTime": "2026-10-04T20:18:49Z"
@@ -1269,6 +1325,8 @@
               "medium": 0,
               "small": 1
             },
+            "latitude": -24.157755,
+            "longitude": -135.508774,
             "name": "Mazumder Biological Assembly",
             "type": "Settlement",
             "updateTime": "2026-10-21T20:37:31Z"
@@ -1281,6 +1339,8 @@
               "medium": 1,
               "small": 0
             },
+            "latitude": 54.188866,
+            "longitude": 141.575409,
             "name": "Orakpo Entertainment District",
             "type": "Settlement",
             "updateTime": "2026-09-11T14:56:42Z"
@@ -1411,6 +1471,8 @@
               "medium": 1,
               "small": 0
             },
+            "latitude": 41.423214,
+            "longitude": -32.836945,
             "name": "Rocha Prospecting Base",
             "type": "Settlement",
             "updateTime": "2026-07-06T03:41:07Z"
@@ -1423,6 +1485,8 @@
               "medium": 1,
               "small": 0
             },
+            "latitude": 47.853947,
+            "longitude": -2.849479,
             "name": "Linnett Metallurgic Complex",
             "type": "Settlement",
             "updateTime": "2026-11-17T20:03:04Z"
@@ -1435,6 +1499,8 @@
               "medium": 0,
               "small": 1
             },
+            "latitude": 12.457596,
+            "longitude": 7.440207,
             "name": "Dyachenko Deposits",
             "type": "Settlement",
             "updateTime": "2026-03-07T07:17:05Z"
@@ -1447,6 +1513,8 @@
               "medium": 1,
               "small": 0
             },
+            "latitude": 2.561947,
+            "longitude": -34.00341,
             "name": "Howarth's Humility",
             "type": "Settlement",
             "updateTime": "2026-01-25T17:06:35Z"
@@ -1459,6 +1527,8 @@
               "medium": 0,
               "small": 1
             },
+            "latitude": 33.303661,
+            "longitude": 49.46941,
             "name": "Desjardins Chemical Depot",
             "type": "Settlement",
             "updateTime": "2026-02-24T23:39:46Z"
@@ -1471,6 +1541,8 @@
               "medium": 0,
               "small": 1
             },
+            "latitude": -75.097832,
+            "longitude": -79.778442,
             "name": "Grebinka Industrial Exchange",
             "type": "Settlement",
             "updateTime": "2026-05-26T18:28:41Z"
@@ -1538,6 +1610,8 @@
               "medium": 0,
               "small": 1
             },
+            "latitude": -1.085294,
+            "longitude": -166.244827,
             "name": "Leighton Drilling Exploration",
             "type": "Settlement",
             "updateTime": "2026-09-29T17:10:17Z"
@@ -1550,6 +1624,8 @@
               "medium": 1,
               "small": 0
             },
+            "latitude": 17.125584,
+            "longitude": 128.882126,
             "name": "Ziegler Mineralogic Exchange",
             "type": "Settlement",
             "updateTime": "2026-05-16T07:33:20Z"
@@ -1602,6 +1678,8 @@
               "medium": 0,
               "small": 1
             },
+            "latitude": 18.760841,
+            "longitude": 13.540759,
             "name": "Owor Mineralogic Platform",
             "type": "Settlement",
             "updateTime": "2026-10-25T16:59:35Z"
@@ -1614,6 +1692,8 @@
               "medium": 1,
               "small": 0
             },
+            "latitude": -25.495319,
+            "longitude": -99.293037,
             "name": "Jawara's Quarry",
             "type": "Settlement",
             "updateTime": "2026-08-01T05:11:45Z"
@@ -1626,6 +1706,8 @@
               "medium": 1,
               "small": 0
             },
+            "latitude": -21.120502,
+            "longitude": 58.945225,
             "name": "Fujimoto Mining Station",
             "type": "Settlement",
             "updateTime": "2026-07-31T01:48:05Z"
@@ -1638,6 +1720,8 @@
               "medium": 0,
               "small": 1
             },
+            "latitude": -63.522972,
+            "longitude": 113.956444,
             "name": "Powell Deposits",
             "type": "Settlement",
             "updateTime": "2025-05-21T15:03:34Z"
@@ -1650,6 +1734,8 @@
               "medium": 1,
               "small": 0
             },
+            "latitude": 58.838585,
+            "longitude": 117.162857,
             "name": "Schubert Lodges",
             "type": "Settlement",
             "updateTime": "2026-05-20T23:29:27Z"
@@ -1662,6 +1748,8 @@
               "medium": 0,
               "small": 0
             },
+            "latitude": -3.817323,
+            "longitude": -70.278549,
             "name": "Heinrich's Manufacturings",
             "type": "Settlement",
             "updateTime": "2026-05-31T07:55:31Z"
@@ -1674,6 +1762,8 @@
               "medium": 0,
               "small": 1
             },
+            "latitude": 33.070438,
+            "longitude": -65.59417,
             "name": "Craig Genetics Installation",
             "type": "Settlement",
             "updateTime": "2026-01-10T23:13:18Z"
@@ -1723,6 +1813,8 @@
               "medium": 0,
               "small": 1
             },
+            "latitude": -64.145294,
+            "longitude": 39.40979,
             "name": "Dickinson Prospecting Site",
             "type": "Settlement",
             "updateTime": "2026-10-04T20:46:14Z"
@@ -1735,6 +1827,8 @@
               "medium": 0,
               "small": 1
             },
+            "latitude": -32.596626,
+            "longitude": -25.323124,
             "name": "Awolowo Dredging Hub",
             "type": "Settlement",
             "updateTime": "2026-07-26T07:20:03Z"
@@ -1747,6 +1841,8 @@
               "medium": 0,
               "small": 1
             },
+            "latitude": 12.287917,
+            "longitude": 44.901451,
             "name": "Scott's Find",
             "type": "Settlement",
             "updateTime": "2026-10-07T03:48:05Z"
@@ -1759,6 +1855,8 @@
               "medium": 0,
               "small": 2
             },
+            "latitude": 29.6861,
+            "longitude": -72.196388,
             "name": "Daramy Tourist Lodge",
             "type": "Settlement",
             "updateTime": "2026-01-02T17:53:56Z"
@@ -1771,6 +1869,8 @@
               "medium": 0,
               "small": 1
             },
+            "latitude": 62.742241,
+            "longitude": -7.373865,
             "name": "Takeuchi Chemical Enterprise",
             "type": "Settlement",
             "updateTime": "2026-06-27T17:04:21Z"
@@ -1783,6 +1883,8 @@
               "medium": 0,
               "small": 1
             },
+            "latitude": 6.034371,
+            "longitude": -20.33893,
             "name": "Paterson's Constructions",
             "type": "Settlement",
             "updateTime": "2025-12-26T20:38:06Z"
@@ -1835,6 +1937,8 @@
               "medium": 1,
               "small": 0
             },
+            "latitude": 6.325745,
+            "longitude": 103.609001,
             "name": "Koroma Mining Site",
             "type": "Settlement",
             "updateTime": "2026-04-05T13:45:23Z"
@@ -1847,6 +1951,8 @@
               "medium": 1,
               "small": 1
             },
+            "latitude": -53.346493,
+            "longitude": -104.580719,
             "name": "Suk Military Fort",
             "type": "Settlement",
             "updateTime": "2025-12-29T11:28:22Z"
@@ -1896,6 +2002,8 @@
               "medium": 0,
               "small": 1
             },
+            "latitude": 57.385036,
+            "longitude": 174.067322,
             "name": "Saez Excavation Base",
             "type": "Settlement",
             "updateTime": "2026-11-23T01:16:03Z"
@@ -1908,6 +2016,8 @@
               "medium": 0,
               "small": 1
             },
+            "latitude": -51.322918,
+            "longitude": 96.172661,
             "name": "Kenyatta Metallurgic Reserve",
             "type": "Settlement",
             "updateTime": "2026-03-20T20:11:44Z"
@@ -1920,6 +2030,8 @@
               "medium": 0,
               "small": 1
             },
+            "latitude": -4.748882,
+            "longitude": -135.885101,
             "name": "Panchenko Mineralogic Reserve",
             "type": "Settlement",
             "updateTime": "2025-12-27T11:33:26Z"
@@ -1932,6 +2044,8 @@
               "medium": 1,
               "small": 0
             },
+            "latitude": -9.384427,
+            "longitude": 86.861832,
             "name": "Bruno Visitor Zone",
             "type": "Settlement",
             "updateTime": "2026-10-09T20:41:23Z"
@@ -1944,6 +2058,8 @@
               "medium": 0,
               "small": 1
             },
+            "latitude": -15.322473,
+            "longitude": 75.276825,
             "name": "Gupta Manufacturing Depot",
             "type": "Settlement",
             "updateTime": "2024-07-15T22:37:54Z"
@@ -1956,6 +2072,8 @@
               "medium": 0,
               "small": 1
             },
+            "latitude": 28.927071,
+            "longitude": -176.383591,
             "name": "Fellows Industrial Base",
             "type": "Settlement",
             "updateTime": "2026-08-01T04:59:16Z"
@@ -2045,6 +2163,8 @@
               "medium": 1,
               "small": 0
             },
+            "latitude": 23.153692,
+            "longitude": 146.577606,
             "name": "Mellier's Camp",
             "type": "Settlement",
             "updateTime": "2026-09-12T21:12:48Z"
@@ -2057,6 +2177,8 @@
               "medium": 1,
               "small": 1
             },
+            "latitude": -30.858166,
+            "longitude": -113.90834,
             "name": "Yim Fort",
             "type": "Settlement",
             "updateTime": "2026-09-04T12:08:09Z"
@@ -2069,6 +2191,8 @@
               "medium": 0,
               "small": 1
             },
+            "latitude": -7.001873,
+            "longitude": 138.051331,
             "name": "Blaes Genetics Laboratory",
             "type": "Settlement",
             "updateTime": "2026-09-27T20:10:00Z"
@@ -2081,6 +2205,8 @@
               "medium": 1,
               "small": 0
             },
+            "latitude": 78.952385,
+            "longitude": -168.151489,
             "name": "Ilsley Metallurgic Exploration",
             "type": "Settlement",
             "updateTime": "2026-09-26T16:31:22Z"
@@ -2093,6 +2219,8 @@
               "medium": 0,
               "small": 1
             },
+            "latitude": 4.245675,
+            "longitude": -128.988724,
             "name": "Roh Prospecting Station",
             "type": "Settlement",
             "updateTime": "2026-09-10T17:46:35Z"
@@ -2105,6 +2233,8 @@
               "medium": 0,
               "small": 1
             },
+            "latitude": -66.120262,
+            "longitude": -5.918115,
             "name": "Craig Mineralogic Reserve",
             "type": "Settlement",
             "updateTime": "2025-10-29T12:52:53Z"
@@ -2117,6 +2247,8 @@
               "medium": 0,
               "small": 1
             },
+            "latitude": 27.182032,
+            "longitude": 32.671993,
             "name": "Ivanychuk Chemical Plant",
             "type": "Settlement",
             "updateTime": "2026-05-31T08:03:38Z"
@@ -2201,6 +2333,8 @@
               "medium": 1,
               "small": 0
             },
+            "latitude": -5.996862,
+            "longitude": -167.026108,
             "name": "Saez Military Hub",
             "type": "Settlement",
             "updateTime": "2026-05-16T04:00:21Z"
@@ -2213,6 +2347,8 @@
               "medium": 0,
               "small": 1
             },
+            "latitude": -36.769974,
+            "longitude": 156.298447,
             "name": "Woods's Biochemicals",
             "type": "Settlement",
             "updateTime": "2026-02-08T13:24:16Z"
@@ -2262,6 +2398,8 @@
               "medium": 0,
               "small": 2
             },
+            "latitude": -28.598516,
+            "longitude": -111.113007,
             "name": "Jayashankar Defence Facility",
             "type": "Settlement",
             "updateTime": "2026-05-23T04:42:10Z"
@@ -2274,6 +2412,8 @@
               "medium": 0,
               "small": 1
             },
+            "latitude": 4.439402,
+            "longitude": 173.770859,
             "name": "Fra Drilling Platform",
             "type": "Settlement",
             "updateTime": "2026-11-24T16:44:55Z"
@@ -2286,6 +2426,8 @@
               "medium": 0,
               "small": 1
             },
+            "latitude": 17.642553,
+            "longitude": 147.824997,
             "name": "Rhee Excavation Site",
             "type": "Settlement",
             "updateTime": "2026-09-27T20:02:12Z"
@@ -2335,6 +2477,8 @@
               "medium": 1,
               "small": 0
             },
+            "latitude": -25.093706,
+            "longitude": -175.197006,
             "name": "Saccone Military Complex",
             "type": "Settlement",
             "updateTime": "2026-01-04T03:21:27Z"
@@ -2347,6 +2491,8 @@
               "medium": 1,
               "small": 0
             },
+            "latitude": -0.955591,
+            "longitude": 172.752945,
             "name": "Borde Extraction Facility",
             "type": "Settlement",
             "updateTime": "2026-01-02T20:05:17Z"
@@ -2359,6 +2505,8 @@
               "medium": 0,
               "small": 1
             },
+            "latitude": 2.999172,
+            "longitude": 99.121155,
             "name": "Baldock Drilling Exploration",
             "type": "Settlement",
             "updateTime": "2026-08-01T05:23:45Z"
@@ -2433,6 +2581,8 @@
               "medium": 0,
               "small": 1
             },
+            "latitude": 22.653357,
+            "longitude": 61.098972,
             "name": "Saccone Dredging Site",
             "type": "Settlement",
             "updateTime": "2026-10-10T01:41:30Z"
@@ -2445,6 +2595,8 @@
               "medium": 0,
               "small": 1
             },
+            "latitude": 2.870723,
+            "longitude": 140.886398,
             "name": "Martinez Mining Station",
             "type": "Settlement",
             "updateTime": "2026-11-27T22:36:09Z"
@@ -2457,6 +2609,8 @@
               "medium": 1,
               "small": 0
             },
+            "latitude": 30.71829,
+            "longitude": 30.319859,
             "name": "Gavrylyuk Drilling Exchange",
             "type": "Settlement",
             "updateTime": "2026-02-19T22:16:47Z"
@@ -2469,6 +2623,8 @@
               "medium": 1,
               "small": 0
             },
+            "latitude": 74.812836,
+            "longitude": 135.8992,
             "name": "Giuliani Mineralogic Facility",
             "type": "Settlement",
             "updateTime": "2026-10-12T16:15:39Z"
@@ -2481,6 +2637,8 @@
               "medium": 1,
               "small": 0
             },
+            "latitude": 54.493683,
+            "longitude": -15.521378,
             "name": "Zabuzhko's Voyage",
             "type": "Settlement",
             "updateTime": "2026-11-24T15:39:46Z"
@@ -2493,6 +2651,8 @@
               "medium": 0,
               "small": 0
             },
+            "latitude": -39.268219,
+            "longitude": 18.881802,
             "name": "Bengrina Chemical Base",
             "type": "Settlement",
             "updateTime": "2026-11-11T17:37:09Z"
@@ -2505,6 +2665,8 @@
               "medium": 1,
               "small": 0
             },
+            "latitude": -39.036209,
+            "longitude": 32.166908,
             "name": "Arai Synthetics Installation",
             "type": "Settlement",
             "updateTime": "2026-11-17T19:09:19Z"
@@ -2551,6 +2713,8 @@
               "medium": 0,
               "small": 1
             },
+            "latitude": -70.520721,
+            "longitude": -35.753204,
             "name": "Gokhale Biochemical Enterprise",
             "type": "Settlement",
             "updateTime": "2026-10-18T13:07:48Z"
@@ -2600,6 +2764,8 @@
               "medium": 0,
               "small": 1
             },
+            "latitude": -33.127354,
+            "longitude": -153.744507,
             "name": "Pianzola Industrial Complex",
             "type": "Settlement",
             "updateTime": "2026-09-26T15:15:12Z"
@@ -2612,6 +2778,8 @@
               "medium": 0,
               "small": 1
             },
+            "latitude": -9.174554,
+            "longitude": -26.282404,
             "name": "Bawa Biochemical Lab",
             "type": "Settlement",
             "updateTime": "2026-10-10T20:00:01Z"
@@ -2624,6 +2792,8 @@
               "medium": 1,
               "small": 0
             },
+            "latitude": 18.90634,
+            "longitude": -10.47653,
             "name": "Dynamo Command Base",
             "type": "Settlement",
             "updateTime": "2026-09-26T15:26:37Z"
@@ -2636,6 +2806,8 @@
               "medium": 0,
               "small": 2
             },
+            "latitude": 15.297694,
+            "longitude": 175.80127,
             "name": "Lima Expedition",
             "type": "Settlement",
             "updateTime": "2026-07-03T01:26:43Z"
@@ -2648,6 +2820,8 @@
               "medium": 0,
               "small": 1
             },
+            "latitude": -61.940697,
+            "longitude": 135.634247,
             "name": "Dubey Extraction Exchange",
             "type": "Settlement",
             "updateTime": "2026-10-25T12:37:23Z"
@@ -2694,6 +2868,8 @@
               "medium": 0,
               "small": 2
             },
+            "latitude": 9.279397,
+            "longitude": -54.660328,
             "name": "Powell's Club",
             "type": "Settlement",
             "updateTime": "2026-09-08T15:12:22Z"
@@ -2706,6 +2882,8 @@
               "medium": 0,
               "small": 1
             },
+            "latitude": -3.34134,
+            "longitude": -167.034531,
             "name": "Ikeda Biochemical Centre",
             "type": "Settlement",
             "updateTime": "2025-07-26T04:15:34Z"
@@ -2752,6 +2930,8 @@
               "medium": 0,
               "small": 1
             },
+            "latitude": -26.72263,
+            "longitude": -157.104935,
             "name": "Edwards Research Facility",
             "type": "Settlement",
             "updateTime": "2026-08-07T18:07:18Z"
@@ -2798,6 +2978,8 @@
               "medium": 0,
               "small": 1
             },
+            "latitude": -9.570908,
+            "longitude": -90.388,
             "name": "Dias's Biochemicals",
             "type": "Settlement",
             "updateTime": "2025-04-20T23:21:17Z"
@@ -2810,6 +2992,8 @@
               "medium": 1,
               "small": 0
             },
+            "latitude": 14.57499,
+            "longitude": -91.306358,
             "name": "Tarasenko's Voyage",
             "type": "Settlement",
             "updateTime": "2026-09-29T19:24:10Z"
@@ -2856,6 +3040,8 @@
               "medium": 1,
               "small": 0
             },
+            "latitude": -5.662033,
+            "longitude": 29.840513,
             "name": "Petlura's Hostel",
             "type": "Settlement",
             "updateTime": "2026-06-29T20:26:17Z"
@@ -2868,6 +3054,8 @@
               "medium": 0,
               "small": 1
             },
+            "latitude": -75.984215,
+            "longitude": -173.871597,
             "name": "Watson Research",
             "type": "Settlement",
             "updateTime": "2026-06-27T16:41:50Z"
