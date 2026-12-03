@@ -10,6 +10,7 @@
 //! * [`visited`]: reading the game's `VisitedStarsCache.dat`.
 //! * [`friends`]: other commanders' last known positions from EDSM.
 //! * [`orrery`]: a system's bodies and stations, positioned for the system map.
+//! * [`status`]: the commander's position on a body, from `Status.json`.
 
 pub mod details;
 pub mod friends;
@@ -18,6 +19,7 @@ pub mod journal;
 pub mod octree;
 pub mod orrery;
 pub mod ship;
+pub mod status;
 pub mod visited;
 
 /// A galactic position in light years, in the game's own coordinate frame

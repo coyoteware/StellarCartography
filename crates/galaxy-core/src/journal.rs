@@ -19,6 +19,7 @@ use std::path::{Path, PathBuf};
 use anyhow::Result;
 use serde::{Deserialize, Serialize};
 
+use crate::status::{self, CommanderSurface, STATUS_FILE};
 use crate::Vec3;
 
 #[derive(Debug, Clone, PartialEq, Serialize)]
@@ -53,6 +54,8 @@ pub enum Event {
     /// One of the owner's events about their own fleet carrier (`id` is its
     /// CarrierID, which is also its MarketID). Squadron carriers are left out.
     Carrier { timestamp: String, id: u64, update: CarrierUpdate },
+    /// The game closed.
+    Shutdown { timestamp: String },
 }
 
 #[derive(Debug, Clone, PartialEq)]
@@ -310,7 +313,7 @@ struct RawEvent {
     location: Option<String>,
 }
 
-const INTERESTING: [&str; 17] = [
+const INTERESTING: [&str; 18] = [
     "\"FSDJump\"",
     "\"CarrierJump\"",
     "\"Location\"",
@@ -328,6 +331,7 @@ const INTERESTING: [&str; 17] = [
     "\"CarrierLocation\"",
     "\"CarrierJumpRequest\"",
     "\"CarrierJumpCancelled\"",
+    "\"Shutdown\"",
 ];
 
 /// Parses one journal line. Returns `None` for events we don't use or for
@@ -390,6 +394,7 @@ pub fn parse_line(line: &str) -> Option<Event> {
                 status: None,
             })
         }
+        "Shutdown" => Some(Event::Shutdown { timestamp: raw.timestamp.unwrap_or_default() }),
         "CarrierBuy" | "CarrierStats" | "CarrierLocation" | "CarrierJumpRequest" | "CarrierJumpCancelled" => {
             // Squadron carriers write these too; older journals don't say which.
             if raw.carrier_type.as_deref().is_some_and(|t| t != "FleetCarrier") {
@@ -462,6 +467,8 @@ pub struct Reader {
     pub loadouts: HashMap<String, Snapshot>,
     /// Latest friends-list or wing sighting per name, across all commanders.
     pub friends: BTreeMap<String, FriendSighting>,
+    /// When the game last closed (`Shutdown`).
+    pub shutdown: Option<String>,
     current_fid: Option<String>,
     current_file: Option<PathBuf>,
     offset: u64,
@@ -475,6 +482,11 @@ impl Reader {
             reader.read_from(&file)?;
         }
         Ok(reader)
+    }
+
+    /// The commander playing as of the latest `Commander` or `LoadGame`.
+    pub fn current(&self) -> Option<&CommanderTrack> {
+        self.history.commanders.get(self.current_fid.as_deref()?)
     }
 
     /// Reads lines appended since the last call, switching to the newest
@@ -599,6 +611,10 @@ impl Reader {
                     carrier.apply(&timestamp, update);
                     track.sync_aboard();
                 }
+                Some(Event::Shutdown { timestamp }) if self.shutdown.as_deref().is_none_or(|s| s <= timestamp.as_str()) => {
+                    self.shutdown = Some(timestamp);
+                }
+                Some(Event::Shutdown { .. }) => {}
                 None => {}
             }
         }
@@ -643,6 +659,23 @@ impl JournalSource {
             Some(fid) => loadouts.get(fid),
             None => loadouts.values().max_by(|a, b| a.timestamp.cmp(&b.timestamp)),
         })
+    }
+
+    /// Where the commander playing is on a body, from `Status.json` (see
+    /// [`crate::status`]). No file, no position near a body, or no
+    /// commander yet: `None`. A file caught mid-write: an error, so the
+    /// caller keeps what it read before.
+    pub fn surface(&mut self) -> Result<Option<CommanderSurface>> {
+        let path = self.dir.join(STATUS_FILE);
+        let text = match std::fs::read_to_string(&path) {
+            Ok(t) => t,
+            Err(e) if e.kind() == std::io::ErrorKind::NotFound => return Ok(None),
+            Err(e) => return Err(e.into()),
+        };
+        let Some(position) = status::parse(&text)? else { return Ok(None) };
+        self.history()?;
+        let reader = self.reader.as_ref().unwrap();
+        Ok(reader.current().and_then(|track| status::place(position, track, reader.shutdown.as_deref())))
     }
 
     /// Names seen on the friends list or in a wing, newest sighting first.
@@ -956,5 +989,44 @@ mod tests {
                 "Journal.log",
             ]
         );
+    }
+
+    const SHUTDOWN: &str = r#"{ "timestamp":"2026-10-01T20:00:00Z", "event":"Shutdown" }"#;
+    const STATUS_LANDED: &str = r#"{ "timestamp":"2026-10-01T19:30:00Z", "event":"Status", "Flags":18874382, "Flags2":0, "Latitude":-50.540871, "Longitude":-41.765411, "Heading":213, "Altitude":0, "BodyName":"Mercury", "PlanetRadius":2439700.0 }"#;
+
+    #[test]
+    fn notes_the_current_commander_and_shutdown() {
+        let dir = tempfile::tempdir().unwrap();
+        let mut f = File::create(dir.path().join("Journal.2026-10-01T180000.01.log")).unwrap();
+        writeln!(f, "{COMMANDER}\n{LOCATION}\n{SHUTDOWN}").unwrap();
+        drop(f);
+        let reader = Reader::load_dir(dir.path()).unwrap();
+        assert_eq!(reader.current().map(|c| c.fid.as_str()), Some("F1234"));
+        assert_eq!(reader.shutdown.as_deref(), Some("2026-10-01T20:00:00Z"));
+    }
+
+    #[test]
+    fn surface_position_from_status_json() {
+        let dir = tempfile::tempdir().unwrap();
+        let mut f = File::create(dir.path().join("Journal.2026-10-01T180000.01.log")).unwrap();
+        writeln!(f, "{COMMANDER}\n{LOCATION}").unwrap();
+        drop(f);
+        let mut source = JournalSource::new(dir.path().to_path_buf());
+        assert_eq!(source.surface().unwrap(), None, "no Status.json yet");
+
+        std::fs::write(dir.path().join(crate::status::STATUS_FILE), STATUS_LANDED).unwrap();
+        let s = source.surface().unwrap().expect("landed on Mercury, in Sol");
+        assert_eq!((s.id64, s.system.as_str(), s.position.body.as_str(), s.live), (Some(10477373803), "Sol", "Mercury", true));
+
+        // The game closes after the position was written: last seen, not live.
+        let mut f = std::fs::OpenOptions::new().append(true).open(dir.path().join("Journal.2026-10-01T180000.01.log")).unwrap();
+        writeln!(f, "{SHUTDOWN}").unwrap();
+        drop(f);
+        source.poll().unwrap();
+        assert!(!source.surface().unwrap().unwrap().live);
+
+        // Caught mid-write: an error, so the caller keeps what it had.
+        std::fs::write(dir.path().join(crate::status::STATUS_FILE), r#"{ "timestamp":"2026-10-01T19:3"#).unwrap();
+        assert!(source.surface().is_err());
     }
 }
