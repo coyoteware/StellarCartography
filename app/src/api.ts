@@ -470,6 +470,35 @@ export interface MapStation {
   carrier: boolean;
   /** Its body's position: no source gives station orbits. */
   position: V3;
+  /** Where on its body, in degrees: surface stations only, when known. */
+  latitude: number | null;
+  longitude: number | null;
+}
+
+export type SurfaceState = "landed" | "srv" | "foot" | "flying";
+
+/** Where the commander is on or over a body, from the game's Status.json. */
+export interface StatusPosition {
+  timestamp: string;
+  /** The body's full name, as the game gives it. */
+  body: string;
+  latitude: number;
+  longitude: number;
+  altitudeM: number;
+  heading: number | null;
+  planetRadiusM: number | null;
+  state: SurfaceState;
+}
+
+/** A surface position with whose it is and the system it's in. */
+export interface CommanderSurface {
+  fid: string;
+  name: string;
+  id64: string | null;
+  system: string;
+  /** False once the game has shut down since: where they were last seen. */
+  live: boolean;
+  position: StatusPosition;
 }
 
 /** Everything the system map draws, positioned for `at`. */
@@ -518,6 +547,7 @@ export const visitedSystems = () => invoke<VisitedSystem[]>("visited_systems");
 export const searchSystems = (query: string) => invoke<SystemInfo[]>("search_systems", { query });
 export const getSystem = (rowid: number) => invoke<SystemInfo | null>("get_system", { rowid });
 export const commanderHistory = () => invoke<CommanderPayload>("commander_history");
+export const commanderSurface = () => invoke<CommanderSurface | null>("commander_surface");
 
 export const getSettings = () => invoke<Settings>("get_settings");
 export const saveViewSettings = (view: ViewSettings) => invoke<void>("save_view_settings", { view });
@@ -606,6 +636,10 @@ export function onPoiDone(handler: (d: PoiDone) => void): Promise<UnlistenFn> {
 
 export function onCommanderCarrier(handler: (fid: string, carrier: Carrier | null) => void): Promise<UnlistenFn> {
   return listen<{ fid: string; carrier: Carrier | null }>("commander-carrier", (e) => handler(e.payload.fid, e.payload.carrier));
+}
+
+export function onCommanderSurface(handler: (s: CommanderSurface | null) => void): Promise<UnlistenFn> {
+  return listen<CommanderSurface | null>("commander-surface", (e) => handler(e.payload));
 }
 
 export function onCommanderJump(handler: (fid: string, jump: Jump) => void): Promise<UnlistenFn> {

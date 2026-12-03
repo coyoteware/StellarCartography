@@ -21,6 +21,7 @@ use details::{Online, OnlineSource};
 use galaxy_core::details::SystemDetails;
 use galaxy_core::id64::Id64;
 use galaxy_core::journal::{Carrier, CommanderSource, CommanderTrack, Jump, JournalSource};
+use galaxy_core::status::CommanderSurface;
 use galaxy_core::visited::{self, VisitedEntry};
 use rusqlite::{Connection, OptionalExtension};
 use serde::Serialize;
@@ -696,6 +697,16 @@ fn ship_loadout(state: State<AppState>, fid: Option<String>) -> CmdResult<Option
     Ok(snapshot.and_then(|s| galaxy_core::ship::parse_loadout(&s.line)))
 }
 
+/// The commander's position on or over a body, from `Status.json`. `None`
+/// without a journal folder, away from a body, or while the file is being
+/// written (the `commander-surface` event follows).
+#[tauri::command]
+fn commander_surface(state: State<AppState>) -> CmdResult<Option<CommanderSurface>> {
+    let mut source = state.commander.lock().map_err(err)?;
+    let Some(source) = source.as_mut() else { return Ok(None) };
+    Ok(source.surface().unwrap_or(None))
+}
+
 /// Plots a route on Spansh (neutron, galaxy or fleet-carrier plotter, by the
 /// request's `mode`). Takes seconds to minutes: Spansh queues the job and
 /// this polls for the answer. A new plot or `cancel_plot` abandons it.
@@ -1067,10 +1078,12 @@ fn serve(data_dir: Option<&Path>, path: &str) -> Response<Vec<u8>> {
 fn spawn_journal_watcher(app: AppHandle) {
     std::thread::spawn(move || {
         let mut sent: HashMap<String, Option<Carrier>> = HashMap::new();
+        // The last surface position sent; `None` until the first is.
+        let mut sent_surface: Option<Option<CommanderSurface>> = None;
         loop {
             std::thread::sleep(Duration::from_secs(1));
             let state = app.state::<AppState>();
-            let (new, carriers) = match state.commander.lock() {
+            let (new, carriers, surface) = match state.commander.lock() {
                 Ok(mut source) => match source.as_mut() {
                     Some(s) => {
                         let new = s.poll();
@@ -1078,7 +1091,8 @@ fn spawn_journal_watcher(app: AppHandle) {
                             .history()
                             .map(|h| h.commanders.iter().map(|(fid, c)| (fid.clone(), c.carrier.clone())).collect())
                             .unwrap_or_default();
-                        (new, carriers)
+                        // An error is Status.json caught mid-write: send nothing.
+                        (new, carriers, s.surface().ok())
                     }
                     None => continue,
                 },
@@ -1103,6 +1117,10 @@ fn spawn_journal_watcher(app: AppHandle) {
                 }
                 let _ = app.emit("commander-carrier", CarrierEvent { fid, carrier });
             }
+            if let Some(surface) = surface.filter(|s| sent_surface.as_ref() != Some(s)) {
+                let _ = app.emit("commander-surface", &surface);
+                sent_surface = Some(surface);
+            }
         }
     });
 }
@@ -1126,6 +1144,7 @@ pub fn run() {
             search_systems,
             get_system,
             commander_history,
+            commander_surface,
             visited_systems,
             get_settings,
             save_view_settings,
