@@ -35,7 +35,7 @@ import { FullScreenQuad } from "three/addons/postprocessing/Pass.js";
 type FrameCallback = (time: number, dt: number) => void;
 
 /** The galaxy, or one system's map (renderer/system.ts) in the same canvas. */
-export type ViewMode = "galaxy" | "system";
+export type ViewMode = "galaxy" | "system" | "planet";
 
 /**
  * Keyboard flight for one frame. Each axis is -1, 0 or 1: moves are along the
@@ -200,6 +200,8 @@ export class View {
   readonly overlay = new THREE.Scene();
   /** The system map: drawn alone, straight onto the canvas, in system mode. */
   readonly system = new THREE.Scene();
+  /** The planet map: a unit globe at the origin, drawn alone with depth testing, in planet mode. */
+  readonly planet = new THREE.Scene();
   /** How far (light-seconds) the system map reaches, for the far clipping plane. */
   systemExtent = 1;
   readonly camera: THREE.PerspectiveCamera;
@@ -229,6 +231,19 @@ export class View {
     minDistance: number;
     maxDistance: number;
   } | null = null;
+  /** The system map's camera while the planet map is shown. */
+  private parkedSystem: {
+    position: THREE.Vector3;
+    target: THREE.Vector3;
+    near: number;
+    far: number;
+    minDistance: number;
+    maxDistance: number;
+    enablePan: boolean;
+    zoomToCursor: boolean;
+  } | null = null;
+  /** A turn round the target (turnTo) under way: directions are unit vectors. */
+  private turn: { from: THREE.Vector3; to: THREE.Vector3; start: number; duration: number } | null = null;
 
   constructor(readonly container: HTMLElement) {
     this.renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: "high-performance" });
@@ -288,6 +303,8 @@ export class View {
     this.controls.zoomSpeed = 1.4;
 
     this.controls.addEventListener("change", () => this.wake());
+    // A drag takes over from a turn.
+    this.controls.addEventListener("start", () => (this.turn = null));
     new ResizeObserver(() => this.resize()).observe(container);
     this.resize();
   }
@@ -315,7 +332,7 @@ export class View {
 
   /** Switches to the system map, keeping the galaxy camera to go back to. */
   enterSystem(): void {
-    if (this.currentMode === "system") return;
+    if (this.currentMode !== "galaxy") return;
     this.flight = null;
     this.settleControls();
     this.parked = {
@@ -333,9 +350,10 @@ export class View {
     this.wake();
   }
 
-  /** Back to the galaxy, exactly where it was left. */
+  /** Back to the galaxy, exactly where it was left (from the planet map too). */
   leaveSystem(): void {
     if (this.currentMode === "galaxy") return;
+    this.leavePlanet();
     this.flight = null;
     this.settleControls();
     const p = this.parked;
@@ -350,6 +368,82 @@ export class View {
     }
     this.parked = null;
     this.currentMode = "galaxy";
+    this.wake();
+  }
+
+  /**
+   * Switches from the system map to the planet map, keeping the system
+   * camera to go back to. The globe has radius 1 at the origin; the camera
+   * orbits it and can't pan.
+   */
+  enterPlanet(): void {
+    if (this.currentMode !== "system") return;
+    this.flight = null;
+    this.turn = null;
+    this.settleControls();
+    const c = this.controls;
+    this.parkedSystem = {
+      position: this.camera.position.clone(),
+      target: c.target.clone(),
+      near: this.camera.near,
+      far: this.camera.far,
+      minDistance: c.minDistance,
+      maxDistance: c.maxDistance,
+      enablePan: c.enablePan,
+      zoomToCursor: c.zoomToCursor,
+    };
+    c.minDistance = 1.02;
+    c.maxDistance = 8;
+    c.enablePan = false;
+    c.zoomToCursor = false;
+    c.target.set(0, 0, 0);
+    this.camera.position.set(0, 0, 3);
+    c.update();
+    this.currentMode = "planet";
+    this.wake();
+  }
+
+  /** Back to the system map, exactly where it was left. */
+  leavePlanet(): void {
+    if (this.currentMode !== "planet") return;
+    this.flight = null;
+    this.turn = null;
+    this.settleControls();
+    const p = this.parkedSystem;
+    if (p) {
+      const c = this.controls;
+      this.camera.position.copy(p.position);
+      c.target.copy(p.target);
+      this.camera.near = p.near;
+      this.camera.far = p.far;
+      c.minDistance = p.minDistance;
+      c.maxDistance = p.maxDistance;
+      c.enablePan = p.enablePan;
+      c.zoomToCursor = p.zoomToCursor;
+      this.camera.updateProjectionMatrix();
+    }
+    this.parkedSystem = null;
+    this.currentMode = "system";
+    this.wake();
+  }
+
+  /**
+   * Animates the camera round the target to look from `direction`, keeping
+   * its distance. A drag or the keyboard cancels it.
+   */
+  turnTo(direction: THREE.Vector3, duration = 0.9): void {
+    if (direction.lengthSq() === 0) return;
+    this.flight = null;
+    // Not quite over a pole, where the orbit controls lose their bearings.
+    const s = new THREE.Spherical().setFromVector3(direction);
+    s.phi = THREE.MathUtils.clamp(s.phi, 0.01, Math.PI - 0.01);
+    s.radius = 1;
+    this.turn = {
+      from: this.camera.position.clone().sub(this.controls.target).normalize(),
+      to: new THREE.Vector3().setFromSpherical(s),
+      start: performance.now() / 1000,
+      duration,
+    };
     this.wake();
   }
 
@@ -431,12 +525,13 @@ export class View {
     const loop = () => {
       requestAnimationFrame(loop);
       const now = performance.now() / 1000;
-      if (this.flight) this.wake();
+      if (this.flight || this.turn) this.wake();
       // Small slack so a 60 Hz display doesn't skip every other idle frame.
       if (this.idle && now - this.lastFrame < 1 / IDLE_FPS - 0.004) return;
       const dt = now - this.lastFrame;
       this.lastFrame = now;
       this.stepFlight(now);
+      this.stepTurn(now);
       this.stepDrive(dt);
       this.controls.update();
       for (const cb of this.callbacks) cb(now, dt);
@@ -447,6 +542,19 @@ export class View {
 
   private render(): void {
     const r = this.renderer;
+    if (this.currentMode === "planet") {
+      // The globe depth tests, so the near plane stays as far out as the
+      // surface allows.
+      const dist = this.camera.position.distanceTo(this.controls.target);
+      this.camera.near = Math.max((dist - 1.01) * 0.5, 1e-5);
+      this.camera.far = dist + 2;
+      this.camera.updateProjectionMatrix();
+      r.setRenderTarget(null);
+      r.setClearColor(SYSTEM_BACKGROUND, 1);
+      r.clear();
+      r.render(this.planet, this.camera);
+      return;
+    }
     if (this.currentMode === "system") {
       // The system scene doesn't depth test (system.ts), so the clipping
       // planes only need to take in everything, from beside a moon to the
@@ -497,11 +605,29 @@ export class View {
     if (t >= 1) this.flight = null;
   }
 
+  private stepTurn(now: number): void {
+    const t = this.turn;
+    if (!t) return;
+    const k = Math.min((now - t.start) / t.duration, 1);
+    const e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+    const q = new THREE.Quaternion().slerp(new THREE.Quaternion().setFromUnitVectors(t.from, t.to), e);
+    const dist = this.camera.position.distanceTo(this.controls.target);
+    const dir = t.from.clone().applyQuaternion(q);
+    this.camera.position.copy(this.controls.target).addScaledVector(dir, dist);
+    if (k >= 1) this.turn = null;
+  }
+
   private stepDrive(dt: number): void {
-    const d = this.driver?.();
+    let d = this.driver?.();
     if (!d || !(d.forward || d.right || d.up || d.orbitRight || d.orbitUp || d.zoomIn)) return;
     // Taking the controls cancels a flight, as a drag does.
     this.flight = null;
+    this.turn = null;
+    // On the planet map the target stays at the globe's centre: moving turns it.
+    if (this.currentMode === "planet") {
+      const unit = (v: number) => THREE.MathUtils.clamp(v, -1, 1);
+      d = { ...d, forward: 0, right: 0, up: 0, orbitRight: unit(d.orbitRight + d.right), orbitUp: unit(d.orbitUp + d.forward + d.up) };
+    }
     // The first frame after idling can be a long one.
     dt = Math.min(dt, 0.1);
     const target = this.controls.target;

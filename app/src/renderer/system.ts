@@ -45,13 +45,14 @@ const MAX_LABELS = 60;
 /** Vertices per orbit, crowded round the body so it sits on the line close up. */
 const ORBIT_SEGMENTS = 256;
 
-const SHAPE = { dot: 0, square: 1, diamond: 2, ring: 3 } as const;
+/** Marker shapes for markerMaterial's `shape` attribute. A frame is an outlined square. */
+export const SHAPE = { dot: 0, square: 1, diamond: 2, ring: 3, frame: 4 } as const;
 
 const PLANET_COLOUR = "#8a92a6";
 const OTHER_STAR_COLOUR = "#c9ccd4";
 export const STATION_COLOUR = "#f2ead8";
-const ACCENT = "#ff9a2e";
-const ICE = "#8fb8ff";
+export const ACCENT = "#ff9a2e";
+export const ICE = "#8fb8ff";
 const OUTLINE = srgb("#03040a");
 
 const STAR_COLOURS = new Map(STAR_SEQUENCE.map((s) => [s.key, s.colour]));
@@ -100,6 +101,7 @@ const fragmentShader = /* glsl */ `
     if (s == ${SHAPE.square}) return sdBox(p, vec2(0.5));
     if (s == ${SHAPE.diamond}) return (abs(p.x) + abs(p.y) - 0.72) * 0.7;
     if (s == ${SHAPE.ring}) return abs(length(p) - 0.55) - 0.15;
+    if (s == ${SHAPE.frame}) return abs(sdBox(p, vec2(0.42))) - 0.12;
     return length(p) - 0.62;
   }
 
@@ -136,6 +138,29 @@ export function bodyColour(b: MapBody): string {
   return STAR_COLOURS.get(starClass(b.subtype ?? "")) ?? OTHER_STAR_COLOUR;
 }
 
+/**
+ * The map markers' material: point sprites with per-point `shape`, `size`
+ * (CSS px), `colour` and `offset` (CSS px) attributes, an outline, and the
+ * point at `uHover` drawn larger in the accent colour. Set `uPixelRatio` and
+ * `uViewport` (CSS px) every frame.
+ */
+export function markerMaterial(): THREE.ShaderMaterial {
+  return new THREE.ShaderMaterial({
+    vertexShader,
+    fragmentShader,
+    uniforms: {
+      uPixelRatio: { value: 1 },
+      uViewport: { value: new THREE.Vector2(1, 1) },
+      uHover: { value: -1 },
+      uAccent: { value: srgb(ACCENT) },
+      uOutline: { value: OUTLINE },
+    },
+    transparent: true,
+    depthTest: false,
+    depthWrite: false,
+  });
+}
+
 export class SystemLayer {
   readonly object = new THREE.Group();
   private readonly orbits = new THREE.Group();
@@ -159,20 +184,7 @@ export class SystemLayer {
   extent = 1;
 
   constructor(private readonly labelRoot: HTMLElement) {
-    this.material = new THREE.ShaderMaterial({
-      vertexShader,
-      fragmentShader,
-      uniforms: {
-        uPixelRatio: { value: 1 },
-        uViewport: { value: new THREE.Vector2(1, 1) },
-        uHover: { value: -1 },
-        uAccent: { value: srgb(ACCENT) },
-        uOutline: { value: OUTLINE },
-      },
-      transparent: true,
-      depthTest: false,
-      depthWrite: false,
-    });
+    this.material = markerMaterial();
     this.points = new THREE.Points(this.geometry, this.material);
     this.points.frustumCulled = false;
     this.points.renderOrder = 3;

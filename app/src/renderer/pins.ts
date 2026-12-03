@@ -131,6 +131,33 @@ export function pinTexture(kind: PinKind, stacked = false): THREE.Texture {
   return t;
 }
 
+function pinMaterial(kind: PinKind, stacked = false): THREE.SpriteMaterial {
+  return new THREE.SpriteMaterial({
+    map: pinTexture(kind, stacked),
+    sizeAttenuation: false,
+    transparent: true,
+    depthTest: false,
+    depthWrite: false,
+  });
+}
+
+/** A lone pin, its tip on the sprite's position. Size it every frame with `sizePinSprite`. */
+export function pinSprite(kind: PinKind, material: THREE.SpriteMaterial = pinMaterial(kind)): THREE.Sprite {
+  const s = new THREE.Sprite(material);
+  s.center.set((ANCHOR.x - BOX.x) / BOX.w, 1 - (ANCHOR.y - BOX.y) / BOX.h);
+  s.renderOrder = 2;
+  s.frustumCulled = false;
+  return s;
+}
+
+/** Keeps a pin its size on screen: one drawing unit is one CSS pixel. */
+export function sizePinSprite(sprite: THREE.Sprite, camera: THREE.PerspectiveCamera, height: number): void {
+  // With sizeAttenuation off a sprite's scale is in units of the view's
+  // height over the projection's y scale.
+  const k = 2 / (camera.projectionMatrix.elements[5] * height);
+  sprite.scale.set(BOX.w * k, BOX.h * k, 1);
+}
+
 export interface PinItem {
   pos: Vec3;
   /** Shown beside the pin; none when null. */
@@ -160,16 +187,8 @@ export class PinSet<T extends PinItem = PinItem> {
     /** Where labels go; none when null. */
     private readonly labelRoot: HTMLElement | null = null,
   ) {
-    const material = (stacked: boolean) =>
-      new THREE.SpriteMaterial({
-        map: pinTexture(kind, stacked),
-        sizeAttenuation: false,
-        transparent: true,
-        depthTest: false,
-        depthWrite: false,
-      });
-    this.material = material(false);
-    this.stackedMaterial = material(true);
+    this.material = pinMaterial(kind);
+    this.stackedMaterial = pinMaterial(kind, true);
     this.object.name = `${kind}-pins`;
     // Over the route, the selection ring and the other markers.
     this.object.renderOrder = 2;
@@ -178,10 +197,7 @@ export class PinSet<T extends PinItem = PinItem> {
   set(items: T[]): void {
     this.items = items;
     while (this.sprites.length < items.length) {
-      const s = new THREE.Sprite(this.material);
-      s.center.set((ANCHOR.x - BOX.x) / BOX.w, 1 - (ANCHOR.y - BOX.y) / BOX.h);
-      s.renderOrder = 2;
-      s.frustumCulled = false;
+      const s = pinSprite(this.kind, this.material);
       this.sprites.push(s);
       this.object.add(s);
     }
@@ -253,10 +269,7 @@ export class PinSet<T extends PinItem = PinItem> {
       this.dirty = true;
       return;
     }
-    // With sizeAttenuation off a sprite's scale is in units of the view's
-    // height over the projection's y scale; this makes one drawing unit one CSS pixel.
-    const k = 2 / (camera.projectionMatrix.elements[5] * height);
-    for (const s of this.sprites) s.scale.set(BOX.w * k, BOX.h * k, 1);
+    for (const s of this.sprites) sizePinSprite(s, camera, height);
     if (!this.labelRoot || (!moving && !this.dirty)) return;
     this.dirty = false;
     const project = projector(camera, width, height);
