@@ -295,6 +295,9 @@ impl Online {
                     if let Ok(links) = orrery::edsm::station_bodies(&body) {
                         orrery::apply_edsm_links(b, &links);
                     }
+                    if let Ok(coords) = orrery::edsm::station_coords(&body) {
+                        orrery::apply_edsm_coords(b, &coords);
+                    }
                 }
             }
             return MapLookup { bodies, remote: vec![] };
@@ -397,8 +400,9 @@ impl Online {
         }
     }
 
-    /// Notes EDSM's body for each station. Only a help in close calls, so a
-    /// failure is logged and otherwise ignored.
+    /// Notes EDSM's body for each station, and its coordinates where Spansh
+    /// has none for a surface station. Only a help, so a failure is logged
+    /// and otherwise ignored.
     async fn link_stations(&self, bodies: &mut SystemBodies, id64: Option<u64>, name: &str, refresh: bool) {
         let key = stations_key(id64, name);
         let cached = self.cached(Source::Edsm, &key);
@@ -422,6 +426,10 @@ impl Online {
         match orrery::edsm::station_bodies(&body) {
             Ok(links) => orrery::apply_edsm_links(bodies, &links),
             Err(e) => eprintln!("EDSM station list for the system map: {e:#}"),
+        }
+        match orrery::edsm::station_coords(&body) {
+            Ok(coords) => orrery::apply_edsm_coords(bodies, &coords),
+            Err(e) => eprintln!("EDSM station coordinates for the system map: {e:#}"),
         }
     }
 }
@@ -452,8 +460,11 @@ fn parse_map(source: Source, body: &str) -> Result<SystemBodies> {
 }
 
 /// The cache key for a site's bodies answer (Spansh needs the id64).
+/// Spansh's is `bodies2:`: its dump is cached slimmed, and copies slimmed
+/// before surface stations kept their coordinates are under `bodies:`.
 fn map_key(source: Source, id64: Option<u64>, name: &str) -> Option<String> {
     match id64 {
+        Some(id) if source == Source::Spansh => Some(format!("bodies2:{id}")),
         Some(id) => Some(format!("bodies:{id}")),
         None if source == Source::Spansh => None,
         None => Some(format!("bodies:name:{}", name.to_lowercase())),
@@ -589,7 +600,7 @@ mod tests {
         let dir = tempfile::tempdir().unwrap();
         let online = Online::new(&dir.path().join("c.sqlite"));
         let body = galaxy_core::orrery::spansh::slim(SINGLE).unwrap();
-        online.store(Source::Spansh, "bodies:634010113794", &body);
+        online.store(Source::Spansh, "bodies2:634010113794", &body);
         online.store(Source::Edsm, "map-stations:634010113794", "{}");
         let m = tauri::async_runtime::block_on(online.system_map(
             OnlineSource::Spansh,
@@ -607,7 +618,7 @@ mod tests {
         let dir = tempfile::tempdir().unwrap();
         let online = Online::new(&dir.path().join("c.sqlite"));
         let body = galaxy_core::orrery::spansh::slim(SINGLE).unwrap();
-        online.store(Source::Spansh, "bodies:999999999999", &body);
+        online.store(Source::Spansh, "bodies2:999999999999", &body);
         // Older than FRESH: an online lookup would ask again.
         online.cache.as_ref().unwrap().lock().unwrap().execute("UPDATE remote SET fetched_at = 1", []).unwrap();
         let m = tauri::async_runtime::block_on(online.system_map(OnlineSource::Spansh, Some(999999999999), "x", false, true));
@@ -672,7 +683,7 @@ mod tests {
         ]);
         let dir = tempfile::tempdir().unwrap();
         let online = Online::with_base(&dir.path().join("c.sqlite"), &base);
-        online.store(Source::Spansh, "bodies:634010113794", &galaxy_core::orrery::spansh::slim(SINGLE).unwrap());
+        online.store(Source::Spansh, "bodies2:634010113794", &galaxy_core::orrery::spansh::slim(SINGLE).unwrap());
         online.cache.as_ref().unwrap().lock().unwrap().execute("UPDATE remote SET fetched_at = 1", []).unwrap();
         let m = tauri::async_runtime::block_on(online.system_map(OnlineSource::Spansh, Some(634010113794), "Pyramio XY-A c2", false, false));
         let b = m.bodies.unwrap();
@@ -694,11 +705,49 @@ mod tests {
     }
 
     #[test]
+    fn map_ignores_copies_cached_before_coordinates() {
+        let dir = tempfile::tempdir().unwrap();
+        let online = Online::new(&dir.path().join("c.sqlite"));
+        // The old key: slimmed before stations kept their coordinates.
+        online.store(Source::Spansh, "bodies:634010113794", &galaxy_core::orrery::spansh::slim(SINGLE).unwrap());
+        let m = tauri::async_runtime::block_on(online.system_map(OnlineSource::Spansh, Some(634010113794), "Pyramio XY-A c2", false, true));
+        assert!(m.bodies.is_none());
+    }
+
+    #[test]
+    fn map_fills_spansh_gaps_with_edsm_coordinates() {
+        let mut sol: serde_json::Value = serde_json::from_str(SOL).unwrap();
+        for body in sol["system"]["bodies"].as_array_mut().unwrap() {
+            for st in body.get_mut("stations").and_then(|s| s.as_array_mut()).into_iter().flatten() {
+                if st["name"] == "Walz Depot" {
+                    let o = st.as_object_mut().unwrap();
+                    o.remove("latitude");
+                    o.remove("longitude");
+                }
+            }
+        }
+        let stations = r#"{"name":"Sol","stations":[{"name":"Walz Depot","type":"Planetary Outpost","marketId":3534389760,"body":{"id":11236,"name":"Mercury","latitude":-50.5,"longitude":-41.7},"distanceToArrival":173}]}"#;
+        let base = serve(vec![("/api/dump/", 200, sol.to_string()), ("/api-system-v1/stations", 200, stations.into())]);
+        let dir = tempfile::tempdir().unwrap();
+        let online = Online::with_base(&dir.path().join("c.sqlite"), &base);
+        let m = tauri::async_runtime::block_on(online.system_map(OnlineSource::Spansh, Some(10477373803), "Sol", false, false));
+        let b = m.bodies.unwrap();
+        let coords = |name: &str| b.stations.iter().find(|s| s.name == name).unwrap().coords;
+        assert_eq!(coords("Walz Depot"), Some((-50.5, -41.7)), "EDSM fills the gap");
+        assert_eq!(coords("Ehrlich City"), Some((-53.810902, -123.199539)), "Spansh's stand");
+        // The offline update fills the same gap from the cached station list.
+        let offline = tauri::async_runtime::block_on(online.system_map(OnlineSource::Spansh, Some(10477373803), "Sol", false, true));
+        let walz = offline.bodies.unwrap().stations.into_iter().find(|s| s.name == "Walz Depot").unwrap();
+        assert_eq!(walz.coords, Some((-50.5, -41.7)));
+    }
+
+    #[test]
     fn map_cache_keys_dont_collide_with_details() {
         let dir = tempfile::tempdir().unwrap();
         let online = Online::new(&dir.path().join("c.sqlite"));
         online.store(Source::Spansh, "7", r#"{"record":{"id64":7,"name":"X"}}"#);
         assert!(online.cached(Source::Spansh, "bodies:7").is_none());
+        assert!(online.cached(Source::Spansh, "bodies2:7").is_none());
     }
 
     #[test]
