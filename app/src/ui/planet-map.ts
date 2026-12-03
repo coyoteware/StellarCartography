@@ -293,7 +293,9 @@ export class PlanetMapUi {
     const measure = (at: LatLon | null) => {
       if (!at || !anchorAt || radius === null) return { km: Infinity, distance: null, bearing: null };
       const km = surfaceDistanceKm(anchorAt, at, radius);
-      return { km, distance: formatSurfaceDistance(km), bearing: formatBearing(bearingDeg(anchorAt, at)) };
+      // At the anchor's own spot a bearing means nothing.
+      const bearing = formatSurfaceDistance(km) === "0 m" ? null : formatBearing(bearingDeg(anchorAt, at));
+      return { km, distance: formatSurfaceDistance(km), bearing };
     };
 
     const here = this.here();

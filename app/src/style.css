@@ -909,9 +909,16 @@ ul.faction-results {
 
 #info-panel header {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: flex-start;
   gap: var(--space-2);
+}
+
+/* Two map buttons leave a long name too little room: they go under it instead. */
+#info-panel header .title {
+  flex: 1 1 10em;
+  min-width: 10em;
 }
 
 #info-panel h2 {
@@ -931,6 +938,7 @@ ul.faction-results {
   display: flex;
   gap: var(--space-hair);
   flex: none;
+  margin-left: auto;
 }
 
 #info-panel section {
