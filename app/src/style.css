@@ -1971,3 +1971,38 @@ button.srow.fold {
   border: 2px solid var(--c);
   border-radius: 50%;
 }
+
+.g-small {
+  width: 6px;
+  height: 6px;
+}
+
+/* A construction site: an outlined square. */
+.g-frame {
+  border: 2px solid var(--c);
+}
+
+/* The planet map's list: Surface and In orbit sections (ui/planet-list.ts). */
+.planet-list .list-section {
+  margin: var(--space-3) 0 var(--space-1);
+  font: var(--label);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.planet-list .srow .bearing {
+  width: 4ch;
+  text-align: right;
+}
+
+/* Facilities without coordinates, and stations in orbit, aren't on the globe: nothing to click. */
+.srow.plain,
+.srow.unlocated {
+  cursor: default;
+}
+
+.srow.plain:hover,
+.srow.unlocated:hover {
+  background: none;
+}
