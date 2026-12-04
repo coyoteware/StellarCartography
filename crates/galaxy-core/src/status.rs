@@ -133,6 +133,22 @@ pub fn place(position: StatusPosition, track: &CommanderTrack, shutdown: Option<
     })
 }
 
+/// Whether two answers look the same on the map: everything but the
+/// timestamp, which moves each time the game rewrites the file (fuel, pips,
+/// focus) although nothing shown has.
+pub fn same_shown(a: Option<&CommanderSurface>, b: Option<&CommanderSurface>) -> bool {
+    match (a, b) {
+        (None, None) => true,
+        (Some(a), Some(b)) => {
+            let (p, q) = (&a.position, &b.position);
+            (&a.fid, &a.name, a.id64, &a.system, a.live) == (&b.fid, &b.name, b.id64, &b.system, b.live)
+                && (&p.body, p.latitude, p.longitude, p.altitude_m, p.heading, p.planet_radius_m, p.state)
+                    == (&q.body, q.latitude, q.longitude, q.altitude_m, q.heading, q.planet_radius_m, q.state)
+        }
+        _ => false,
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -201,6 +217,24 @@ mod tests {
         let jumped = track(&[("2026-12-03T18:00:00Z", "Sol", 10477373803), ("2026-12-03T18:50:00Z", "Colonia", 3238296097059)]);
         assert_eq!(place(p(), &jumped, None), None);
         assert_eq!(place(p(), &track(&[]), None), None);
+    }
+
+    #[test]
+    fn only_what_the_map_shows_counts_as_a_change() {
+        let sol = track(&[("2026-12-03T18:00:00Z", "Sol", 10477373803)]);
+        let at = |json: &str| place(parse(json).unwrap().unwrap(), &sol, None).unwrap();
+        let landed = at(LANDED);
+        // The game rewrites the file for fuel, pips or focus: only the timestamp moves.
+        let rewritten = at(&LANDED.replace("18:42:10", "18:42:11"));
+        assert!(same_shown(Some(&landed), Some(&rewritten)));
+        let moved = at(&LANDED.replace("-50.540871", "-50.540900"));
+        assert!(!same_shown(Some(&landed), Some(&moved)));
+        assert!(!same_shown(Some(&landed), Some(&at(SRV))));
+        assert!(!same_shown(Some(&landed), None));
+        assert!(same_shown(None, None));
+        let mut closed = landed.clone();
+        closed.live = false;
+        assert!(!same_shown(Some(&landed), Some(&closed)), "last seen is shown");
     }
 
     #[test]

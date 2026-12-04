@@ -57,8 +57,22 @@ function glyph(cls: SurfaceRow["cls"]): HTMLElement {
   return g;
 }
 
+/** What decides the rows and their order; the text in them can change in place. */
+function shapeOf(model: PlanetListModel): string {
+  const row = (r: SurfaceRow) => [r.key, r.name, r.cls, r.located];
+  return JSON.stringify([model.note, model.anchor, model.commander && row(model.commander), model.surface.map(row), model.orbit]);
+}
+
+function setText(el: Element | null | undefined, text: string): void {
+  if (el && el.textContent !== text) el.textContent = text;
+}
+
 export class PlanetList {
   private highlighted: PlanetKey | null = null;
+  /** The shape of the rows on show; "" when they aren't (a message, nothing yet). */
+  private shape = "";
+  /** A rebuild is putting focus back: the row's focus and blur aren't the user's. */
+  private restoring = false;
 
   constructor(
     readonly root: HTMLElement,
@@ -69,10 +83,19 @@ export class PlanetList {
 
   /** A message instead of the list. */
   message(text: string): void {
+    this.shape = "";
     this.root.replaceChildren(h("p", "muted", text));
   }
 
+  /**
+   * Shows the model. When only distances, bearings or the commander's state
+   * changed (a commander on the move), the rows stay and their text changes,
+   * so a click, the focus and the hover aren't lost to every update.
+   */
   render(model: PlanetListModel): void {
+    const shape = shapeOf(model);
+    if (shape === this.shape) return this.refresh(model);
+    this.shape = shape;
     const parts: HTMLElement[] = [];
     if (model.note) parts.push(h("p", "map-note small", model.note));
     if (model.commander) parts.push(h("ul", "system-rows", this.surfaceRow(model.commander, model.anchor)));
@@ -87,9 +110,28 @@ export class PlanetList {
     // Keep keyboard focus on the same row across the re-render.
     const active = document.activeElement;
     const focused = active instanceof HTMLElement && this.root.contains(active) ? active.dataset.key : undefined;
-    this.root.replaceChildren(...parts);
-    if (this.highlighted) this.highlight(this.highlighted, false);
-    if (focused) this.row(focused as PlanetKey)?.focus();
+    this.restoring = true;
+    try {
+      this.root.replaceChildren(...parts);
+      if (this.highlighted) this.highlight(this.highlighted, false);
+      if (focused) this.row(focused as PlanetKey)?.focus();
+    } finally {
+      this.restoring = false;
+    }
+  }
+
+  /** The same rows with new text. */
+  private refresh(model: PlanetListModel): void {
+    for (const row of model.commander ? [model.commander, ...model.surface] : model.surface) {
+      const el = this.row(row.key);
+      if (!el) continue;
+      setText(el.querySelector(".kind"), row.kind);
+      el.title = `${row.name} · ${row.kind}`;
+      if (row.key === model.anchor || !row.located) continue;
+      const [distance, bearing] = el.querySelectorAll(".value");
+      setText(distance, row.distance ?? "");
+      setText(bearing, row.bearing ?? "");
+    }
   }
 
   /** Marks a row (from the globe's hover) and, when asked, scrolls it into view. */
@@ -126,8 +168,13 @@ export class PlanetList {
     if (!row.located) return el;
     // From the keyboard: focus draws the arc, Enter measures from it, Shift+Enter turns to it.
     el.tabIndex = 0;
-    el.addEventListener("focus", () => this.deps.onHover(row.key));
-    el.addEventListener("blur", () => this.deps.onHover(null));
+    el.addEventListener("focus", () => {
+      if (!this.restoring) this.deps.onHover(row.key);
+    });
+    // A row taken out by a rebuild loses focus on its way out.
+    el.addEventListener("blur", () => {
+      if (!this.restoring && el.isConnected) this.deps.onHover(null);
+    });
     el.addEventListener("keydown", (e) => {
       if (e.key !== "Enter") return;
       e.preventDefault();

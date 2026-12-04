@@ -1117,7 +1117,11 @@ fn spawn_journal_watcher(app: AppHandle) {
                 }
                 let _ = app.emit("commander-carrier", CarrierEvent { fid, carrier });
             }
-            if let Some(surface) = surface.filter(|s| sent_surface.as_ref() != Some(s)) {
+            // Only what the map shows: the game rewrites the file for fuel or pips too.
+            let changed = |s: &Option<CommanderSurface>| {
+                sent_surface.as_ref().is_none_or(|sent| !galaxy_core::status::same_shown(sent.as_ref(), s.as_ref()))
+            };
+            if let Some(surface) = surface.filter(changed) {
                 let _ = app.emit("commander-surface", &surface);
                 sent_surface = Some(surface);
             }

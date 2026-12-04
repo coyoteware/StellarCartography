@@ -44,7 +44,10 @@ export class PlanetMapUi {
   private map: SystemMap | null = null;
   private body: MapBody | null = null;
   private commander: CommanderSurface | null = null;
+  /** What distances are measured from: the chosen point, else the commander, else nothing. */
   private anchor: PlanetKey | null = null;
+  /** The point the user chose to measure from (null: none chosen since the map opened). */
+  private chosen: PlanetKey | null = null;
   private hovered: PlanetKey | null = null;
   /** What's drawn now, by key. */
   private points = new Map<PlanetKey, PlanetPoint>();
@@ -75,8 +78,8 @@ export class PlanetMapUi {
     this.map = map;
     this.body = body;
     this.hovered = null;
+    this.chosen = null;
     view.enterPlanet();
-    this.anchor = this.here() ? "cmdr" : null;
     this.draw();
     view.lookAt(new THREE.Vector3(), ENTRY_DISTANCE, this.entryDirection());
   }
@@ -90,7 +93,7 @@ export class PlanetMapUi {
     this.deps.layer.clear();
     this.deps.view.leavePlanet();
     this.system = this.map = this.body = null;
-    this.anchor = null;
+    this.anchor = this.chosen = null;
     this.points.clear();
   }
 
@@ -156,7 +159,7 @@ export class PlanetMapUi {
   /** Measures from `key`. */
   setAnchor(key: PlanetKey): void {
     if (!this.points.has(key)) return;
-    this.anchor = key;
+    this.anchor = this.chosen = key;
     this.deps.layer.setAnchor(key);
     this.renderList();
     this.deps.list.highlight(key, false);
@@ -274,8 +277,9 @@ export class PlanetMapUi {
       points.push({ key: stationKey(s), name: s.name, at: { lat: s.latitude, lon: s.longitude }, cls: facilityClass(s.kind), heading: null });
     }
     this.points = new Map(points.map((p) => [p.key, p]));
-    // The anchor and hover go when their point does (the commander left, a facility vanished).
-    if (this.anchor && !this.points.has(this.anchor)) this.anchor = null;
+    // The commander takes over as the anchor when the chosen point goes, or
+    // arrives on a map opened before them; the hover goes with its point.
+    this.anchor = this.chosen && this.points.has(this.chosen) ? this.chosen : this.points.has("cmdr") ? "cmdr" : null;
     if (this.hovered && !this.points.has(this.hovered)) this.setHover(null);
     layer.set(points, bodyColour(body));
     layer.setAnchor(this.anchor);

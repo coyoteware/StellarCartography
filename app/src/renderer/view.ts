@@ -54,6 +54,8 @@ export interface Drive {
 /** Keyboard speeds: moves in view distances, orbits in radians, zoom in e-folds, all per second. */
 const MOVE_SPEED = 1.2;
 const ORBIT_SPEED = 1.6;
+/** The orbit controls' wheel and pinch zoom, outside the planet map. */
+const WHEEL_ZOOM_SPEED = 1.4;
 const ZOOM_SPEED = 1.6;
 const WORLD_UP = new THREE.Vector3(0, 1, 0);
 
@@ -241,6 +243,8 @@ export class View {
     maxDistance: number;
     enablePan: boolean;
     zoomToCursor: boolean;
+    rotateSpeed: number;
+    zoomSpeed: number;
   } | null = null;
   /** A turn round the target (turnTo) under way: directions are unit vectors. */
   private turn: { from: THREE.Vector3; to: THREE.Vector3; start: number; duration: number } | null = null;
@@ -300,7 +304,7 @@ export class View {
     this.controls.zoomToCursor = true;
     this.controls.minDistance = 0.2;
     this.controls.maxDistance = 400_000;
-    this.controls.zoomSpeed = 1.4;
+    this.controls.zoomSpeed = WHEEL_ZOOM_SPEED;
 
     this.controls.addEventListener("change", () => this.wake());
     // A drag takes over from a turn.
@@ -391,6 +395,8 @@ export class View {
       maxDistance: c.maxDistance,
       enablePan: c.enablePan,
       zoomToCursor: c.zoomToCursor,
+      rotateSpeed: c.rotateSpeed,
+      zoomSpeed: c.zoomSpeed,
     };
     c.minDistance = 1.02;
     c.maxDistance = 8;
@@ -400,7 +406,33 @@ export class View {
     this.camera.position.set(0, 0, 3);
     c.update();
     this.currentMode = "planet";
+    this.fitPlanetControls();
     this.wake();
+  }
+
+  /**
+   * How fast to turn the globe, as a share of the usual speed, `dist` radii
+   * from its centre: close to the surface the ground under the pointer
+   * follows it (the screen's height spans 2·h·tan(fov/2) radians of
+   * surface), further out it's the usual speed.
+   */
+  private planetPace(dist: number): number {
+    const tan = Math.tan(THREE.MathUtils.degToRad(this.camera.fov / 2));
+    return Math.min(1, (tan / Math.PI) * (dist - 1) * dist);
+  }
+
+  /**
+   * On the planet map drags and the wheel go by the height above the
+   * surface, not the distance from the centre, so close up they make small
+   * moves. Set each frame from the camera's distance.
+   */
+  private fitPlanetControls(): void {
+    const c = this.controls;
+    const dist = this.camera.position.distanceTo(c.target);
+    c.rotateSpeed = this.planetPace(dist);
+    // A wheel step scales the distance by 0.95^zoomSpeed; to first order
+    // this scales the height by 0.95^WHEEL_ZOOM_SPEED, as elsewhere.
+    c.zoomSpeed = (WHEEL_ZOOM_SPEED * (dist - 1)) / dist;
   }
 
   /** Back to the system map, exactly where it was left. */
@@ -420,6 +452,8 @@ export class View {
       c.maxDistance = p.maxDistance;
       c.enablePan = p.enablePan;
       c.zoomToCursor = p.zoomToCursor;
+      c.rotateSpeed = p.rotateSpeed;
+      c.zoomSpeed = p.zoomSpeed;
       this.camera.updateProjectionMatrix();
     }
     this.parkedSystem = null;
@@ -533,6 +567,7 @@ export class View {
       this.stepFlight(now);
       this.stepTurn(now);
       this.stepDrive(dt);
+      if (this.currentMode === "planet") this.fitPlanetControls();
       this.controls.update();
       for (const cb of this.callbacks) cb(now, dt);
       this.render();
@@ -623,9 +658,12 @@ export class View {
     // Taking the controls cancels a flight, as a drag does.
     this.flight = null;
     this.turn = null;
-    // On the planet map the target stays at the globe's centre: moving turns it.
-    if (this.currentMode === "planet") {
-      const unit = (v: number) => THREE.MathUtils.clamp(v, -1, 1);
+    // On the planet map the target stays at the globe's centre: moving turns
+    // it, slower the closer the surface.
+    const planet = this.currentMode === "planet";
+    if (planet) {
+      const pace = this.planetPace(this.camera.position.distanceTo(this.controls.target));
+      const unit = (v: number) => THREE.MathUtils.clamp(v, -1, 1) * pace;
       d = { ...d, forward: 0, right: 0, up: 0, orbitRight: unit(d.orbitRight + d.right), orbitUp: unit(d.orbitUp + d.forward + d.up) };
     }
     // The first frame after idling can be a long one.
@@ -643,8 +681,10 @@ export class View {
     const s = new THREE.Spherical().setFromVector3(offset);
     s.theta += d.orbitRight * ORBIT_SPEED * dt;
     s.phi = THREE.MathUtils.clamp(s.phi - d.orbitUp * ORBIT_SPEED * dt, 0.01, Math.PI - 0.01);
+    // The planet map zooms on the height above the surface.
+    const zoom = Math.exp(-d.zoomIn * ZOOM_SPEED * dt);
     s.radius = THREE.MathUtils.clamp(
-      s.radius * Math.exp(-d.zoomIn * ZOOM_SPEED * dt),
+      planet ? 1 + (s.radius - 1) * zoom : s.radius * zoom,
       this.controls.minDistance,
       this.controls.maxDistance,
     );
