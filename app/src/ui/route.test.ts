@@ -184,7 +184,7 @@ test("picking another commander shows their ship", async () => {
   click("Ship");
   ui.setOpen(true);
   fid = "F2";
-  await ui.reloadShip();
+  await ui.refreshShip();
   expect(panel().textContent).toContain("Long Haul (Python Nx PN-02L) · 40.1 ly");
 });
 
