@@ -19,6 +19,8 @@ pub struct Settings {
     pub details_source: OnlineSource,
     /// Offer an update when the catalogue or populated systems are over a week old.
     pub update_reminders: bool,
+    /// Ask GitHub for a newer version of the app at startup.
+    pub app_update_check: bool,
     /// Commander names whose last known position is fetched from EDSM.
     pub friends: Vec<String>,
     pub view: ViewSettings,
@@ -38,6 +40,7 @@ impl Default for Settings {
             journal_dir: None,
             details_source: OnlineSource::default(),
             update_reminders: true,
+            app_update_check: true,
             friends: Vec::new(),
             view: ViewSettings::default(),
             keys: BTreeMap::new(),
@@ -225,6 +228,7 @@ mod tests {
         assert!(partial.friends.is_empty(), "files from before the friends list");
 
         assert!(partial.update_reminders, "reminders are on unless turned off");
+        assert!(partial.app_update_check, "files from before app updates");
         assert!(partial.keys.is_empty(), "files from before the key bindings");
         assert_eq!(partial.home_system, None, "files from before the jump-button systems");
         assert_eq!(partial.squadron_system, None);
@@ -232,6 +236,8 @@ mod tests {
         std::fs::write(&path, r#"{"detailsSource":"off","updateReminders":false}"#).unwrap();
         assert_eq!(Settings::load(&path).details_source, OnlineSource::Off);
         assert!(!Settings::load(&path).update_reminders);
+        std::fs::write(&path, r#"{"appUpdateCheck":false}"#).unwrap();
+        assert!(!Settings::load(&path).app_update_check);
 
         std::fs::write(&path, "not json").unwrap();
         assert_eq!(Settings::load(&path), Settings::default());

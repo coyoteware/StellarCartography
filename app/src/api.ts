@@ -63,6 +63,10 @@ export interface Settings {
   detailsSource: OnlineSource;
   /** Offer an update when the catalogue or populated systems are over a week old. */
   updateReminders: boolean;
+  /** The app's own version. */
+  appVersion: string;
+  /** Ask GitHub for a newer version of the app at startup. */
+  appUpdateCheck: boolean;
   /** Commander names whose last known position is fetched from EDSM. */
   friends: string[];
   view: ViewSettings;
@@ -527,7 +531,7 @@ export const systemDetails = (id64: string | null, name: string, refresh = false
  */
 export const systemMap = (id64: string | null, name: string, refresh = false, offline = false) =>
   invoke<SystemMap>("system_map", { id64, name, refresh, offline });
-/** Opens an EDSM, Inara or Spansh page in the default browser. */
+/** Opens a Spansh, Inara, EDSM, EDAstro or release page in the default browser. */
 export const openExternal = (url: string) => invoke<void>("open_external", { url });
 export const visitedSystems = () => invoke<VisitedSystem[]>("visited_systems");
 export const searchSystems = (query: string) => invoke<SystemInfo[]>("search_systems", { query });
@@ -551,7 +555,23 @@ export const pickFile = (title: string, filterName: string, extensions: string[]
 export const setVisitedImport = (path: string | null) => invoke<VisitedCacheFile[]>("set_visited_import", { path });
 export const setDetailsSource = (source: OnlineSource) => invoke<void>("set_details_source", { source });
 export const setUpdateReminders = (on: boolean) => invoke<void>("set_update_reminders", { on });
+export const setAppUpdateCheck = (on: boolean) => invoke<void>("set_app_update_check", { on });
 export const diskSpace = (dir: string) => invoke<DiskSpace>("disk_space", { dir });
+
+/** A newer version of the app that can be installed (app/src-tauri/src/updates.rs). */
+export interface AppUpdate {
+  version: string;
+  /** The version it replaces. */
+  current: string;
+  /** Its release page on GitHub. */
+  page: string;
+  /** The installer's size in bytes. */
+  size: number;
+}
+/** Asks GitHub for a newer version; null when this one is the latest. */
+export const checkAppUpdate = () => invoke<AppUpdate | null>("check_app_update");
+/** Downloads and verifies what checkAppUpdate found, starts its installer and closes the app. */
+export const installAppUpdate = () => invoke<void>("install_app_update");
 
 /** Builds the catalogue from EDSM into `dir` (default: the current data folder). */
 export const startBuild = (dir?: string, limit?: number) => invoke<string>("start_build", { dir, limit });

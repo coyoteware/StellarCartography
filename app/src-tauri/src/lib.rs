@@ -52,6 +52,8 @@ struct AppState {
     route_path: PathBuf,
     /// The visited-stars cache the user imported, if they have (see `visited_files`).
     visited_import: PathBuf,
+    /// Newer versions of the app, from GitHub's releases.
+    updates: updates::Updater,
 }
 
 /// The current data folder and, when it holds a usable build, the open dataset.
@@ -147,6 +149,9 @@ struct SettingsView {
     journal_dir_found: bool,
     details_source: OnlineSource,
     update_reminders: bool,
+    /// The app's own version.
+    app_version: String,
+    app_update_check: bool,
     friends: Vec<String>,
     view: ViewSettings,
     keys: BTreeMap<String, Vec<String>>,
@@ -381,7 +386,7 @@ fn save_settings(state: &AppState, settings: &Settings) -> CmdResult<()> {
 // Lock order, where more than one is held: build, then data, then settings.
 
 #[tauri::command]
-fn get_settings(state: State<AppState>) -> CmdResult<SettingsView> {
+fn get_settings(app: AppHandle, state: State<AppState>) -> CmdResult<SettingsView> {
     let visited_caches = visited_files::status(&visited_files::sources(&state.visited_import));
     let (data_dir, data_dir_origin) = {
         let slot = state.data.read().map_err(err)?;
@@ -397,6 +402,8 @@ fn get_settings(state: State<AppState>) -> CmdResult<SettingsView> {
         journal_dir_custom: settings.journal_dir.is_some(),
         details_source: settings.details_source,
         update_reminders: settings.update_reminders,
+        app_version: app.package_info().version.to_string(),
+        app_update_check: settings.app_update_check,
         friends: settings.friends.clone(),
         view: settings.view.clone(),
         keys: settings.keys.clone(),
@@ -506,6 +513,28 @@ fn set_update_reminders(state: State<AppState>, on: bool) -> CmdResult<()> {
     let mut settings = state.settings.lock().map_err(err)?;
     settings.update_reminders = on;
     save_settings(&state, &settings)
+}
+
+#[tauri::command]
+fn set_app_update_check(state: State<AppState>, on: bool) -> CmdResult<()> {
+    let mut settings = state.settings.lock().map_err(err)?;
+    settings.app_update_check = on;
+    save_settings(&state, &settings)
+}
+
+/// A newer version of the app on GitHub, if there is one.
+#[tauri::command]
+async fn check_app_update(state: State<'_, AppState>) -> CmdResult<Option<updates::AppUpdate>> {
+    state.updates.check().await
+}
+
+/// Downloads and verifies the version `check_app_update` found, starts its
+/// installer and closes the app. The installer starts the new version.
+#[tauri::command]
+async fn install_app_update(app: AppHandle, state: State<'_, AppState>) -> CmdResult<()> {
+    state.updates.install(updates::launch).await?;
+    app.exit(0);
+    Ok(())
 }
 
 #[derive(Serialize)]
@@ -742,15 +771,30 @@ fn save_route(state: State<AppState>, route: Option<routes::SavedRoute>) -> CmdR
     routes::store_saved(&state.route_path, route.as_ref()).map_err(|e| format!("couldn't save the route: {e}"))
 }
 
-/// Sites the details panel links to; nothing else is opened.
-const EXTERNAL_SITES: [&str; 4] = ["https://spansh.co.uk/", "https://inara.cz/", "https://www.edsm.net/", "https://edastro.com/"];
+/// Sites the app links to: the details panel's sources and this project's
+/// release pages ("What's new"). Nothing else is opened.
+const EXTERNAL_SITES: [&str; 5] = [
+    "https://spansh.co.uk/",
+    "https://inara.cz/",
+    "https://www.edsm.net/",
+    "https://edastro.com/",
+    updates::RELEASES_PREFIX,
+];
+
+/// `url` resolved as a browser would (`..`, `%2e%2e` and `\` included), if
+/// it's on one of EXTERNAL_SITES then.
+fn external_url(url: &str) -> Option<tauri::Url> {
+    tauri::Url::parse(url).ok().filter(|url| EXTERNAL_SITES.iter().any(|site| url.as_str().starts_with(site)))
+}
 
 #[tauri::command]
 fn open_external(app: AppHandle, url: String) -> CmdResult<()> {
-    if !EXTERNAL_SITES.iter().any(|site| url.starts_with(site)) {
-        return Err(format!("not opening {url}: only Spansh, Inara, EDSM and EDAstro links are allowed"));
-    }
-    app.opener().open_url(url, None::<&str>).map_err(err)
+    let Some(resolved) = external_url(&url) else {
+        return Err(format!(
+            "not opening {url}: only Spansh, Inara, EDSM, EDAstro and this project's GitHub releases are allowed"
+        ));
+    };
+    app.opener().open_url(resolved.as_str(), None::<&str>).map_err(err)
 }
 
 #[tauri::command]
@@ -1176,6 +1220,9 @@ pub fn run() {
             build_status,
             set_details_source,
             set_update_reminders,
+            set_app_update_check,
+            check_app_update,
+            install_app_update,
             disk_space,
             system_details,
             system_map,
@@ -1217,6 +1264,12 @@ pub fn run() {
                 plotter: routes::Plotter::default(),
                 route_path: local.join("route.json"),
                 visited_import: local.join(visited_files::IMPORT_NAME),
+                updates: updates::Updater::new(
+                    &app.package_info().version,
+                    std::env::var(updates::UPDATE_AS_VAR).ok().as_deref(),
+                    cfg!(debug_assertions),
+                    std::env::temp_dir().join("StellarCartography-update"),
+                ),
             });
             spawn_journal_watcher(app.handle().clone());
             Ok(())
@@ -1303,5 +1356,23 @@ mod tests {
         assert_eq!(resolve_data_path(root, "/../secret"), None);
         assert_eq!(resolve_data_path(root, "/tiles/../../x"), None);
         assert_eq!(resolve_data_path(root, "/C:/Windows/win.ini"), None);
+    }
+
+    #[test]
+    fn external_links_stay_on_the_allowed_sites() {
+        for url in ["https://github.com/coyoteware/StellarCartography/releases/tag/v0.5.0", "https://spansh.co.uk/system/10477373803"] {
+            assert!(external_url(url).is_some(), "{url} is allowed");
+        }
+        for url in [
+            "https://github.com/coyoteware/StellarCartography/issues/1",
+            "https://github.com/someone/else/releases/",
+            "https://evil.example/?https://spansh.co.uk/",
+            // Browsers resolve these before they go anywhere.
+            "https://github.com/coyoteware/StellarCartography/releases/../../someone/else",
+            "https://github.com/coyoteware/StellarCartography/releases/%2E%2E/%2e%2e/someone/else",
+            "https://github.com/coyoteware/StellarCartography/releases/..\\..\\someone\\else",
+        ] {
+            assert!(external_url(url).is_none(), "{url} is refused");
+        }
     }
 }
