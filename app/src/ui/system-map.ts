@@ -55,7 +55,10 @@ export interface SystemMapDeps {
 export class SystemMapUi {
   private system: SystemInfo | null = null;
   private map: SystemMap | null = null;
+  /** Bumped by each online load and on leaving: an answer to an older one is stale. */
   private seq = 0;
+  /** An online load is in flight: the minute's cache read would only race it. */
+  private loading = false;
   private timer = 0;
   private hovered: MapKey | null = null;
   /** The galaxy camera's view direction, and its screen's up, when the map opened. */
@@ -86,8 +89,7 @@ export class SystemMapUi {
     list.message("Loading bodies…");
     this.say("Loading bodies…");
     void this.load(false, true);
-    // Orbits don't go stale: the minute's update reads the cache, no request.
-    this.timer = window.setInterval(() => void this.load(false, false, true), UPDATE_MS);
+    this.timer = window.setInterval(() => void this.update(), UPDATE_MS);
   }
 
   /** Back to the galaxy. */
@@ -251,16 +253,18 @@ export class SystemMapUi {
     return this.map?.approximate ? "Positions approximate: EDSM has no orbital positions." : undefined;
   }
 
-  private async load(refresh: boolean, first: boolean, offline = false): Promise<void> {
+  private async load(refresh: boolean, first: boolean): Promise<void> {
     const system = this.system;
     if (!system) return;
     const mine = ++this.seq;
+    this.loading = true;
     let map: SystemMap;
     try {
-      map = await systemMap(system.id64, system.name, refresh, offline);
+      map = await systemMap(system.id64, system.name, refresh);
     } catch (e) {
       if (mine !== this.seq) return;
-      // A failed minute's update leaves the map as it was.
+      this.loading = false;
+      // A failed refresh leaves the map as it was.
       if (this.map) return;
       const text = `Couldn't load the bodies: ${errorText(e)}`;
       this.deps.list.message(text, () => void this.load(true, true));
@@ -268,7 +272,28 @@ export class SystemMapUi {
       return;
     }
     if (mine !== this.seq || this.system !== system) return;
+    this.loading = false;
     this.apply(map, first);
+  }
+
+  /**
+   * The minute's update: orbits don't go stale, so this reads the cache and
+   * makes no request. Nothing drawn means nothing cached, so it leaves the
+   * error (and its retry) alone; and it yields to an online load.
+   */
+  private async update(): Promise<void> {
+    const system = this.system;
+    if (!system || !this.map || this.loading) return;
+    const mine = this.seq;
+    let map: SystemMap;
+    try {
+      map = await systemMap(system.id64, system.name, false, true);
+    } catch {
+      // A failed update leaves the map as it was.
+      return;
+    }
+    if (mine !== this.seq || this.system !== system) return;
+    this.apply(map, false);
   }
 
   private apply(map: SystemMap, first: boolean): void {

@@ -103,7 +103,8 @@ type FsdStats = (f64, f64, f64, f64);
 /// Base stats for `int_hyperdrive_size<size>_class<class>` (class 1 = E ... 5 = A).
 fn fsd_stats(size: u32, class: u32) -> Option<FsdStats> {
     let power = fuel_power(size)?;
-    let multiplier = [0.011, 0.010, 0.008, 0.010, 0.012].get(class as usize - 1)?;
+    let i = table_index(class)?;
+    let multiplier = [0.011, 0.010, 0.008, 0.010, 0.012].get(i)?;
     #[rustfmt::skip]
     let (optimal, max_fuel): ([f64; 5], [f64; 5]) = match size {
         2 => ([48.0, 54.0, 60.0, 75.0, 90.0],           [0.6, 0.6, 0.6, 0.8, 0.9]),
@@ -114,13 +115,14 @@ fn fsd_stats(size: u32, class: u32) -> Option<FsdStats> {
         7 => ([1440.0, 1620.0, 1800.0, 2250.0, 2700.0], [8.5, 8.5, 8.5, 10.6, 12.8]),
         _ => return None,
     };
-    Some((power, *multiplier, optimal[class as usize - 1], max_fuel[class as usize - 1]))
+    Some((power, *multiplier, optimal[i], max_fuel[i]))
 }
 
 /// Base stats for the SCO drives, `int_hyperdrive_overcharge_size<size>_class<class>`.
 fn fsd_overcharge_stats(size: u32, class: u32) -> Option<FsdStats> {
     let power = fuel_power(size)?;
-    let multiplier = [0.008, 0.012, 0.012, 0.012, 0.013].get(class as usize - 1)?;
+    let i = table_index(class)?;
+    let multiplier = [0.008, 0.012, 0.012, 0.012, 0.013].get(i)?;
     #[rustfmt::skip]
     let (optimal, max_fuel): ([f64; 5], [f64; 5]) = match size {
         2 => ([60.0, 90.0, 90.0, 90.0, 100.0],              [0.6, 0.9, 0.9, 0.9, 1.0]),
@@ -132,7 +134,13 @@ fn fsd_overcharge_stats(size: u32, class: u32) -> Option<FsdStats> {
         8 => ([2800.0, 4200.0, 4200.0, 4200.0, 4670.0],     [13.6, 20.4, 20.4, 20.4, 20.7]),
         _ => return None,
     };
-    Some((power, *multiplier, optimal[class as usize - 1], max_fuel[class as usize - 1]))
+    Some((power, *multiplier, optimal[i], max_fuel[i]))
+}
+
+/// A class (1 = E ... 5 = A) or size, as an index into its table; `None`
+/// for 0, which no module has.
+fn table_index(n: u32) -> Option<usize> {
+    (n as usize).checked_sub(1)
 }
 
 fn fuel_power(size: u32) -> Option<f64> {
@@ -141,7 +149,7 @@ fn fuel_power(size: u32) -> Option<f64> {
 
 /// Guardian FSD booster range by module size.
 fn booster_range(size: u32) -> f64 {
-    [4.0, 6.0, 7.75, 9.25, 10.5].get(size as usize - 1).copied().unwrap_or(0.0)
+    table_index(size).and_then(|i| [4.0, 6.0, 7.75, 9.25, 10.5].get(i).copied()).unwrap_or(0.0)
 }
 
 /// `int_hyperdrive_size5_class5` → (false, 5, 5); `int_hyperdrive_overcharge_...` → (true, ...).
@@ -166,6 +174,10 @@ pub fn parse_loadout(line: &str) -> Option<ShipSpec> {
         return None;
     }
     let raw: RawLoadout = serde_json::from_str(line).ok()?;
+    // Apex taxis ("adder_taxi") carry the commander but aren't their ship.
+    if raw.ship.as_deref().is_some_and(|s| s.to_lowercase().ends_with("_taxi")) {
+        return None;
+    }
     let fuel = raw.fuel_capacity?;
     let fsd = raw.modules.iter().find(|m| m.slot == "FrameShiftDrive")?;
     let (overcharge, size, class) = parse_fsd_item(&fsd.item.to_lowercase())?;
@@ -252,10 +264,27 @@ mod tests {
     }
 
     #[test]
+    fn class_zero_drives_are_unusable() {
+        // A malformed or modded journal must not underflow the class table.
+        for item in ["int_hyperdrive_size5_class0", "int_hyperdrive_overcharge_size5_class0"] {
+            let line = LOADOUT.replace("int_hyperdrive_overcharge_size5_class5", item);
+            assert_eq!(parse_loadout(&line), None, "{item}");
+        }
+    }
+
+    #[test]
+    fn a_size_zero_booster_adds_nothing() {
+        let line = LOADOUT.replace("int_guardianfsdbooster_size3", "int_guardianfsdbooster_size0");
+        assert_eq!(parse_loadout(&line).unwrap().range_boost, 0.0);
+    }
+
+    #[test]
     fn non_loadout_lines_are_skipped() {
         assert_eq!(parse_loadout(r#"{ "event":"Music" }"#), None);
         assert_eq!(parse_loadout("{ \"event\":\"Loadout\", broken"), None);
         // A loadout without an FSD (taxi, on foot) is no use for plotting.
         assert_eq!(parse_loadout(r#"{ "event":"Loadout", "Ship":"corsair", "UnladenMass":1.0, "FuelCapacity":{"Main":2.0}, "Modules":[] }"#), None);
+        // Nor is a taxi, drive or not.
+        assert_eq!(parse_loadout(&LOADOUT.replace(r#""Ship":"corsair""#, r#""Ship":"adder_taxi""#)), None);
     }
 }

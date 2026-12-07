@@ -77,6 +77,8 @@ export class RouteUi {
   private saved: SavedRoute | null = null;
   private mode: RouteMode = "neutron";
   private ship: ShipSpec | null = null;
+  /** The jump range last filled in from the ship; one typed in instead is kept. */
+  private shipRange = "";
   private plotting = false;
   private plotStarted = 0;
   private plotTimer = 0;
@@ -156,11 +158,20 @@ export class RouteUi {
     this.renderParams();
   }
 
+  /** Reads the ship again: swapped or refitted in game, or another commander picked. */
+  async refreshShip(): Promise<void> {
+    await this.loadShip();
+    this.renderParams();
+  }
+
   private async loadShip(): Promise<void> {
     try {
       this.ship = await shipLoadout(this.deps.fid());
-      if (this.ship && !this.fields.range.value) {
-        this.fields.range.value = this.ship.maxJumpRange.toFixed(2);
+      const range = this.fields.range;
+      if (this.ship) {
+        const shipRange = this.ship.maxJumpRange.toFixed(2);
+        if (!range.value || range.value === this.shipRange) range.value = shipRange;
+        this.shipRange = shipRange;
       }
       if (this.ship && !this.fields.cargo.value) {
         this.fields.cargo.value = "0";
@@ -187,10 +198,19 @@ export class RouteUi {
 
   /** A journal jump arrived: advance along the route if it reached a waypoint. */
   onJump(jump: Jump): void {
+    this.advance(jump.system, jump.id64);
+  }
+
+  /** The commander's own carrier is at `system`: a carrier route follows it, whoever is aboard. */
+  onCarrierAt(system: string, id64: string | null): void {
+    if (this.saved?.route.mode === "carrier") this.advance(system, id64);
+  }
+
+  private advance(system: string, id64: string | null): void {
     const saved = this.saved;
     if (!saved || this.plotting) return;
     const { waypoints } = saved.route;
-    const matches = (w: Waypoint) => (jump.id64 && w.id64 === jump.id64) || w.name.toLowerCase() === jump.system.toLowerCase();
+    const matches = (w: Waypoint) => (id64 && w.id64 === id64) || w.name.toLowerCase() === system.toLowerCase();
     let reached = -1;
     for (let i = saved.progress + 1; i < waypoints.length; i++) {
       if (matches(waypoints[i])) {
@@ -211,7 +231,7 @@ export class RouteUi {
     }
     if (saved.copyNext) {
       void copyText(next.name);
-      this.deps.toasts.show(`Waypoint ${reached + 1} of ${waypoints.length - 1} · next: ${next.name} (copied)`, "info", { timeout: 6 });
+      this.deps.toasts.show(`Waypoint ${reached + 1} of ${waypoints.length} · next: ${next.name} (copied)`, "info", { timeout: 6 });
     }
   }
 
@@ -229,6 +249,7 @@ export class RouteUi {
     if (open) {
       if (!this.from.value) this.fillCurrent(false);
       this.renderResult();
+      void this.refreshShip();
     }
   }
 
@@ -277,6 +298,7 @@ export class RouteUi {
           this.mode = m.id;
           this.renderModes();
           this.renderParams();
+          if (m.id === "galaxy") void this.refreshShip();
         });
         b.title = m.hint;
         b.setAttribute("aria-pressed", String(m.id === this.mode));
@@ -375,26 +397,29 @@ export class RouteUi {
 
   private async plot(): Promise<void> {
     if (this.plotting) return;
-    const request = this.request();
-    if (typeof request === "string") {
-      this.deps.toasts.error(request, { timeout: 6 });
-      return;
-    }
     this.plotting = true;
-    this.plotStarted = Date.now();
     this.renderActions();
-    this.status.textContent = "Asking Spansh…";
-    this.plotTimer = window.setInterval(() => {
-      const s = Math.round((Date.now() - this.plotStarted) / 1000);
-      this.status.textContent = `Spansh is plotting… ${s} s`;
-    }, 1000);
     try {
+      // The ship flown now, not the one there was when the panel last looked.
+      if (this.mode === "galaxy") await this.refreshShip();
+      const request = this.request();
+      if (typeof request === "string") {
+        this.deps.toasts.error(request, { timeout: 6 });
+        return;
+      }
+      this.plotStarted = Date.now();
+      this.status.textContent = "Asking Spansh…";
+      this.plotTimer = window.setInterval(() => {
+        const s = Math.round((Date.now() - this.plotStarted) / 1000);
+        this.status.textContent = `Spansh is plotting… ${s} s`;
+      }, 1000);
       const route = await plotRoute(request);
       this.saved = { route, progress: this.startingProgress(route), copyNext: this.saved?.copyNext ?? true };
       this.persist();
       this.show();
     } catch (e) {
-      if (!String(e).includes("cancelled")) {
+      // The backend's own word for a plot superseded or cancelled (routes.rs).
+      if (String(e) !== "cancelled") {
         this.deps.toasts.error(`Couldn't plot the route: ${errorText(e)}`, { timeout: 10 });
       }
     } finally {

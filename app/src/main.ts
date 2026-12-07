@@ -8,7 +8,6 @@ import {
   buildStatus,
   commanderHistory,
   datasetInfo,
-  friendPositions,
   getSettings,
   getSystem,
   onCommanderCarrier,
@@ -23,7 +22,6 @@ import {
   type CommanderTrack,
   type CommanderPayload,
   type DataStatus,
-  type FriendStatus,
   type Jump,
   type SystemInfo,
   type Vec3,
@@ -35,6 +33,7 @@ import type { Poi } from "./poi";
 import { REGION_NAMES, regionAt } from "./regions";
 import { CommanderLayer, SelectionMarker } from "./renderer/commander";
 import { SGR_A, SOL, edToWorld, worldToEd } from "./renderer/coords";
+import { FriendTracker } from "./friends";
 import { FriendsLayer, type FriendMarker } from "./renderer/friends";
 import { GalaxyGlow } from "./renderer/glow";
 import { PinSet, stackPins, type PinItem } from "./renderer/pins";
@@ -246,8 +245,9 @@ const settingsPanel = new SettingsPanel({
   onPoiUpdate: () => void places.startUpdate(),
   onReminders: (on) => (updateReminders = on),
   onKeys: () => keysCard.open(),
-  friends: () => friendStatuses,
+  friends: () => friendTracker.statuses,
   onFriends: () => void refreshFriends(),
+  onVisited: () => void loadVisitedCache().catch((e) => toasts.error(`Couldn't read the visited stars: ${errorText(e)}`)),
 });
 overlay.onStatus = () => settingsPanel.renderPopulated();
 places.onStatus = () => settingsPanel.renderPoi();
@@ -310,6 +310,7 @@ function applyDimming(): void {
 
 /** Applies display preferences to the scene and (debounced) saves them. */
 function applyView(next: ViewSettings, persist = true): void {
+  const friendsShown = viewSettings.friends;
   viewSettings = next;
   view.exposure = next.exposure;
   if (cloud) {
@@ -322,6 +323,8 @@ function applyView(next: ViewSettings, persist = true): void {
   commander.object.visible = next.route;
   plot.object.visible = next.plot;
   friends.visible = next.friends;
+  // Friends aren't looked up while hidden (see boot): catch up on showing them.
+  if (next.friends && !friendsShown) void refreshFriends();
   showRegions(next.regions);
   $<HTMLInputElement>("layer-glow").checked = next.glow;
   $<HTMLInputElement>("layer-stars").checked = next.stars;
@@ -449,35 +452,66 @@ function setCommander(fid: string): void {
   commander.setTrack(track);
   updateLocation();
   showCarrier();
+  // The route planner's ship is this commander's.
+  void routeUi.refreshShip();
   view.wake();
 }
 
+/**
+ * The commander panel's text: where you are from the journals (or why they
+ * have nothing), and how many systems the visited-stars cache marks. The
+ * cache stands in for the journals' visited systems, so lost journals still
+ * leave them on the map.
+ */
 function updateLocation(): void {
   const cur = commander.current();
   const el = $("commander-location");
-  el.innerHTML = "";
-  if (!cur) {
-    el.textContent = "No jumps recorded";
-    return;
+  el.replaceChildren();
+  const missing = commanders?.found === false;
+  if (cur) {
+    const b = document.createElement("b");
+    b.textContent = cur.system;
+    el.append("At ", b, ` · ${commander.jumpCount.toLocaleString()} jumps, ${commander.visitedCount.toLocaleString()} systems`);
+  } else if (missing) {
+    const msg = document.createElement("div");
+    msg.className = "problem";
+    msg.textContent = visitedCache
+      ? "Journal folder not found, so there's no route or live location."
+      : "Journal folder not found, so there's no travel history.";
+    el.append(msg);
+  } else if (commanders) {
+    el.append(commanders.commanders.length ? "No jumps recorded." : "No jumps in the journals yet.");
   }
-  const b = document.createElement("b");
-  b.textContent = cur.system;
-  el.append("At ", b, ` · ${commander.jumpCount.toLocaleString()} jumps, ${commander.visitedCount.toLocaleString()} systems`);
   if (visitedCache) {
+    const total = visitedCache.total.toLocaleString();
+    const boxel = visitedCache.approximate ? ` (${visitedCache.approximate.toLocaleString()} placed by boxel)` : "";
     const note = document.createElement("div");
-    note.textContent =
-      `Visited-stars cache: ${visitedCache.total.toLocaleString()} systems` +
-      (visitedCache.approximate ? ` (${visitedCache.approximate} placed by boxel)` : "");
+    note.textContent = cur
+      ? `Visited-stars cache: ${total} systems${boxel}`
+      : `Showing ${total} visited systems from the game's visited-stars cache${boxel}.`;
     el.append(note);
+  }
+  if (missing) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = "Set folder…";
+    button.addEventListener("click", () => void settingsPanel.open());
+    el.append(button);
   }
 }
 
+/** (Re)reads the visited-stars caches: the game's own and any copy imported in Settings. */
 async function loadVisitedCache(): Promise<void> {
   const systems = await visitedSystems();
-  if (systems.length === 0) return;
-  visitedCache = { total: systems.length, approximate: systems.filter((s) => s.approximate).length };
-  commander.setVisitedCache(systems);
+  visitedById.clear();
   for (const s of systems) visitedById.set(s.id64, s);
+  visitedCache = systems.length ? { total: systems.length, approximate: systems.filter((s) => s.approximate).length } : null;
+  commander.setVisitedCache(systems.length ? systems : null);
+  if (visitedCache) {
+    $("commander").hidden = false;
+    // The journals failed to load: there are no commanders to pick.
+    if (!commanders) $("commander-select").hidden = true;
+  }
   updateLocation();
   view.wake();
 }
@@ -490,28 +524,35 @@ function addCommanderOption(fid: string, name: string, jumps: number): void {
 }
 
 async function loadCommander(): Promise<void> {
-  commanders = await commanderHistory();
+  // Listening before the snapshot is taken, or a carrier change sent while it
+  // loads would be lost: the watcher sends each change once. Those that come
+  // in meanwhile are applied over the snapshot, in order; each is the whole
+  // carrier, and the last is never older than the snapshot.
+  let early: [string, Carrier | null][] | null = [];
+  await onCommanderCarrier((fid, carrier) => {
+    if (early) early.push([fid, carrier]);
+    else applyCarrier(fid, carrier);
+  });
+  try {
+    commanders = await commanderHistory();
+  } finally {
+    const pending = early ?? [];
+    early = null;
+    for (const [fid, carrier] of pending) applyCarrier(fid, carrier);
+  }
   const panel = $("commander");
   const picker = $<HTMLSelectElement>("commander-select");
-  const location = $("commander-location");
   panel.hidden = false;
 
   if (!commanders.found) {
     picker.hidden = true;
-    const button = document.createElement("button");
-    button.type = "button";
-    button.textContent = "Set folder…";
-    button.addEventListener("click", () => void settingsPanel.open());
-    const msg = document.createElement("div");
-    msg.className = "problem";
-    msg.textContent = "Journal folder not found, so there's no travel history.";
-    location.replaceChildren(msg, button);
+    updateLocation();
     return;
   }
 
   if (commanders.commanders.length === 0) {
     picker.hidden = true;
-    location.textContent = "No jumps in the journals yet.";
+    updateLocation();
   } else {
     for (const c of commanders.commanders) addCommanderOption(c.fid, c.name, c.jumps.length);
     picker.value = commanders.latestFid ?? commanders.commanders[0].fid;
@@ -532,23 +573,24 @@ async function loadCommander(): Promise<void> {
       if (!selectedFid) {
         picker.value = fid;
         selectedFid = fid;
+        void routeUi.refreshShip();
       }
     }
-    track.jumps.push(jump);
+    // The journal's own record of a carrier jump that followCarrier already
+    // made at its departure takes that one's place.
+    const last = track.jumps[track.jumps.length - 1];
+    const replaces = last?.kind === "CarrierLocation" && last.system === jump.system;
+    if (replaces) track.jumps[track.jumps.length - 1] = jump;
+    else track.jumps.push(jump);
     // The journal now has a fresh snapshot of that system.
     systemPanel.refreshIfShowing(jump.id64);
     if (fid === selectedFid) {
-      commander.addJump(jump);
+      if (replaces) commander.setTrack(track);
+      else commander.addJump(jump);
       routeUi.onJump(jump);
       updateLocation();
       view.wake();
     }
-  });
-  await onCommanderCarrier((fid, carrier) => {
-    const track = commanders?.commanders.find((c) => c.fid === fid);
-    if (!track) return;
-    track.carrier = carrier;
-    if (fid === selectedFid) showCarrier();
   });
 }
 
@@ -556,8 +598,17 @@ async function loadCommander(): Promise<void> {
 
 let carrierTimer = 0;
 
-/** Where a carrier is now: at a booked jump's destination once it has departed. */
+/** A commander's carrier changed (or went: null). */
+function applyCarrier(fid: string, carrier: Carrier | null): void {
+  const track = commanders?.commanders.find((c) => c.fid === fid);
+  if (!track) return;
+  track.carrier = carrier;
+  if (fid === selectedFid) showCarrier();
+}
+
+/** Where a carrier is now: at a booked jump's destination once it has departed; nowhere once scrapped. */
 function carrierNow(c: Carrier): CarrierPlace | null {
+  if (c.scrappedAt && Date.parse(c.scrappedAt) <= Date.now()) return null;
   if (c.jump && Date.parse(c.jump.departure) <= Date.now()) return c.jump.to;
   return c.at;
 }
@@ -570,8 +621,10 @@ function showCarrier(): void {
   const place = c ? carrierNow(c) : null;
   carrierPin.set(c && place?.pos ? [{ pos: place.pos, label: c.name ?? c.callsign ?? "Carrier", carrier: c, place }] : []);
   if (track && c?.aboard && place) followCarrier(track, place);
-  const wait = c?.jump ? Date.parse(c.jump.departure) - Date.now() : NaN;
-  if (wait > 0) carrierTimer = window.setTimeout(showCarrier, Math.min(wait + 1000, 2 ** 31 - 1));
+  if (place) routeUi.onCarrierAt(place.system, place.id64);
+  // Again when a booked jump departs or the carrier is scrapped, whichever comes first.
+  const waits = [c?.jump?.departure, c?.scrappedAt].map((t) => (t ? Date.parse(t) - Date.now() : NaN)).filter((w) => w > 0);
+  if (waits.length) carrierTimer = window.setTimeout(showCarrier, Math.min(Math.min(...waits) + 1000, 2 ** 31 - 1));
   view.wake();
 }
 
@@ -605,34 +658,12 @@ function describeCarrier(c: Carrier, place: CarrierPlace): string {
 
 /** How often friends' EDSM positions are re-fetched. */
 const FRIEND_POLL_MS = 5 * 60_000;
-/** The latest lookup per friend, for the settings panel's status lines. */
-let friendStatuses: FriendStatus[] = [];
-
-/** Fetches every friend's last known position and places the markers. */
-async function refreshFriends(refresh = false): Promise<void> {
-  try {
-    friendStatuses = await friendPositions(refresh);
-  } catch (e) {
-    console.error("friend positions:", e);
-    return;
-  }
-  const markers: FriendMarker[] = [];
-  for (const f of friendStatuses) {
-    const p = f.position;
-    if (!p?.system) continue;
-    let pos = p.pos;
-    if (!pos) {
-      // EDSM knows the system but not its coordinates: try the catalogue.
-      const name = p.system.toLowerCase();
-      const found = await searchSystems(p.system).catch(() => []);
-      pos = found.find((s) => s.name.toLowerCase() === name)?.pos ?? null;
-    }
-    if (pos) markers.push({ name: p.name, system: p.system, pos, date: p.date, dockedAt: p.dockedAt, ship: p.ship });
-  }
+const friendTracker = new FriendTracker((markers) => {
   friends.set(markers);
   settingsPanel.renderFriends();
   view.wake();
-}
+});
+const refreshFriends = (refresh = false) => friendTracker.refresh(refresh);
 
 /** Selects a system by name (its catalogue entry when it has one), e.g. a pin's. */
 async function selectNamed(name: string, pos: Vec3, id64: string | null = null): Promise<void> {
@@ -1114,15 +1145,24 @@ async function boot(): Promise<void> {
 
   try {
     await loadCommander();
-    await loadVisitedCache();
   } catch (e) {
     console.error("commander data:", e);
     toasts.error(`Couldn't read the commander data: ${errorText(e)}`);
   }
+  // Apart from the journals: it's what's left when they're lost.
+  try {
+    await loadVisitedCache();
+  } catch (e) {
+    console.error("visited stars:", e);
+    toasts.error(`Couldn't read the visited stars: ${errorText(e)}`);
+  }
   // After the commander, so the saved route and ship know who's flying.
   void routeUi.load();
-  void refreshFriends();
-  window.setInterval(() => void refreshFriends(), FRIEND_POLL_MS);
+  // Only while they're drawn: turning the layer on looks them up again (applyView).
+  if (viewSettings.friends) void refreshFriends();
+  window.setInterval(() => {
+    if (viewSettings.friends) void refreshFriends();
+  }, FRIEND_POLL_MS);
   await galaxy;
 }
 
