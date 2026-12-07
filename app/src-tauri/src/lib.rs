@@ -9,6 +9,7 @@ mod data;
 mod details;
 mod routes;
 mod settings;
+mod updates;
 mod visited_files;
 
 use std::collections::{BTreeMap, HashMap};
