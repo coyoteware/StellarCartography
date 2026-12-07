@@ -9,6 +9,8 @@ mod data;
 mod details;
 mod routes;
 mod settings;
+#[cfg(test)]
+mod test_http;
 mod updates;
 mod visited_files;
 

@@ -541,6 +541,7 @@ fn open_cache(path: &Path) -> Result<Connection> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::test_http::serve;
 
     #[test]
     fn cache_round_trip_and_pruning() {
@@ -614,34 +615,6 @@ mod tests {
         assert_eq!(m.bodies.unwrap().bodies.len(), 1, "orbits don't go stale");
         let none = tauri::async_runtime::block_on(online.system_map(OnlineSource::Spansh, Some(1), "y", false, true));
         assert!(none.bodies.is_none());
-    }
-
-    /// A stand-in for the sites on localhost: each request is answered by
-    /// the first route whose prefix matches its path (404 otherwise).
-    fn serve(routes: Vec<(&'static str, u16, String)>) -> String {
-        use std::io::{Read, Write};
-        let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
-        let addr = listener.local_addr().unwrap();
-        std::thread::spawn(move || {
-            for stream in listener.incoming() {
-                let Ok(mut s) = stream else { continue };
-                let mut buf = [0u8; 8192];
-                let n = s.read(&mut buf).unwrap_or(0);
-                let request = String::from_utf8_lossy(&buf[..n]).to_string();
-                let path = request.split_whitespace().nth(1).unwrap_or("").to_string();
-                let (status, body) = routes
-                    .iter()
-                    .find(|(prefix, ..)| path.starts_with(prefix))
-                    .map(|(_, status, body)| (*status, body.clone()))
-                    .unwrap_or((404, String::new()));
-                let reply = format!(
-                    "HTTP/1.1 {status} X\r\nContent-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{body}",
-                    body.len()
-                );
-                let _ = s.write_all(reply.as_bytes());
-            }
-        });
-        format!("http://{addr}")
     }
 
     const SOL: &str = include_str!("../../../crates/galaxy-core/src/orrery/fixtures/sol.json");

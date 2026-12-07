@@ -25,6 +25,7 @@ tauri-plugin-opener = "2"
 reqwest = { version = "0.12", default-features = false, features = ["default-tls", "gzip"] }
 tokio = { version = "1", features = ["time"] }
 semver = "1"
+sha2 = "0.10"
 
 [dev-dependencies]
 tempfile = "3"
