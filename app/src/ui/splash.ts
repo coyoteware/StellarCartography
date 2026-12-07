@@ -72,6 +72,11 @@ export class Splash {
   private loaded = false;
   private read = false;
   private gone = false;
+  // Before `lifted`: ES2022 class fields are set in order, and a later
+  // declaration would reset the resolver to undefined.
+  private lift!: () => void;
+  /** Resolves when the splash starts to lift. */
+  readonly lifted = new Promise<void>((resolve) => (this.lift = resolve));
   private readonly onKey = (e: KeyboardEvent) => {
     // Shortcuts (the dev tools, say) aren't a request to get on with it.
     if (e.ctrlKey || e.altKey || e.metaKey || e.key === "Shift") return;
@@ -107,6 +112,7 @@ export class Splash {
     this.gone = true;
     window.removeEventListener("keydown", this.onKey);
     this.el.classList.add("leaving");
+    this.lift();
     window.setTimeout(() => this.el.remove(), FADE_MS);
   }
 

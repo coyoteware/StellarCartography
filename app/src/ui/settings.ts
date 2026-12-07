@@ -1,8 +1,8 @@
 // Settings panel: catalogue folder and rebuilds, journal folder, the
 // visited-stars caches (and an imported copy), the systems behind the jump
 // buttons, the populated systems behind the overlay layers, the points of
-// interest, display preferences (point budget, brightness), and the way to
-// the keys.
+// interest, updates (the app's own and the reminders), display preferences
+// (point budget, brightness), and the way to the keys.
 
 import {
   datasetInfo,
@@ -11,6 +11,7 @@ import {
   pickFile,
   pickFolder,
   searchSystems,
+  setAppUpdateCheck,
   setDetailsSource,
   setFriends,
   setUpdateReminders,
@@ -26,6 +27,7 @@ import {
   type ViewSettings,
   type VisitedCacheFile,
 } from "../api";
+import { type AppUpdates, updateLine } from "./app-update";
 import { BOOKMARKS, type Bookmarks } from "./bookmarks";
 import { DOWNLOAD_SIZES } from "./download";
 import { errorText, type Toasts } from "./toast";
@@ -65,6 +67,8 @@ export interface SettingsDeps {
   onFriends: () => void;
   /** A visited-stars copy was imported or removed: redraw the visited systems. */
   onVisited: () => void;
+  /** Newer versions of the app: what the last check found, and installing it. */
+  appUpdates: AppUpdates;
 }
 
 export class SettingsPanel {
@@ -120,6 +124,17 @@ export class SettingsPanel {
       setUpdateReminders(reminders.checked)
         .then(() => this.deps.onReminders(reminders.checked))
         .catch((e) => this.deps.toasts.error(`Couldn't save the setting: ${errorText(e)}`));
+    });
+
+    $("set-app-update").addEventListener("click", () => {
+      const updates = this.deps.appUpdates;
+      void (updates.state.kind === "available" ? updates.install() : updates.check());
+    });
+    const appUpdateCheck = $<HTMLInputElement>("set-app-update-check");
+    appUpdateCheck.addEventListener("change", () => {
+      setAppUpdateCheck(appUpdateCheck.checked).catch((e) =>
+        this.deps.toasts.error(`Couldn't save the setting: ${errorText(e)}`),
+      );
     });
 
     const detailsSource = $<HTMLSelectElement>("set-details-source");
@@ -294,6 +309,19 @@ export class SettingsPanel {
     $<HTMLButtonElement>("set-poi-update").disabled = this.deps.poiRunning();
   }
 
+  /** Refreshes Settings → Updates: the version, what the last check found, and the button. */
+  renderAppUpdate(): void {
+    if (this.el.hidden || !this.settings) return;
+    $("set-app-version").textContent = `Stellar Cartography ${this.settings.appVersion}`;
+    const line = updateLine(this.deps.appUpdates.state);
+    const status = $("set-app-update-status");
+    status.textContent = line.text;
+    status.classList.toggle("problem", line.problem);
+    const button = $<HTMLButtonElement>("set-app-update");
+    button.textContent = line.button;
+    button.disabled = line.disabled;
+  }
+
   private render(s: Settings, status: DataStatus): void {
     $("set-dataset").textContent =
       status.state === "ready"
@@ -319,6 +347,8 @@ export class SettingsPanel {
 
     $<HTMLSelectElement>("set-details-source").value = s.detailsSource;
     $<HTMLInputElement>("set-update-reminders").checked = s.updateReminders;
+    $<HTMLInputElement>("set-app-update-check").checked = s.appUpdateCheck;
+    this.renderAppUpdate();
     this.renderBookmarks();
     this.renderFriends();
     this.renderPopulated();

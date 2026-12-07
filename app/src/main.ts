@@ -51,6 +51,7 @@ import { KeysCard } from "./ui/keys";
 import { makeMovable } from "./ui/movable";
 import { OverlayUi } from "./ui/overlay";
 import { PlacesUi, describePoi } from "./ui/places";
+import { AppUpdates } from "./ui/app-update";
 import { Reminders } from "./ui/reminders";
 import { RouteUi } from "./ui/route";
 import { SystemLayer } from "./renderer/system";
@@ -230,6 +231,18 @@ const places = new PlacesUi({
   },
 });
 
+const appUpdates = new AppUpdates({
+  toasts,
+  busy: async () =>
+    (await catalogue.running())
+      ? "the catalogue build"
+      : overlay.running
+        ? "the populated-systems download"
+        : places.running
+          ? "the points-of-interest download"
+          : null,
+});
+
 const settingsPanel = new SettingsPanel({
   toasts,
   bookmarks,
@@ -248,7 +261,9 @@ const settingsPanel = new SettingsPanel({
   friends: () => friendTracker.statuses,
   onFriends: () => void refreshFriends(),
   onVisited: () => void loadVisitedCache().catch((e) => toasts.error(`Couldn't read the visited stars: ${errorText(e)}`)),
+  appUpdates,
 });
+appUpdates.onChange = () => settingsPanel.renderAppUpdate();
 overlay.onStatus = () => settingsPanel.renderPopulated();
 places.onStatus = () => settingsPanel.renderPoi();
 bookmarks.onChange = () => {
@@ -1095,6 +1110,7 @@ if (import.meta.env.DEV) {
       places,
       routeUi,
       reminders,
+      appUpdates,
       settingsPanel,
       systemPanel,
       systemMapUi,
@@ -1121,6 +1137,8 @@ if (import.meta.env.DEV) {
 async function boot(): Promise<void> {
   try {
     const settings = await getSettings();
+    // Quiet unless GitHub has a newer version, which is offered once the splash lifts.
+    if (settings.appUpdateCheck) void appUpdates.startup(splash.lifted);
     viewSettings = settings.view;
     updateReminders = settings.updateReminders;
     keyboard.use(new Bindings(settings.keys ?? {}));
