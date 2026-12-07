@@ -8,7 +8,6 @@ import {
   buildStatus,
   commanderHistory,
   datasetInfo,
-  friendPositions,
   getSettings,
   getSystem,
   onCommanderCarrier,
@@ -23,7 +22,6 @@ import {
   type CommanderTrack,
   type CommanderPayload,
   type DataStatus,
-  type FriendStatus,
   type Jump,
   type SystemInfo,
   type Vec3,
@@ -35,6 +33,7 @@ import type { Poi } from "./poi";
 import { REGION_NAMES, regionAt } from "./regions";
 import { CommanderLayer, SelectionMarker } from "./renderer/commander";
 import { SGR_A, SOL, edToWorld, worldToEd } from "./renderer/coords";
+import { FriendTracker } from "./friends";
 import { FriendsLayer, type FriendMarker } from "./renderer/friends";
 import { GalaxyGlow } from "./renderer/glow";
 import { PinSet, stackPins, type PinItem } from "./renderer/pins";
@@ -246,7 +245,7 @@ const settingsPanel = new SettingsPanel({
   onPoiUpdate: () => void places.startUpdate(),
   onReminders: (on) => (updateReminders = on),
   onKeys: () => keysCard.open(),
-  friends: () => friendStatuses,
+  friends: () => friendTracker.statuses,
   onFriends: () => void refreshFriends(),
 });
 overlay.onStatus = () => settingsPanel.renderPopulated();
@@ -449,6 +448,7 @@ function setCommander(fid: string): void {
   commander.setTrack(track);
   updateLocation();
   showCarrier();
+  void routeUi.reloadShip();
   view.wake();
 }
 
@@ -532,6 +532,7 @@ async function loadCommander(): Promise<void> {
       if (!selectedFid) {
         picker.value = fid;
         selectedFid = fid;
+        void routeUi.reloadShip();
       }
     }
     track.jumps.push(jump);
@@ -605,34 +606,12 @@ function describeCarrier(c: Carrier, place: CarrierPlace): string {
 
 /** How often friends' EDSM positions are re-fetched. */
 const FRIEND_POLL_MS = 5 * 60_000;
-/** The latest lookup per friend, for the settings panel's status lines. */
-let friendStatuses: FriendStatus[] = [];
-
-/** Fetches every friend's last known position and places the markers. */
-async function refreshFriends(refresh = false): Promise<void> {
-  try {
-    friendStatuses = await friendPositions(refresh);
-  } catch (e) {
-    console.error("friend positions:", e);
-    return;
-  }
-  const markers: FriendMarker[] = [];
-  for (const f of friendStatuses) {
-    const p = f.position;
-    if (!p?.system) continue;
-    let pos = p.pos;
-    if (!pos) {
-      // EDSM knows the system but not its coordinates: try the catalogue.
-      const name = p.system.toLowerCase();
-      const found = await searchSystems(p.system).catch(() => []);
-      pos = found.find((s) => s.name.toLowerCase() === name)?.pos ?? null;
-    }
-    if (pos) markers.push({ name: p.name, system: p.system, pos, date: p.date, dockedAt: p.dockedAt, ship: p.ship });
-  }
+const friendTracker = new FriendTracker((markers) => {
   friends.set(markers);
   settingsPanel.renderFriends();
   view.wake();
-}
+});
+const refreshFriends = (refresh = false) => friendTracker.refresh(refresh);
 
 /** Selects a system by name (its catalogue entry when it has one), e.g. a pin's. */
 async function selectNamed(name: string, pos: Vec3, id64: string | null = null): Promise<void> {

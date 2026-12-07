@@ -77,6 +77,8 @@ export class RouteUi {
   private saved: SavedRoute | null = null;
   private mode: RouteMode = "neutron";
   private ship: ShipSpec | null = null;
+  /** The jump range last filled in from the ship; one typed in instead is kept. */
+  private shipRange = "";
   private plotting = false;
   private plotStarted = 0;
   private plotTimer = 0;
@@ -156,11 +158,20 @@ export class RouteUi {
     this.renderParams();
   }
 
+  /** Reads the ship again: swapped or refitted in game, or another commander picked. */
+  async reloadShip(): Promise<void> {
+    await this.loadShip();
+    this.renderParams();
+  }
+
   private async loadShip(): Promise<void> {
     try {
       this.ship = await shipLoadout(this.deps.fid());
-      if (this.ship && !this.fields.range.value) {
-        this.fields.range.value = this.ship.maxJumpRange.toFixed(2);
+      const range = this.fields.range;
+      if (this.ship) {
+        const shipRange = this.ship.maxJumpRange.toFixed(2);
+        if (!range.value || range.value === this.shipRange) range.value = shipRange;
+        this.shipRange = shipRange;
       }
       if (this.ship && !this.fields.cargo.value) {
         this.fields.cargo.value = "0";
@@ -229,6 +240,7 @@ export class RouteUi {
     if (open) {
       if (!this.from.value) this.fillCurrent(false);
       this.renderResult();
+      void this.reloadShip();
     }
   }
 
@@ -375,20 +387,22 @@ export class RouteUi {
 
   private async plot(): Promise<void> {
     if (this.plotting) return;
-    const request = this.request();
-    if (typeof request === "string") {
-      this.deps.toasts.error(request, { timeout: 6 });
-      return;
-    }
     this.plotting = true;
-    this.plotStarted = Date.now();
     this.renderActions();
-    this.status.textContent = "Asking Spansh…";
-    this.plotTimer = window.setInterval(() => {
-      const s = Math.round((Date.now() - this.plotStarted) / 1000);
-      this.status.textContent = `Spansh is plotting… ${s} s`;
-    }, 1000);
     try {
+      // The ship flown now, not the one there was when the panel last looked.
+      if (this.mode === "galaxy") await this.reloadShip();
+      const request = this.request();
+      if (typeof request === "string") {
+        this.deps.toasts.error(request, { timeout: 6 });
+        return;
+      }
+      this.plotStarted = Date.now();
+      this.status.textContent = "Asking Spansh…";
+      this.plotTimer = window.setInterval(() => {
+        const s = Math.round((Date.now() - this.plotStarted) / 1000);
+        this.status.textContent = `Spansh is plotting… ${s} s`;
+      }, 1000);
       const route = await plotRoute(request);
       this.saved = { route, progress: this.startingProgress(route), copyNext: this.saved?.copyNext ?? true };
       this.persist();

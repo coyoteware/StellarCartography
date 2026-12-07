@@ -535,8 +535,6 @@ impl Reader {
                     let fid = self.current_fid.clone().unwrap_or_else(|| "unknown".into());
                     let track = self.history.commanders.entry(fid.clone()).or_default();
                     track.fid = fid.clone();
-                    // `Location` is written on every login; skip it when it
-                    // repeats the system we are already in.
                     // Aboard their own carrier as it jumped, or logged in docked on it.
                     if let Some(carrier) = track.carrier.as_mut().filter(|c| docked_at == Some(c.id)) {
                         carrier.arrive(CarrierPlace {
@@ -548,6 +546,8 @@ impl Reader {
                     }
                     // An arrival in space (or a login there) isn't docked anywhere.
                     track.set_docked(docked_at);
+                    // `Location` is written on every login; skip it when it
+                    // repeats the system we are already in.
                     let repeat = jump.kind == "Location"
                         && track.jumps.last().is_some_and(|last| last.system == jump.system);
                     if !repeat {

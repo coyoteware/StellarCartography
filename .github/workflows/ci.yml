@@ -70,6 +70,9 @@ jobs:
       - name: Typecheck and build the frontend
         working-directory: app
         run: pnpm build
+      - name: Frontend tests
+        working-directory: app
+        run: pnpm test
 
       - uses: dtolnay/rust-toolchain@stable
         with:

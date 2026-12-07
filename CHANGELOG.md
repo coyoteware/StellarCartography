@@ -1,5 +1,21 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+- **System map errors stay put.** When the first lookup of a system's bodies
+  failed, a minute later the message turned into "Online lookups are off"
+  and its "Try again" button went away. The error and the button now stay.
+- **↻ on the system map always lands.** A refresh still on its way when the
+  minute's position update came round was thrown away.
+- **Ship routes use the ship you're flying.** The fuel-exact plotter used
+  the ship from when the app started. It now reads the journals again before
+  each Ship route, when the Route panel opens and when you pick another
+  commander. A jump range filled in from the old ship follows the new one;
+  one you typed in stays.
+- **Removed friends stay removed.** A friends update that started before
+  you removed someone could finish last and put their marker back.
+
 ## 0.4.0 (2026-12-01)
 
 ### New
