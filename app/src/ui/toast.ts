@@ -1,9 +1,18 @@
 /** Small notices in the bottom centre: errors and one-off confirmations. */
 
+export interface ToastAction {
+  label: string;
+  run: () => void;
+  /** Leave the toast up after a click (it closes by default). */
+  keep?: boolean;
+}
+
 export interface ToastOptions {
   /** Seconds before it goes away; 0 keeps it until dismissed. Errors stay by default. */
   timeout?: number;
-  action?: { label: string; run: () => void };
+  action?: ToastAction;
+  /** Several buttons in order; `action` is shorthand for one. */
+  actions?: ToastAction[];
 }
 
 export class Toasts {
@@ -17,13 +26,12 @@ export class Toasts {
     text.textContent = message;
     toast.append(text);
     const dismiss = () => toast.remove();
-    if (opts.action) {
-      const { label, run } = opts.action;
+    for (const { label, run, keep } of [...(opts.action ? [opts.action] : []), ...(opts.actions ?? [])]) {
       const button = document.createElement("button");
       button.type = "button";
       button.textContent = label;
       button.addEventListener("click", () => {
-        dismiss();
+        if (!keep) dismiss();
         run();
       });
       toast.append(button);
