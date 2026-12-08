@@ -7,7 +7,8 @@
   when there's a newer one, offers to install it: Update downloads the
   installer, checks it against the SHA-256 GitHub lists for it, runs it and
   restarts the app. Settings → Updates shows the version, checks again and
-  turns the startup check off. This version itself is installed by hand.
+  turns the startup check off. This version itself is installed by hand;
+  later ones install from the app.
 - **Import a visited-stars cache.** Settings → Visited stars lists the
   game's `VisitedStarsCache.dat` files the map reads, and "Import a copy…"
   adds one from a backup or another PC. Commanders who have lost both their

@@ -151,10 +151,26 @@ pub async fn fetch_latest(client: &reqwest::Client, url: &str) -> anyhow::Result
         .context("couldn't reach GitHub")?;
     let status = response.status();
     if !status.is_success() {
-        bail!("GitHub answered {status}");
+        let body = response.bytes().await.unwrap_or_default();
+        match refusal_reason(&body).filter(|reason| Some(reason.as_str()) != status.canonical_reason()) {
+            Some(reason) => bail!("GitHub answered {status}: {reason}"),
+            None => bail!("GitHub answered {status}"),
+        }
     }
     let body = response.bytes().await.context("couldn't read GitHub's answer")?;
     serde_json::from_slice(&body).context("GitHub's answer isn't a release")
+}
+
+/// The first sentence of the `message` GitHub's API gives with a refusal
+/// ("API rate limit exceeded for …"), if the answer has one.
+fn refusal_reason(body: &[u8]) -> Option<String> {
+    #[derive(Deserialize)]
+    struct Refusal {
+        message: String,
+    }
+    let message = serde_json::from_slice::<Refusal>(body).ok()?.message;
+    let first = message.split_inclusive(". ").next().unwrap_or_default().trim();
+    (!first.is_empty()).then(|| first.to_string())
 }
 
 /// Downloads `installer` into `dir` (made if need be) and keeps it only if
@@ -441,10 +457,21 @@ mod tests {
     }
 
     #[test]
-    fn githubs_refusals_are_reported() {
-        let base = serve(vec![("/latest", 403, br#"{"message":"API rate limit exceeded"}"#.to_vec())]);
-        let error = block_on(fetch_latest(&client(), &format!("{base}/latest"))).unwrap_err();
-        assert!(format!("{error:#}").contains("403"), "{error:#}");
+    fn githubs_refusals_are_reported_with_its_reason() {
+        let base = serve(vec![
+            // GitHub's answer once the 60 requests an hour are used up.
+            (
+                "/limited",
+                403,
+                br#"{"message":"API rate limit exceeded for 203.0.113.5. (But here's the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)","documentation_url":"https://docs.github.com/rest/overview/resources-in-the-rest-api#rate-limiting"}"#.to_vec(),
+            ),
+            ("/missing", 404, br#"{"message":"Not Found","documentation_url":"https://docs.github.com/rest/releases/releases#get-the-latest-release","status":"404"}"#.to_vec()),
+            ("/proxy", 502, b"<html>Bad gateway</html>".to_vec()),
+        ]);
+        let refusal = |path: &str| format!("{:#}", block_on(fetch_latest(&client(), &format!("{base}{path}"))).unwrap_err());
+        assert_eq!(refusal("/limited"), "GitHub answered 403 Forbidden: API rate limit exceeded for 203.0.113.5.");
+        assert_eq!(refusal("/missing"), "GitHub answered 404 Not Found", "no reason beyond the status");
+        assert_eq!(refusal("/proxy"), "GitHub answered 502 Bad Gateway", "not GitHub's JSON");
     }
 
     #[test]
