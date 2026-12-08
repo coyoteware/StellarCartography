@@ -20,7 +20,7 @@ Windows then compresses to about 3.5 GB on an NTFS drive.
 | `crates/galaxy-core` | Shared Rust: id64 decoding, octree tile format, journal parser |
 | `crates/ingest` | Library + CLI: EDSM dump → `galaxy.sqlite`, `tiles/`, `density.png`; Spansh dump → `populated.bin` (the app runs the same builds) |
 | `app/` | Vite + TypeScript + three.js frontend |
-| `app/src-tauri` | Tauri backend: serves tiles, system search, journal watcher, settings, catalogue builds |
+| `app/src-tauri` | Tauri backend: serves tiles, system search, journal watcher, settings, catalogue builds, app updates |
 | `data/` | Generated data (gitignored) |
 
 ## Prerequisites (Windows)
@@ -360,6 +360,38 @@ This produces an unsigned per-user installer at
 installed app won't find the repo's `data/` by itself: on first run, choose
 "Already built? → Choose folder…" and pick the repository (or its `data` folder).
 
+## App updates
+
+At each start the app asks GitHub's API once for the latest release. When
+it's newer than the running version, a notice offers it once the splash
+lifts: **What's new** opens the release page, **Update** installs it. Update
+downloads the release's installer and checks it against the SHA-256 GitHub
+lists for it; a mismatch, or a release without one, isn't installed. The
+installer then runs in passive mode: the app closes, the installer shows its
+progress, and the new version starts. Settings and data are untouched.
+
+Nothing downloads without a click, and a dismissed notice comes back at the
+next start. Updating while the catalogue builds or a download runs asks
+first, since restarting stops it. Drafts and pre-releases are never offered.
+
+Settings → Updates shows the running version and what the last check found,
+with a button to check again (or to update), and turns the check at startup
+off.
+
+Development builds don't check. To try the whole flow, set
+`STELLAR_UPDATE_AS` to a version before starting one:
+
+```bat
+set STELLAR_UPDATE_AS=0.3.0
+debug.bat
+```
+
+The app then takes itself for that version: it offers the latest release,
+and Update installs it over the installed copy.
+
+0.4.0 and earlier don't check, so the version after them is installed by
+hand once.
+
 ## Tests
 
 GitHub Actions ([.github/workflows/ci.yml](.github/workflows/ci.yml)) runs on
@@ -397,7 +429,8 @@ pnpm --dir app typecheck
    both.
 3. The tag's workflow run tests the tag, builds the installer and drafts a
    GitHub release titled for the version, with the notes and the installer
-   attached. Look it over on GitHub and publish it.
+   attached. Look it over on GitHub and publish it. Publishing it is what
+   installed copies see: they offer it at their next start.
 
 For a tag pushed before the workflow drafted releases, run it from the
 Actions tab with "release" set to the tag.
