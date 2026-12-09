@@ -2,7 +2,7 @@
 // coordinates: latitude positive north, longitude positive east, degrees.
 // No runtime imports, so node can run this file directly.
 
-import type { CommanderSurface, MapBody } from "../api";
+import type { CommanderSurface, MapBody, MapRing } from "../api";
 
 export type LatLon = { lat: number; lon: number };
 export type Vec = [number, number, number];
@@ -165,4 +165,31 @@ export function hoverText(
   }
   parts.push(formatLatLon(target.at));
   return parts.join(" · ");
+}
+
+/** A ring round the globe, in body radii. */
+export type RingBand = { inner: number; outer: number; kind: string | null };
+
+/** A body's rings in body radii; none without a radius to scale them by. */
+export function ringBands(rings: MapRing[], radiusKm: number | null): RingBand[] {
+  if (radiusKm === null || !(radiusKm > 0)) return [];
+  const ls = radiusKm / KM_PER_LS;
+  return rings.filter((r) => r.outerLs > r.innerLs).map((r) => ({ inner: r.innerLs / ls, outer: r.outerLs / ls, kind: r.kind }));
+}
+
+/**
+ * The planet map's clipping planes for the camera at `camera` (body radii,
+ * globe at the origin) with rings spanning `rings` in its equator's plane:
+ * near at half the distance to the nearest thing drawn, the surface or the
+ * rings, so the depth test keeps its precision; far beyond everything.
+ */
+export function planetClip(camera: Vec, rings: { inner: number; outer: number } | null): { near: number; far: number } {
+  const [x, y, z] = camera;
+  const dist = Math.hypot(x, y, z);
+  let nearest = dist - 1.01;
+  if (rings) {
+    const r = Math.hypot(x, z);
+    nearest = Math.min(nearest, Math.hypot(y, Math.max(0, rings.inner - r, r - rings.outer)));
+  }
+  return { near: Math.max(nearest * 0.5, 1e-5), far: dist + (rings ? rings.outer : 1) + 1 };
 }
