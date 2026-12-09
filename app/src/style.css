@@ -1839,6 +1839,11 @@ body.planet-mode #poi-labels > .system-label:not(.planet-label) {
   display: none !important;
 }
 
+/* On a lit, coloured globe (pale icy ones too) the labels need a heavier halo. */
+.poi-label.planet-label {
+  text-shadow: var(--halo), 0 0 3px #03040a, 0 0 6px #03040a;
+}
+
 /* The globe button on a planet or moon row: opens its planet map (ui/system-list.ts). */
 button.planet-open {
   flex: none;

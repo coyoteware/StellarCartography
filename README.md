@@ -295,9 +295,12 @@ Stars, gas giants and other bodies you can't land on don't offer it.
 **System map**, B or Esc goes back to the system map as you left it; Esc
 again goes on to the galaxy, and M goes straight there.
 
-The globe is plain: the body's colour from the system map, a grid every 30°
-(the equator and the 0° meridian brighter) and N and S at the poles. There's
-no geography yet, no terrain or craters. Surface facilities sit at their
+The globe takes the body's colour from its type, as on the system map, and
+is lit from over your shoulder: the game doesn't say how far a body has
+turned, so there's no day and night side. A grid runs every 30° (the
+equator and the 0° meridian brighter; dark on pale icy bodies) with N and S
+at the poles, and any rings lie in the equator's plane at their true size.
+There's no geography yet, no terrain or craters. Surface facilities sit at their
 latitude and longitude, as squares for ports and outposts, smaller squares
 for settlements and an outlined square for construction sites; the label and
 the list name the kind. What's on the far side is hidden and can't be

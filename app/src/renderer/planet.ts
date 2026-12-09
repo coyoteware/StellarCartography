@@ -1,14 +1,18 @@
 // The planet map: one planet or moon as a unit globe at the origin, with
 // its surface facilities, the commander when they're on it, and the
-// great-circle arc from the anchor to whatever is hovered. Drawn into
-// View.planet, which depth tests: the sphere hides the grid and the arc
-// behind it. Markers and labels don't depth test; each frame they're hidden
+// great-circle arc from the anchor to whatever is hovered, and its rings.
+// The globe takes its type's colour, lit from over the viewer's shoulder:
+// how far the body has turned isn't known, so there's no day and night
+// side. Drawn into View.planet, which depth tests: the sphere hides the
+// grid, the arc and the rings behind it. Markers and labels don't depth test; each frame they're hidden
 // when their point is over the horizon (u · c ≤ 1 for a unit direction u and
 // the camera at c), and can't be picked there.
 
 import * as THREE from "three";
 import { type FacilityClass, type LatLon, greatCircle, headingVector, surfaceVector } from "../ui/planet-format";
 import { projector } from "./pick";
+import { PLANET_COLOUR, gridStyle } from "./body-look";
+import { litMaterial } from "./lit";
 import { PIN_LABEL_OFFSET, onPin, pinSprite, sizePinSprite } from "./pins";
 import { srgb } from "./poi";
 import { ACCENT, ICE, type MapKey, SHAPE, STATION_COLOUR, markerMaterial } from "./system";
@@ -42,19 +46,20 @@ const ANCHOR_RING_SIZE = 24;
 /** The commander's heading arrow, CSS px. */
 const HEADING_PX = 24;
 const BARB_PX = 7;
-/** The design system's line colour (--line), for the grid. */
-const GRID_COLOUR = "#ffaa3c";
-const GRID_OPACITY = 0.28;
-const GRID_MAJOR_OPACITY = 0.55;
 const GRID_STEP = 30;
 const MAX_LABELS = 60;
 const LABEL_FONT_PX = 11;
+/** The globe's light, in camera space: upper left, in front of the viewer. */
+const LIGHT_VIEW = new THREE.Vector3(-0.5, 0.55, 0.65).normalize();
+const RING_OPACITY = 0.35;
 
 export class PlanetLayer {
   readonly object = new THREE.Group();
-  private readonly globeMaterial = new THREE.MeshBasicMaterial({ color: 0x8a92a6 });
+  private readonly globeMaterial = litMaterial(PLANET_COLOUR, true);
   private readonly globe = new THREE.Mesh(new THREE.SphereGeometry(1, 96, 64), this.globeMaterial);
   private readonly grid = new THREE.Group();
+  /** Ring meshes in the equator's plane, radii in body radii. */
+  private readonly rings = new THREE.Group();
   private readonly geometry = new THREE.BufferGeometry();
   private readonly material = markerMaterial();
   private readonly markers: THREE.Points;
@@ -113,7 +118,7 @@ export class PlanetLayer {
     this.arc.renderOrder = 2;
     this.arc.visible = false;
 
-    this.object.add(this.globe, this.grid, this.arc, this.markers, this.anchorMarker, this.heading, this.pin);
+    this.object.add(this.globe, this.grid, this.rings, this.arc, this.markers, this.anchorMarker, this.heading, this.pin);
     this.object.visible = false;
 
     this.arcLabel = this.makeLabel("line-label");
@@ -132,7 +137,13 @@ export class PlanetLayer {
     this.facilities = points.filter((p) => p.cls !== "commander");
     if (this.anchor && !this.byKey.has(this.anchor)) this.anchor = null;
     if (this.hover && !this.byKey.has(this.hover)) this.hover = null;
-    this.globeMaterial.color.set(globeColour);
+    this.globeMaterial.uniforms.uColour.value.set(globeColour);
+    const grid = gridStyle(globeColour);
+    for (const l of this.grid.children as THREE.Line[]) {
+      const m = l.material as THREE.LineBasicMaterial;
+      m.color.set(grid.colour);
+      m.opacity = l.userData.major ? grid.major : grid.minor;
+    }
 
     const n = this.facilities.length;
     const pos = new Float32Array(n * 3);
@@ -208,8 +219,36 @@ export class PlanetLayer {
   }
 
   /** Per frame: hides what's over the horizon, sizes the pin and its arrow, places labels. */
+  /** The body's rings, in body radii, round the equator; unlit, tinted by kind. */
+  setRings(bands: { inner: number; outer: number; colour: string }[]): void {
+    for (const m of [...this.rings.children] as THREE.Mesh[]) {
+      m.geometry.dispose();
+      (m.material as THREE.Material).dispose();
+      this.rings.remove(m);
+    }
+    for (const b of bands) {
+      const mesh = new THREE.Mesh(
+        new THREE.RingGeometry(b.inner, b.outer, 128, 1),
+        new THREE.MeshBasicMaterial({
+          color: new THREE.Color(b.colour),
+          transparent: true,
+          opacity: RING_OPACITY,
+          side: THREE.DoubleSide,
+          depthTest: true,
+          depthWrite: false,
+        }),
+      );
+      // RingGeometry lies in XY; the equator is XZ.
+      mesh.rotation.x = -Math.PI / 2;
+      mesh.renderOrder = 1;
+      this.rings.add(mesh);
+    }
+  }
+
   update(camera: THREE.PerspectiveCamera, width: number, height: number, pixelRatio: number): void {
     if (!this.object.visible) return;
+    // Over the shoulder: the light turns with the camera.
+    this.globeMaterial.uniforms.uLight.value.copy(LIGHT_VIEW).applyQuaternion(camera.quaternion);
     for (const m of [this.material, this.anchorMaterial]) {
       m.uniforms.uPixelRatio.value = pixelRatio;
       m.uniforms.uViewport.value.set(width, height);
@@ -238,6 +277,7 @@ export class PlanetLayer {
 
   /** Removes everything drawn. */
   clear(): void {
+    this.setRings([]);
     this.points = [];
     this.facilities = [];
     this.byKey.clear();
@@ -257,14 +297,16 @@ export class PlanetLayer {
     const line = (pts: LatLon[], major: boolean) => {
       const g = new THREE.BufferGeometry();
       g.setAttribute("position", new THREE.Float32BufferAttribute(pts.flatMap((p) => surfaceVector(p).map((v) => v * GRID_R)), 3));
+      const style = gridStyle(PLANET_COLOUR);
       const m = new THREE.LineBasicMaterial({
-        color: new THREE.Color(GRID_COLOUR),
+        color: new THREE.Color(style.colour),
         transparent: true,
-        opacity: major ? GRID_MAJOR_OPACITY : GRID_OPACITY,
+        opacity: major ? style.major : style.minor,
         depthWrite: false,
       });
       const l = new THREE.Line(g, m);
       l.renderOrder = 1;
+      l.userData = { major };
       this.grid.add(l);
     };
     const steps = (n: number) => Array.from({ length: n + 1 }, (_, i) => i);

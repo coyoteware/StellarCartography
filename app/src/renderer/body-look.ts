@@ -69,6 +69,26 @@ export function litBy(bodies: MapBody[], body: MapBody): MapBody | null {
   return stars.find((b) => b.mainStar) ?? stars.reduce<MapBody | null>((lo, b) => (lo && lo.bodyId < b.bodyId ? lo : b), null);
 }
 
+/** The globe's grid: the design system's line colour (--line), darkened on light globes. */
+export type GridStyle = { colour: string; minor: number; major: number };
+const GRID_USUAL: GridStyle = { colour: "#ffaa3c", minor: 0.28, major: 0.55 };
+const GRID_DARK: GridStyle = { colour: "#4a2e10", minor: 0.4, major: 0.65 };
+
+/**
+ * The grid for a globe of `colour` (#rrggbb): orange lines vanish on a
+ * light surface such as an icy body's, so those (relative luminance over
+ * 0.5) get a dark grid.
+ */
+export function gridStyle(colour: string): GridStyle {
+  const n = parseInt(colour.slice(1), 16);
+  const lin = (c: number) => {
+    const v = c / 255;
+    return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+  };
+  const y = 0.2126 * lin(n >> 16) + 0.7152 * lin((n >> 8) & 255) + 0.0722 * lin(n & 255);
+  return { ...(y > 0.5 ? GRID_DARK : GRID_USUAL) };
+}
+
 /** Only landable planets and moons open as a globe. */
 export function opensAsPlanet(b: MapBody): boolean {
   return b.kind === "planet" && b.landable;

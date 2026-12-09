@@ -18,7 +18,9 @@
 - **Planet look.** Planets and moons are coloured by type (rocky, icy,
   metal-rich, water and Earth-like worlds, gas giants by class) and lit from
   their star on the system map, so they show their phases; rings are
-  tinted by type.
+  tinted by type. On the planet map the globe is lit from over your
+  shoulder, with its rings round it at true size. The planet map is
+  offered for landable planets and moons only.
 
 ## 0.4.0 (2026-12-01)
 

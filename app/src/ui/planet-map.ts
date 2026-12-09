@@ -6,7 +6,7 @@
 
 import * as THREE from "three";
 import type { CommanderSurface, MapBody, MapStation, SystemInfo, SystemMap } from "../api";
-import { opensAsPlanet } from "../renderer/body-look";
+import { opensAsPlanet, ringColour } from "../renderer/body-look";
 import type { PlanetKey, PlanetLayer, PlanetPoint } from "../renderer/planet";
 import { bodyColour, stationKey } from "../renderer/system";
 import type { View } from "../renderer/view";
@@ -21,6 +21,7 @@ import {
   formatSurfaceDistance,
   hoverText,
   radiusKm,
+  ringBands,
   stateText,
   surfaceDistanceKm,
   surfaceVector,
@@ -283,6 +284,12 @@ export class PlanetMapUi {
     this.anchor = this.chosen && this.points.has(this.chosen) ? this.chosen : this.points.has("cmdr") ? "cmdr" : null;
     if (this.hovered && !this.points.has(this.hovered)) this.setHover(null);
     layer.set(points, bodyColour(body));
+    // Rings at their true size need a radius: the body's, else the game's while you're on it.
+    const bands = ringBands(body.rings, this.radius());
+    layer.setRings(bands.map((b) => ({ inner: b.inner, outer: b.outer, colour: ringColour(b.kind) })));
+    this.deps.view.setPlanetRings(
+      bands.length ? { inner: Math.min(...bands.map((b) => b.inner)), outer: Math.max(...bands.map((b) => b.outer)) } : null,
+    );
     layer.setAnchor(this.anchor);
     if (this.hovered) layer.setHover(this.hovered, this.arcText(this.hovered));
     this.renderList();

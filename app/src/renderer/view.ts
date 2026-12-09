@@ -31,6 +31,7 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { FullScreenQuad } from "three/addons/postprocessing/Pass.js";
+import { planetClip } from "../ui/planet-format";
 
 type FrameCallback = (time: number, dt: number) => void;
 
@@ -56,6 +57,8 @@ const MOVE_SPEED = 1.2;
 const ORBIT_SPEED = 1.6;
 /** The orbit controls' wheel and pinch zoom, outside the planet map. */
 const WHEEL_ZOOM_SPEED = 1.4;
+/** How far out the planet map goes without rings, in body radii; with them, three times the outer edge. */
+const PLANET_MAX_DISTANCE = 8;
 const ZOOM_SPEED = 1.6;
 const WORLD_UP = new THREE.Vector3(0, 1, 0);
 
@@ -246,6 +249,8 @@ export class View {
     rotateSpeed: number;
     zoomSpeed: number;
   } | null = null;
+  /** The globe's rings in body radii (planet mode), for the zoom limit and clipping. */
+  private planetRings: { inner: number; outer: number } | null = null;
   /** A turn round the target (turnTo) under way: directions are unit vectors. */
   private turn: { from: THREE.Vector3; to: THREE.Vector3; start: number; duration: number } | null = null;
 
@@ -399,7 +404,8 @@ export class View {
       zoomSpeed: c.zoomSpeed,
     };
     c.minDistance = 1.02;
-    c.maxDistance = 8;
+    c.maxDistance = PLANET_MAX_DISTANCE;
+    this.planetRings = null;
     c.enablePan = false;
     c.zoomToCursor = false;
     c.target.set(0, 0, 0);
@@ -407,6 +413,14 @@ export class View {
     c.update();
     this.currentMode = "planet";
     this.fitPlanetControls();
+    this.wake();
+  }
+
+  /** The globe's rings (null for none): the camera can back off to three times their outer edge. */
+  setPlanetRings(rings: { inner: number; outer: number } | null): void {
+    if (this.currentMode !== "planet") return;
+    this.planetRings = rings;
+    this.controls.maxDistance = rings ? Math.max(PLANET_MAX_DISTANCE, 3 * rings.outer) : PLANET_MAX_DISTANCE;
     this.wake();
   }
 
@@ -457,6 +471,7 @@ export class View {
       this.camera.updateProjectionMatrix();
     }
     this.parkedSystem = null;
+    this.planetRings = null;
     this.currentMode = "system";
     this.wake();
   }
@@ -579,10 +594,11 @@ export class View {
     const r = this.renderer;
     if (this.currentMode === "planet") {
       // The globe depth tests, so the near plane stays as far out as the
-      // surface allows.
-      const dist = this.camera.position.distanceTo(this.controls.target);
-      this.camera.near = Math.max((dist - 1.01) * 0.5, 1e-5);
-      this.camera.far = dist + 2;
+      // surface and the rings allow.
+      const p = this.camera.position;
+      const { near, far } = planetClip([p.x, p.y, p.z], this.planetRings);
+      this.camera.near = near;
+      this.camera.far = far;
       this.camera.updateProjectionMatrix();
       r.setRenderTarget(null);
       r.setClearColor(SYSTEM_BACKGROUND, 1);
