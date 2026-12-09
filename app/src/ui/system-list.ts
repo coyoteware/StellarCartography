@@ -3,6 +3,7 @@
 // measures from it, double-clicking flies there, hovering draws the line.
 
 import type { MapBody, MapStation, SystemMap } from "../api";
+import { opensAsPlanet } from "../renderer/body-look";
 import { STATION_COLOUR, bodyColour, stationKey, type MapKey } from "../renderer/system";
 import { SOURCE_NAMES, ago } from "./details";
 import { h } from "./dom";
@@ -14,7 +15,7 @@ export interface SystemListDeps {
   onAnchor: (key: MapKey) => void;
   onFly: (key: MapKey) => void;
   onHover: (key: MapKey | null) => void;
-  /** A planet or moon row's globe button: open its planet map. */
+  /** A landable planet or moon row's globe button: open its planet map. */
   onPlanet: (bodyId: number) => void;
 }
 
@@ -33,7 +34,7 @@ interface Row {
   approx: boolean;
   /** Distance order: what it orbits or stands on. */
   where: string;
-  /** A planet or moon's body id: the row gets a globe button. */
+  /** A landable planet or moon's body id: the row gets a globe button. */
   planet?: number;
 }
 
@@ -153,7 +154,7 @@ export class SystemList {
       dist: from ? distance(from, b.position) : 0,
       approx: isApprox(map, `b${b.bodyId}`) || (!!this.anchor && isApprox(map, this.anchor)),
       where: parent ? parent.shortName : "",
-      planet: b.kind === "planet" ? b.bodyId : undefined,
+      planet: opensAsPlanet(b) ? b.bodyId : undefined,
     };
   }
 

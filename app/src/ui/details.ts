@@ -211,16 +211,15 @@ export class SystemPanel {
       return b;
     };
     const galaxy = button("Galaxy map", "Back to the galaxy map", () => this.deps.onMapToggle());
+    // Planet map only for a landable planet or moon, or a station on one.
     const maps =
       mode === "galaxy"
         ? [button("System map", "This system's bodies and stations, to scale", () => this.deps.onMapToggle())]
         : mode === "system"
-          ? [button("Planet map", "The anchor's surface: facilities, distances and bearings", () => this.deps.onPlanetToggle()), galaxy]
+          ? this.deps.planetAvailable()
+            ? [button("Planet map", "The anchor's surface: facilities, distances and bearings", () => this.deps.onPlanetToggle()), galaxy]
+            : [galaxy]
           : [button("System map", "Back to the system map", () => this.deps.onPlanetToggle()), galaxy];
-    if (mode === "system") {
-      maps[0].disabled = !this.deps.planetAvailable();
-      if (maps[0].disabled) maps[0].title = "Measure from a planet or moon to open its planet map";
-    }
     const refresh = h("button", "icon", "↻");
     refresh.type = "button";
     refresh.title = "Refresh from the online sources";

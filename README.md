@@ -90,7 +90,7 @@ every row.
 | Search | / or Ctrl+F |
 | Places open/closed | P |
 | System map / galaxy map | M |
-| Planet map / system map (on the system map) | B |
+| Planet map / system map (on the system map, landable bodies) | B |
 | Settings | Ctrl+, |
 | The list of keys | F1 or Shift+/ |
 
@@ -285,9 +285,10 @@ within 0.05 ls.
 
 ## Planet map
 
-From the system map, any planet or moon opens as a globe: **Planet map** in
-the details pane (for the anchor, or the body a surface station stands on),
-the small globe button on a planet or moon's row in the Bodies list, or B.
+From the system map, a landable planet or moon opens as a globe: **Planet
+map** in the details pane (for the anchor, or the body a surface station
+stands on), the small globe button on its row in the Bodies list, or B.
+Stars, gas giants and other bodies you can't land on don't offer it.
 **System map**, B or Esc goes back to the system map as you left it; Esc
 again goes on to the galaxy, and M goes straight there.
 

@@ -4,6 +4,7 @@
 
 import * as THREE from "three";
 import { systemMap, type CommanderSurface, type SystemInfo, type SystemMap } from "../api";
+import { opensAsPlanet } from "../renderer/body-look";
 import type { SystemLayer, MapKey } from "../renderer/system";
 import type { SystemSky } from "../renderer/system-sky";
 import { BAND_NAMES, coreDirection, coreDistanceLy, skyBand, type SkyBand } from "../sky-bands";
@@ -79,14 +80,15 @@ export class SystemMapUi {
 
   /**
    * The planet or moon a key leads to: a body's own id, or the body a
-   * surface station stands on. Null for stars, barycentres, orbital stations.
+   * surface station stands on. Null for stars, barycentres, orbital
+   * stations and bodies that aren't landable.
    */
   planetFor(key: MapKey | null): number | null {
     if (!key || !this.map) return null;
     const station = key.startsWith("s") ? this.deps.layer.stationOf(key) : undefined;
     const id = key.startsWith("b") ? Number(key.slice(1)) : station?.link === "surface" ? station.body : null;
     if (id === null || id === undefined) return null;
-    return this.map.bodies.some((b) => b.bodyId === id && b.kind === "planet") ? id : null;
+    return this.map.bodies.some((b) => b.bodyId === id && opensAsPlanet(b)) ? id : null;
   }
 
   /** Opens the globe of a planet or moon of this system. */

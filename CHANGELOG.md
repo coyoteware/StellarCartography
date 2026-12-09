@@ -4,7 +4,7 @@
 
 ### New
 - **Planet map.** From the system map, "Planet map" (or B, or the globe
-  button on a planet or moon's row) opens that planet or moon as a globe
+  button on a landable planet or moon's row) opens that body as a globe
   with a 30° grid and its surface ports, outposts, settlements and
   construction sites where they stand. Hover a facility for the distance
   and bearing over the surface from an anchor, with the arc drawn; click to

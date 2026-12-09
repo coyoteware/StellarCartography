@@ -6,6 +6,7 @@
 
 import * as THREE from "three";
 import type { CommanderSurface, MapBody, MapStation, SystemInfo, SystemMap } from "../api";
+import { opensAsPlanet } from "../renderer/body-look";
 import type { PlanetKey, PlanetLayer, PlanetPoint } from "../renderer/planet";
 import { bodyColour, stationKey } from "../renderer/system";
 import type { View } from "../renderer/view";
@@ -68,9 +69,9 @@ export class PlanetMapUi {
     return this.deps.list.root;
   }
 
-  /** Opens the globe of `bodyId`, a planet or moon of `map`. Does nothing for anything else. */
+  /** Opens the globe of `bodyId`, a landable planet or moon of `map`. Does nothing for anything else. */
   enter(system: SystemInfo, map: SystemMap, bodyId: number): void {
-    const body = map.bodies.find((b) => b.bodyId === bodyId && b.kind === "planet");
+    const body = map.bodies.find((b) => b.bodyId === bodyId && opensAsPlanet(b));
     if (!body) return;
     if (this.active) this.leave();
     const { view } = this.deps;
@@ -100,7 +101,7 @@ export class PlanetMapUi {
   /** A new answer for the system map. False when this body isn't in it any more. */
   update(map: SystemMap): boolean {
     if (!this.body) return false;
-    const body = map.bodies.find((b) => b.bodyId === this.body!.bodyId && b.kind === "planet");
+    const body = map.bodies.find((b) => b.bodyId === this.body!.bodyId && opensAsPlanet(b));
     if (!body) return false;
     this.map = map;
     this.body = body;
