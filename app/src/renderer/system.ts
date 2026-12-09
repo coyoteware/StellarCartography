@@ -16,6 +16,8 @@
 import * as THREE from "three";
 import type { MapBody, MapStation, SystemMap, V3 } from "../api";
 import { STAR_SEQUENCE, starClass } from "../overlays";
+import { litBy, ringColour, subtypeColour } from "./body-look";
+import { litMaterial } from "./lit";
 import { srgb } from "./poi";
 import { projector } from "./pick";
 
@@ -48,7 +50,6 @@ const ORBIT_SEGMENTS = 256;
 /** Marker shapes for markerMaterial's `shape` attribute. A frame is an outlined square. */
 export const SHAPE = { dot: 0, square: 1, diamond: 2, ring: 3, frame: 4 } as const;
 
-const PLANET_COLOUR = "#8a92a6";
 const OTHER_STAR_COLOUR = "#c9ccd4";
 export const STATION_COLOUR = "#f2ead8";
 export const ACCENT = "#ff9a2e";
@@ -133,8 +134,9 @@ interface Item {
   offset: [number, number];
 }
 
+/** A star's class colour; a planet or moon's colour by type. */
 export function bodyColour(b: MapBody): string {
-  if (b.kind !== "star") return PLANET_COLOUR;
+  if (b.kind !== "star") return subtypeColour(b.subtype);
   return STAR_COLOURS.get(starClass(b.subtype ?? "")) ?? OTHER_STAR_COLOUR;
 }
 
@@ -464,6 +466,7 @@ export class SystemLayer {
     this.geometry.setDrawRange(0, n);
 
     const lineColour = new THREE.Color(ACCENT);
+    const bodies = this.items.flatMap((it) => (it.body ? [it.body] : []));
     this.items.forEach((it, i) => {
       const b = it.body;
       if (!b) return;
@@ -503,7 +506,7 @@ export class SystemLayer {
         const mesh = new THREE.Mesh(
           new THREE.RingGeometry(r.innerLs, r.outerLs, 96, 1),
           new THREE.MeshBasicMaterial({
-            color: new THREE.Color(PLANET_COLOUR),
+            color: new THREE.Color(ringColour(r.kind)),
             transparent: true,
             opacity: 0.15,
             side: THREE.DoubleSide,
@@ -515,13 +518,22 @@ export class SystemLayer {
         mesh.quaternion.setFromRotationMatrix(basis);
         mesh.renderOrder = 0;
         mesh.frustumCulled = false;
+        mesh.userData = { body: b.bodyId };
         this.rings.add(mesh);
       }
       if (b.radiusLs && b.radiusLs > 0) {
-        const sphere = new THREE.Mesh(
-          this.sphereGeometry,
-          new THREE.MeshBasicMaterial({ color: new THREE.Color(bodyColour(b)), depthTest: false, depthWrite: false }),
-        );
+        // Planets and moons are lit from their star, so they show their
+        // phases; stars (and a planet in a system without one) are flat.
+        const star = litBy(bodies, b);
+        let material: THREE.Material;
+        if (star) {
+          const lit = litMaterial(bodyColour(b), false);
+          lit.uniforms.uLight.value.copy(this.local(star.position).sub(this.local(b.position)).normalize());
+          material = lit;
+        } else {
+          material = new THREE.MeshBasicMaterial({ color: new THREE.Color(bodyColour(b)), depthTest: false, depthWrite: false });
+        }
+        const sphere = new THREE.Mesh(this.sphereGeometry, material);
         sphere.position.copy(this.local(b.position));
         sphere.scale.setScalar(b.radiusLs);
         sphere.renderOrder = 2;

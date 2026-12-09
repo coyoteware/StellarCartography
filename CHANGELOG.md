@@ -15,6 +15,10 @@
   nearest first and the stations in orbit. Coordinates come from Spansh's
   per-system dump, with EDSM's station list filling gaps. "System map", B
   or Esc goes back; M goes straight to the galaxy.
+- **Planet look.** Planets and moons are coloured by type (rocky, icy,
+  metal-rich, water and Earth-like worlds, gas giants by class) and lit from
+  their star on the system map, so they show their phases; rings are
+  tinted by type.
 
 ## 0.4.0 (2026-12-01)
 

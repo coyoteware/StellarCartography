@@ -233,8 +233,11 @@ their true distances in light-seconds, where they are now. Moons sit at
 their real distance from their planet, so zoom in to tell them apart
 (stations are drawn at their body, see below); markers keep their size on
 screen, and a body is drawn at its true size once it's that close. Orbits, rings and belts are drawn in their
-own planes, tilts included. **Galaxy map**, M or Esc goes back to the galaxy
-exactly where you left it; choosing another system does too.
+own planes, tilts included. Planets and moons are coloured by type (rocky,
+icy, metal-rich, water and Earth-like worlds, gas giants by class) and lit
+from their star, so up close they show their phases; rings are tinted by
+type. **Galaxy map**, M or Esc goes back to the galaxy exactly where you
+left it; choosing another system does too.
 
 Behind the orrery is the Milky Way as it would look from that part of the
 galaxy. Skies come in bands, not one per system: five by distance from the
