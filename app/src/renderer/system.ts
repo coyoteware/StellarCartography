@@ -523,12 +523,15 @@ export class SystemLayer {
       }
       if (b.radiusLs && b.radiusLs > 0) {
         // Planets and moons are lit from their star, so they show their
-        // phases; stars (and a planet in a system without one) are flat.
+        // phases; stars are flat, and so is a planet with no star to take a
+        // direction from: none in the system, or drawn where its star is
+        // (an old record with no orbit).
         const star = litBy(bodies, b);
+        const toStar = star ? this.local(star.position).sub(this.local(b.position)) : null;
         let material: THREE.Material;
-        if (star) {
+        if (toStar && toStar.lengthSq() > 0) {
           const lit = litMaterial(bodyColour(b), false);
-          lit.uniforms.uLight.value.copy(this.local(star.position).sub(this.local(b.position)).normalize());
+          lit.uniforms.uLight.value.copy(toStar.normalize());
           material = lit;
         } else {
           material = new THREE.MeshBasicMaterial({ color: new THREE.Color(bodyColour(b)), depthTest: false, depthWrite: false });
