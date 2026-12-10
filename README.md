@@ -291,7 +291,9 @@ within 0.05 ls.
 From the system map, a landable planet or moon opens as a globe: **Planet
 map** in the details pane (for the anchor, or the body a surface station
 stands on), the small globe button on its row in the Bodies list, or B.
-Stars, gas giants and other bodies you can't land on don't offer it.
+Stars, gas giants and other bodies you can't land on don't offer it; a body
+the sources don't mark landable but that has a surface station, or that
+you're on, offers it all the same.
 **System map**, B or Esc goes back to the system map as you left it; Esc
 again goes on to the galaxy, and M goes straight there.
 

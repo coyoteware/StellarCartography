@@ -73,7 +73,9 @@ export class PlanetMapUi {
 
   /** Opens the globe of `bodyId`, a landable planet or moon of `map`. Does nothing for anything else. */
   enter(system: SystemInfo, map: SystemMap, bodyId: number): void {
-    const body = map.bodies.find((b) => b.bodyId === bodyId && opensAsPlanet(b));
+    const body = map.bodies.find(
+      (b) => b.bodyId === bodyId && opensAsPlanet(b, map.stations, commanderOn(this.commander, system.id64, b.name)),
+    );
     if (!body) return;
     if (this.active) this.leave();
     const { view } = this.deps;
@@ -103,7 +105,10 @@ export class PlanetMapUi {
   /** A new answer for the system map. False when this body isn't in it any more. */
   update(map: SystemMap): boolean {
     if (!this.body) return false;
-    const body = map.bodies.find((b) => b.bodyId === this.body!.bodyId && opensAsPlanet(b));
+    const id64 = this.system?.id64 ?? null;
+    const body = map.bodies.find(
+      (b) => b.bodyId === this.body!.bodyId && opensAsPlanet(b, map.stations, commanderOn(this.commander, id64, b.name)),
+    );
     if (!body) return false;
     this.map = map;
     this.body = body;

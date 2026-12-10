@@ -2,7 +2,7 @@
 // rings' tints, the star whose light falls on it, and whether it opens as a
 // globe. No runtime imports, so node can run this file directly.
 
-import type { MapBody } from "../api";
+import type { MapBody, MapStation } from "../api";
 
 /** Planets and moons of a type the palette doesn't know, and rings of an unknown kind. */
 export const PLANET_COLOUR = "#8a92a6";
@@ -89,7 +89,12 @@ export function gridStyle(colour: string): GridStyle {
   return { ...(y > 0.5 ? GRID_DARK : GRID_USUAL) };
 }
 
-/** Only landable planets and moons open as a globe. */
-export function opensAsPlanet(b: MapBody): boolean {
-  return b.kind === "planet" && b.landable;
+/**
+ * Only landable planets and moons open as a globe. A source that left
+ * isLandable out reads as not landable, so a body with a surface station,
+ * or with the commander on it, opens all the same.
+ */
+export function opensAsPlanet(b: MapBody, stations: MapStation[], commanderOnIt: boolean): boolean {
+  if (b.kind !== "planet") return false;
+  return b.landable || commanderOnIt || stations.some((s) => s.link === "surface" && s.body === b.bodyId);
 }

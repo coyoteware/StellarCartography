@@ -172,6 +172,7 @@ const systemList = new SystemList(document.createElement("div"), {
   onFly: (key) => systemMapUi.flyTo(key),
   onHover: (key) => systemMapUi.listHover(key),
   onPlanet: (bodyId) => systemMapUi.openPlanet(bodyId),
+  opensAsPlanet: (b) => systemMapUi.opensAsPlanet(b),
 });
 
 // --- Planet map --------------------------------------------------------------

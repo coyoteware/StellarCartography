@@ -3,13 +3,14 @@
 // positions every minute, and hands the galaxy back exactly as it was.
 
 import * as THREE from "three";
-import { systemMap, type CommanderSurface, type SystemInfo, type SystemMap } from "../api";
+import { systemMap, type CommanderSurface, type MapBody, type SystemInfo, type SystemMap } from "../api";
 import { opensAsPlanet } from "../renderer/body-look";
 import type { SystemLayer, MapKey } from "../renderer/system";
 import type { SystemSky } from "../renderer/system-sky";
 import { BAND_NAMES, coreDirection, coreDistanceLy, skyBand, type SkyBand } from "../sky-bands";
 import type { View, ViewMode } from "../renderer/view";
 import type { SystemPanel } from "./details";
+import { commanderOn } from "./planet-format";
 import type { PlanetMapUi } from "./planet-map";
 import type { SystemList } from "./system-list";
 import { distance, formatDistance, hoverText, lineDistance, nameOf } from "./system-format";
@@ -59,6 +60,8 @@ export interface SystemMapDeps {
 export class SystemMapUi {
   private system: SystemInfo | null = null;
   private map: SystemMap | null = null;
+  /** The commander's position on a body, which can make it open as a globe. */
+  private commander: CommanderSurface | null = null;
   private seq = 0;
   private timer = 0;
   private hovered: MapKey | null = null;
@@ -88,7 +91,13 @@ export class SystemMapUi {
     const station = key.startsWith("s") ? this.deps.layer.stationOf(key) : undefined;
     const id = key.startsWith("b") ? Number(key.slice(1)) : station?.link === "surface" ? station.body : null;
     if (id === null || id === undefined) return null;
-    return this.map.bodies.some((b) => b.bodyId === id && opensAsPlanet(b)) ? id : null;
+    return this.map.bodies.some((b) => b.bodyId === id && this.opensAsPlanet(b)) ? id : null;
+  }
+
+  /** Whether a body of this system's map opens as a globe. */
+  opensAsPlanet(b: MapBody): boolean {
+    const id64 = this.system?.id64 ?? null;
+    return opensAsPlanet(b, this.map?.stations ?? [], commanderOn(this.commander, id64, b.name));
   }
 
   /** Opens the globe of a planet or moon of this system. */
@@ -130,7 +139,15 @@ export class SystemMapUi {
 
   /** The commander's position on a body, for the planet map. */
   setCommanderSurface(s: CommanderSurface | null): void {
+    const where = (c: CommanderSurface | null) => (c ? `${c.id64}|${c.position.body.toLowerCase()}` : "");
+    const moved = where(s) !== where(this.commander);
+    this.commander = s;
     this.deps.planet.setCommander(s);
+    // Being on a body the sources didn't mark landable offers its globe.
+    if (moved && this.active) {
+      this.renderList();
+      this.deps.panel.refreshHeader();
+    }
   }
 
   /** Opens `system`'s map (closing any other). */

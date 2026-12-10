@@ -20,7 +20,8 @@
   their star on the system map, so they show their phases; rings are
   tinted by type. On the planet map the globe is lit from over your
   shoulder, with its rings round it at true size. The planet map is
-  offered for landable planets and moons only.
+  offered for landable planets and moons only (and for any with a surface
+  station, or that you're on, when the sources don't say).
 
 ## 0.4.0 (2026-12-01)
 
