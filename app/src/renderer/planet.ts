@@ -4,9 +4,10 @@
 // The globe takes its type's colour, lit from over the viewer's shoulder:
 // how far the body has turned isn't known, so there's no day and night
 // side. Drawn into View.planet, which depth tests: the sphere hides the
-// grid, the arc and the rings behind it. Markers and labels don't depth test; each frame they're hidden
-// when their point is over the horizon (u · c ≤ 1 for a unit direction u and
-// the camera at c), and can't be picked there.
+// grid, the arc and the rings behind it. Markers and labels don't depth
+// test; each frame they're hidden when their point is over the horizon
+// (u · c ≤ 1 for a unit direction u and the camera at c), and can't be
+// picked there.
 
 import * as THREE from "three";
 import { type FacilityClass, type LatLon, greatCircle, headingVector, surfaceVector } from "../ui/planet-format";
@@ -60,6 +61,8 @@ export class PlanetLayer {
   private readonly grid = new THREE.Group();
   /** Ring meshes in the equator's plane, radii in body radii. */
   private readonly rings = new THREE.Group();
+  /** What the ring meshes were built from, so an unchanged set isn't rebuilt. */
+  private ringKey = "[]";
   private readonly geometry = new THREE.BufferGeometry();
   private readonly material = markerMaterial();
   private readonly markers: THREE.Points;
@@ -218,9 +221,11 @@ export class PlanetLayer {
     return p ? new THREE.Vector3(...surfaceVector(p.at)) : null;
   }
 
-  /** Per frame: hides what's over the horizon, sizes the pin and its arrow, places labels. */
   /** The body's rings, in body radii, round the equator; unlit, tinted by kind. */
   setRings(bands: { inner: number; outer: number; colour: string }[]): void {
+    const key = JSON.stringify(bands.map((b) => [b.inner, b.outer, b.colour]));
+    if (key === this.ringKey) return;
+    this.ringKey = key;
     for (const m of [...this.rings.children] as THREE.Mesh[]) {
       m.geometry.dispose();
       (m.material as THREE.Material).dispose();
@@ -245,6 +250,7 @@ export class PlanetLayer {
     }
   }
 
+  /** Per frame: hides what's over the horizon, sizes the pin and its arrow, places labels. */
   update(camera: THREE.PerspectiveCamera, width: number, height: number, pixelRatio: number): void {
     if (!this.object.visible) return;
     // Over the shoulder: the light turns with the camera.
