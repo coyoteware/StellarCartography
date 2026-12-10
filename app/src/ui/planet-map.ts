@@ -14,6 +14,7 @@ import type { OrbitRow, PlanetList, SurfaceRow } from "./planet-list";
 import {
   type LatLon,
   bearingDeg,
+  clearOfRingPlane,
   commanderOn,
   facilityClass,
   formatBearing,
@@ -231,13 +232,18 @@ export class PlanetMapUi {
     return `${stateText(s)} · last seen${time}`;
   }
 
-  /** Facing the commander, else the facilities' average direction, else 0°, 0°. */
+  /**
+   * Facing the commander, else the facilities' average direction, else 0°,
+   * 0°; on a ringed body, from at least 25° above or below the rings.
+   */
   private entryDirection(): THREE.Vector3 {
     const cmdr = this.points.get("cmdr");
-    if (cmdr) return safeDirection(new THREE.Vector3(...surfaceVector(cmdr.at)));
     const sum = new THREE.Vector3();
-    for (const p of this.points.values()) sum.add(new THREE.Vector3(...surfaceVector(p.at)));
-    return safeDirection(sum.lengthSq() > 1e-6 ? sum : new THREE.Vector3(0, 0, 1));
+    if (cmdr) sum.set(...surfaceVector(cmdr.at));
+    else for (const p of this.points.values()) sum.add(new THREE.Vector3(...surfaceVector(p.at)));
+    if (sum.lengthSq() <= 1e-6) sum.set(0, 0, 1);
+    const ringed = this.body !== null && ringBands(this.body.rings, this.radius()).length > 0;
+    return safeDirection(ringed ? new THREE.Vector3(...clearOfRingPlane(sum.toArray())) : sum);
   }
 
   private commanderDraw(): void {

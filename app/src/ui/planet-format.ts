@@ -177,6 +177,23 @@ export function ringBands(rings: MapRing[], radiusKm: number | null): RingBand[]
   return rings.filter((r) => r.outerLs > r.innerLs).map((r) => ({ inner: r.innerLs / ls, outer: r.outerLs / ls, kind: r.kind }));
 }
 
+const RING_VIEW_MIN = Math.sin((25 * Math.PI) / 180);
+
+/**
+ * The unit direction of `dir`, lifted to at least 25° from the equator's
+ * plane (north when on it), its longitude kept: a ringed globe seen from
+ * the ring plane shows its rings edge-on, as nothing.
+ */
+export function clearOfRingPlane(dir: Vec): Vec {
+  const [x, y, z] = dir;
+  const len = Math.hypot(x, y, z);
+  if (Math.abs(y) / len >= RING_VIEW_MIN) return [x / len, y / len, z / len];
+  const flat = Math.hypot(x, z);
+  const [ux, uz] = flat > 0 ? [x / flat, z / flat] : [0, 1];
+  const cos = Math.sqrt(1 - RING_VIEW_MIN * RING_VIEW_MIN);
+  return [ux * cos, (y < 0 ? -1 : 1) * RING_VIEW_MIN, uz * cos];
+}
+
 /**
  * The planet map's clipping planes for the camera at `camera` (body radii,
  * globe at the origin) with rings spanning `rings` in its equator's plane:
